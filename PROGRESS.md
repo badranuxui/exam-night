@@ -1,6 +1,6 @@
 # Exam Night — Project Handoff
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 This file is the single source of truth for resuming the project in a new session or with a different model. Read it first, then continue from **Next steps**.
 
@@ -23,13 +23,13 @@ A study platform for exam nights, covering all Level 2 / First semester subjects
 | ID | Subject | Chapters | Questions | Flashcards |
 |---|---|---|---|---|
 | `database` | Database Systems | 4 | 78 | 40 |
-| `data-structure` | Data Structures | 5 | 84 | 46 |
+| `data-structure` | Data Structures | 5 | 157 | 46 |
 | `linear-algebra` | Linear Algebra | 3 | 48 | 28 |
 | `logical-programming` | Logical Programming | 3 | 55 | 26 |
 | `microprocessor` | Microprocessor & Assembly | 4 | 59 | 33 |
 | `qa-ac` | Quality Assurance & Control | 4 | 70 | 39 |
 | `web` | Web Technology | 4 | 69 | 38 |
-| **Total** | **7 subjects** | **27** | **463** | **250** |
+| **Total** | **7 subjects** | **27** | **536** | **250** |
 
 Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs and True/False questions with explanations, and flashcards.
 
@@ -46,6 +46,7 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
 7. Light/dark mode.
 8. No backend: progress stored in `localStorage`.
 9. HashRouter + `base: './'` for static hosting anywhere.
+10. Deployed as a **public GitHub Pages** site: <https://badranuxui.github.io/exam-night/>.
 
 ---
 
@@ -62,6 +63,9 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
 - **PWA complete**: manifest, icons (192/512/maskable/apple), service worker with precache + Google Fonts runtime caching. Offline verified with Chrome offline mode (home and chapter load with the network disabled).
 - **All seven subjects written and registered** (`status: 'ready'`).
 - Home quick actions (random quiz / flashcards) now pick a **random ready subject** instead of always Database.
+- **Deployed on GitHub Pages:** <https://badranuxui.github.io/exam-night/> (public repo `badranuxui/exam-night`). Auto-deploys on every push to `main` via `.github/workflows/deploy.yml`.
+- **Scanned Data Structures exams OCR'd and mined.** `tools/ocr.py` (RapidOCR) + `tools/ocr-scans.sh` produced `content/ocr/`. The 2023/2024 and 2025/2026 finals, the solved midterm and the Arabic midterm added **73 new questions** (Data Structures 84 → 157). Answers were taken from the marked/circled options in the scans.
+- The exam countdown was **removed from the Home page** because no real exam timetable exists yet. The component (`src/components/ExamCountdown.tsx`) is kept for when the schedule arrives.
 - Content extraction pipeline: `tools/extract.py`.
   - 140 / 172 files extracted.
   - 21 files need vision/OCR.
@@ -77,16 +81,18 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
 
 ### In progress
 
-- Nothing broken. All requested content and features are complete.
+- Nothing broken. All requested content and features are complete and deployed.
 
 ### Next steps (optional polish)
 
-1. OCR the 21 scanned files to add more past-exam questions. Full list in `content/REPORT.md`.
-   - Notable: `DataBase/Exams/DataBase Sheet.pdf` (32 pages), `Microprocessor&Assembly/شرح وملخصات/Sheet.pdf` (24 pages), `QA&AC/Exmas/sheet Quality assurance and control_.pdf` (24 pages), Data Structure scanned exams.
-2. Verify the inferred Database answers against the scanned answer sheet when OCR is available.
-3. Add real exam dates (the countdown is manual).
-4. Deploy (Netlify / GitHub Pages) and give install instructions for the PWA.
-5. Optional: code-split the bundle (single chunk ~600 KB / ~175 KB gzip). Offline is unaffected because the PWA precaches it.
+1. **Exam dates:** waiting for the real exam timetable from the user. When it arrives, re-enable `ExamCountdown` on Home and prefill the dates.
+2. **More past-exam questions:** the remaining scanned files are lecture summaries, not question banks:
+   - `DataBase/Exams/DataBase Sheet.pdf` (32 pages) — chapter summary.
+   - `Microprocessor&Assembly/شرح وملخصات/Sheet.pdf` (24 pages) — chapter summaries.
+   - `QA&AC/Exmas/sheet Quality assurance and control_.pdf` (24 pages) — summary notes.
+   They can enrich chapter summaries but contain no MCQs.
+3. **Database answers:** the sheet is a summary, not an answer key. Answers were checked against the lecture mapping rules and SQL semantics, but a marked key would still be ideal.
+4. Optional: code-split the bundle (single chunk ~600 KB / ~175 KB gzip). Offline is unaffected because the PWA precaches it.
 
 ---
 
@@ -102,8 +108,12 @@ exam-platform/
 │   ├── icon-512.png
 │   ├── icon-maskable-512.png
 │   └── apple-touch-icon.png
+├── .github/workflows/
+│   └── deploy.yml              # GitHub Pages build + deploy
 ├── tools/
 │   ├── extract.py              # content extraction pipeline
+│   ├── ocr.py                  # RapidOCR for scanned PDFs/images
+│   ├── ocr-scans.sh            # batch OCR of the scanned exams
 │   ├── smoke.mjs               # core app smoke test
 │   ├── qa2.mjs                 # UI interactions test
 │   ├── pwa-test.mjs            # service worker + offline test
@@ -112,7 +122,8 @@ exam-platform/
 ├── content/
 │   ├── inventory.json
 │   ├── REPORT.md
-│   └── raw/                    # extracted text, by subject
+│   ├── raw/                    # extracted text, by subject
+│   └── ocr/                    # OCR output (git-ignored)
 └── src/
     ├── main.tsx
     ├── index.css               # design tokens, prose, flashcards, animations
@@ -184,6 +195,19 @@ For DOCX/PPTX, use the project venv:
 ./.venv/bin/python tools/extract.py "<source>" "<project>/content"
 ```
 
+OCR a scanned PDF or image (RapidOCR is installed in `.venv`):
+
+```bash
+./.venv/bin/python tools/ocr.py "<input.pdf|image>" "content/ocr/<name>.txt" --dpi 180
+```
+
+Deploy: push to `main`. GitHub Actions builds and publishes `dist/` to Pages.
+
+```bash
+git add -A && git commit -m "update" && git push
+gh run watch
+```
+
 ---
 
 ## 6. Content model cheat-sheet
@@ -203,9 +227,9 @@ IDs must be unique across the whole app (search and progress key on them). Use a
 
 ## 7. Known issues / notes
 
-- **21 files need vision/OCR** (scanned PDFs, JPGs, PPSX). Full list in `content/REPORT.md`.
-- The **DB Answers** PDF does not expose marked answers in extracted text. Database answers were derived from the course content and explained.
-- Exam dates are **not parsed yet**; the countdown is manual.
+- **Remaining scans are summaries, not question banks** (Database sheet, Microprocessor sheet, QA sheet). OCR output is in `content/ocr/` (git-ignored). Full list in `content/REPORT.md`.
+- The **DB Answers** PDF does not expose marked answers in extracted text. Database answers were derived from the course content, checked against the lecture mapping rules (including the 1:1 mandatory/optional rule) and explained.
+- Exam dates are **not available yet**; the countdown was removed from Home until the timetable is supplied.
 - Bundle is ~600 KB minified (~175 KB gzip) in one chunk. The PWA precaches it, so offline is fine; code-splitting is optional.
 - Source questions sometimes contain typos; explanations note the correct form.
 - `tools/all-subjects-test.mjs` assumes the Arabic UI labels for the practice button (`وضع التدريب`) and the check button (`تحقق من الإجابة`).
@@ -220,3 +244,4 @@ IDs must be unique across the whole app (search and progress key on them). Use a
 4. Keep the rules: English content, bilingual UI, Arabic hints, no videos, PWA.
 5. Do not re-run extraction unless sources changed; use `content/raw/` directly.
 6. If an internet drop or model switch happens: the files on disk are the source of truth. Nothing is lost.
+7. OCR is already done for the question-bearing Data Structures scans; do not re-run it unless new scans arrive.

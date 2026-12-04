@@ -17,7 +17,6 @@ import { useI18n } from '../i18n'
 import { useProgress } from '../lib/progress'
 import { chapterKey, readySubjects, subjects, totalChapters, totalQuestions } from '../data/subjects'
 import { SubjectCard } from '../components/SubjectCard'
-import { ExamCountdown } from '../components/ExamCountdown'
 import { SectionTitle } from '../components/ui'
 
 export function Home() {
@@ -94,9 +93,8 @@ export function Home() {
           </div>
 
           <div className="animate-rise" style={{ animationDelay: '80ms' }}>
-            <ExamCountdown />
             {next && (
-              <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
                 <div className="mb-1 text-[0.64rem] font-bold uppercase tracking-wide text-[var(--muted)]">
                   {t('lastChapter')}
                 </div>

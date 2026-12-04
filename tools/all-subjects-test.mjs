@@ -3,7 +3,7 @@ import puppeteer from 'puppeteer-core'
 const BASE = 'http://localhost:4173/#'
 const SUBJECTS = [
   { id: 'database', name: 'Database Systems', chapters: 4, questions: 78, cards: 40 },
-  { id: 'data-structure', name: 'Data Structures', chapters: 5, questions: 84, cards: 46 },
+  { id: 'data-structure', name: 'Data Structures', chapters: 5, questions: 157, cards: 46 },
   { id: 'linear-algebra', name: 'Linear Algebra', chapters: 3, questions: 48, cards: 28 },
   { id: 'logical-programming', name: 'Logical Programming', chapters: 3, questions: 55, cards: 26 },
   { id: 'microprocessor', name: 'Microprocessor & Assembly', chapters: 4, questions: 59, cards: 33 },
@@ -94,9 +94,9 @@ for (const s of SUBJECTS) {
 await go('/')
 const totalQ = await page.evaluate(() => {
   const t = document.body.textContent ?? ''
-  return t.includes('463')
+  return t.includes('536')
 })
-check('home shows total questions 463', totalQ)
+check('home shows total questions 536', totalQ)
 
 await go('/progress')
 const progressHeadings = await page.$$eval('h1, h2', (els) => els.length)
