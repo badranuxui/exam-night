@@ -112,9 +112,17 @@ export function SectionTitle({
   )
 }
 
-export function Markdown({ children }: { children: string }) {
+export function Markdown({
+  children,
+  dir = 'ltr',
+  className = '',
+}: {
+  children: string
+  dir?: 'ltr' | 'rtl'
+  className?: string
+}) {
   return (
-    <div className="study-prose" dir="ltr">
+    <div className={`study-prose ${className}`} dir={dir}>
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown>
     </div>
   )

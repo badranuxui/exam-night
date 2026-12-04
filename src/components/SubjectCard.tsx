@@ -26,15 +26,23 @@ export function SubjectCard({ subject, index = 0 }: { subject: Subject; index?: 
       style={{ animationDelay: `${index * 45}ms` }}
     >
       <div
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ background: ready ? subject.color : 'var(--border-strong)' }}
+        className="absolute inset-x-0 top-0 h-1.5"
+        style={{
+          background: ready
+            ? `linear-gradient(90deg, ${subject.color}, var(--violet))`
+            : 'var(--border-strong)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -end-10 -top-10 h-28 w-28 rounded-full opacity-60 blur-2xl"
+        style={{ background: subject.soft }}
       />
       <div className="flex items-start justify-between gap-3">
         <span
-          className="grid h-11 w-11 place-items-center rounded-xl"
-          style={{ background: subject.soft, color: subject.color }}
+          className="grid h-12 w-12 place-items-center rounded-2xl ring-1 ring-inset"
+          style={{ background: subject.soft, color: subject.color, borderColor: 'transparent' }}
         >
-          <SubjectIcon name={subject.icon} size={21} />
+          <SubjectIcon name={subject.icon} size={23} />
         </span>
         {ready ? (
           <ProgressRing value={pct} size={46} stroke={4.5} color={subject.color} />

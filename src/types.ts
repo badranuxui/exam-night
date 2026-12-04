@@ -38,6 +38,26 @@ export interface ArabicHint {
   body: string
 }
 
+export interface StudyExample {
+  title: string
+  kind: 'code' | 'problem'
+  /** Code fence language, e.g. cpp, sql, prolog, html, css, js. */
+  language?: string
+  caption?: string
+  captionAr?: string
+  code?: string
+  /** Markdown solution / walkthrough (English). */
+  solution?: string
+  /** Markdown solution / walkthrough (Arabic). */
+  solutionAr?: string
+}
+
+export interface ChapterExtra {
+  /** Arabic explanation that keeps the English technical terms. */
+  summaryAr: string
+  examples: StudyExample[]
+}
+
 export interface Chapter {
   id: string
   number: number

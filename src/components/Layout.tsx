@@ -52,7 +52,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link to="/" className="flex items-center gap-3" onClick={onClose}>
             <span
               className="grid h-10 w-10 place-items-center rounded-xl text-white shadow-sm"
-              style={{ background: 'linear-gradient(135deg, #0f766e, #0d9488)' }}
+              style={{ background: 'linear-gradient(135deg, var(--primary), var(--violet))' }}
             >
               <GraduationCap size={21} />
             </span>
@@ -81,7 +81,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
+                    ? 'sidebar-link-active'
                     : 'text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
                 }`
               }
@@ -159,7 +159,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-10">
         <button
           type="button"
           onClick={onMenu}
@@ -217,7 +217,7 @@ function Footer() {
   const { t } = useI18n()
   return (
     <footer className="mt-8 border-t border-[var(--border)] px-4 py-6 sm:px-6 lg:px-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 text-center text-xs text-[var(--muted)] sm:flex-row sm:text-start">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 text-center text-xs text-[var(--muted)] sm:flex-row sm:text-start">
         <span>{t('footer')}</span>
         <span className="font-semibold">{t('footerNote')}</span>
       </div>
@@ -239,7 +239,7 @@ export function Layout() {
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenu={() => setOpen(true)} />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
           <Outlet />
         </main>
         <Footer />

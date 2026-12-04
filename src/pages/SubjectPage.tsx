@@ -54,6 +54,10 @@ export function SubjectPage() {
       {/* Header */}
       <section className="surface-raised relative overflow-hidden p-6 sm:p-7">
         <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
+          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--violet))` }}
+        />
+        <div
           className="pointer-events-none absolute inset-0"
           style={{
             background: `radial-gradient(700px 240px at 100% 0%, color-mix(in srgb, ${subject.color} 18%, transparent), transparent 70%)`,
@@ -61,10 +65,10 @@ export function SubjectPage() {
         />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
           <span
-            className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl"
+            className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl shadow-sm"
             style={{ background: subject.soft, color: subject.color }}
           >
-            <SubjectIcon name={subject.icon} size={27} />
+            <SubjectIcon name={subject.icon} size={30} />
           </span>
 
           <div className="min-w-0 flex-1">

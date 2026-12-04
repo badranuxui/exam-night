@@ -45,46 +45,44 @@ export function Home() {
   return (
     <div className="space-y-10">
       {/* Hero */}
-      <section className="surface-raised relative overflow-hidden p-6 sm:p-9">
-        <div className="grid-fade pointer-events-none absolute inset-0 opacity-50" />
-        <div className="pointer-events-none absolute -end-16 -top-20 h-56 w-56 rounded-full bg-[var(--primary-soft)] blur-2xl" />
-        <div className="relative grid gap-7 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+      <section className="hero-panel p-6 sm:p-9 lg:p-10">
+        <div className="relative grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-center">
           <div className="animate-rise">
-            <span className="chip chip-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.7rem] font-bold text-white/90 backdrop-blur">
               <Sparkles size={12} />
               {t('heroKicker')}
             </span>
-            <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.9rem]">
+            <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[3rem]">
               {t('heroTitle')}
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[0.95rem]">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-white/75 sm:text-[0.98rem]">
               {t('heroSubtitle')}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to={next ? `/subject/${next.subject.id}/chapter/${next.chapter.id}` : '/subjects'}
-                className="btn btn-primary"
+                className="btn border-transparent bg-white text-[#3a2a9e] hover:bg-white/90"
               >
                 {next ? t('continueStudying') : t('heroCta')}
                 <ArrowRight size={16} className="flip-x" />
               </Link>
-              <Link to="/subjects" className="btn btn-ghost">
+              <Link to="/subjects" className="btn border-white/30 bg-white/10 text-white hover:bg-white/20">
                 <BookOpen size={16} />
                 {t('heroSecondary')}
               </Link>
             </div>
 
-            <div className="mt-7 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: t('navSubjects'), value: subjects.length, icon: Layers, color: 'var(--primary)' },
-                { label: t('chapters'), value: totalChapters, icon: BookOpen, color: 'var(--blue)' },
-                { label: t('questions'), value: totalQuestions, icon: ListChecks, color: 'var(--amber)' },
-                { label: t('accuracy'), value: `${stats.accuracy}%`, icon: Target, color: 'var(--violet)' },
+                { label: t('navSubjects'), value: subjects.length, icon: Layers },
+                { label: t('chapters'), value: totalChapters, icon: BookOpen },
+                { label: t('questions'), value: totalQuestions, icon: ListChecks },
+                { label: t('accuracy'), value: `${stats.accuracy}%`, icon: Target },
               ].map((s) => (
-                <div key={s.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5">
-                  <s.icon size={15} style={{ color: s.color }} />
-                  <div className="mt-1.5 text-lg font-extrabold leading-none">{s.value}</div>
-                  <div className="mt-1 text-[0.62rem] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                <div key={s.label} className="glass-tile px-3 py-2.5">
+                  <s.icon size={15} className="text-white/75" />
+                  <div className="mt-1.5 text-xl font-extrabold leading-none text-white">{s.value}</div>
+                  <div className="mt-1 text-[0.6rem] font-semibold uppercase tracking-wide text-white/60">
                     {s.label}
                   </div>
                 </div>
@@ -92,26 +90,51 @@ export function Home() {
             </div>
           </div>
 
-          <div className="animate-rise" style={{ animationDelay: '80ms' }}>
+          <div className="animate-rise space-y-3" style={{ animationDelay: '80ms' }}>
             {next && (
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
-                <div className="mb-1 text-[0.64rem] font-bold uppercase tracking-wide text-[var(--muted)]">
+              <div className="glass-tile p-4">
+                <div className="mb-2 flex items-center gap-1.5 text-[0.64rem] font-bold uppercase tracking-wide text-white/60">
+                  <Flame size={12} />
                   {t('lastChapter')}
                 </div>
                 <Link
                   to={`/subject/${next.subject.id}/chapter/${next.chapter.id}`}
-                  className="flex items-center justify-between gap-2 text-sm font-bold hover:text-[var(--primary)]"
+                  className="group flex items-center justify-between gap-2 text-sm font-bold text-white hover:text-white/85"
                 >
                   <span className="flex min-w-0 items-baseline gap-1.5">
-                    <span className="shrink-0 tabular-nums">{next.chapter.number}.</span>
+                    <span className="shrink-0 tabular-nums text-white/60">{next.chapter.number}.</span>
                     <span dir="ltr" className="truncate text-left">
                       {next.chapter.title}
                     </span>
                   </span>
-                  <ArrowUpRight size={15} className="shrink-0" />
+                  <ArrowUpRight size={16} className="shrink-0 text-white/70 transition-transform group-hover:-translate-y-0.5" />
                 </Link>
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className="h-full rounded-full bg-white"
+                    style={{ width: `${Math.round((stats.completedChapters / totalChapters) * 100)}%` }}
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[0.66rem] font-semibold text-white/65">
+                  <span>
+                    {stats.completedChapters}/{totalChapters} {t('chapters')}
+                  </span>
+                  <span>{stats.answered} {t('questionsAnswered')}</span>
+                </div>
               </div>
             )}
+
+            <div className="glass-tile flex items-center gap-3 p-4">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15 text-white">
+                <Zap size={19} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-white">{t('quickActions')}</div>
+                <div className="text-[0.68rem] text-white/65">
+                  {t('randomQuizDesc')}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -26,12 +26,12 @@ A study platform for exam nights, covering all Level 2 / First semester subjects
 | `data-structure` | Data Structures | 5 | 157 | 46 |
 | `linear-algebra` | Linear Algebra | 3 | 48 | 28 |
 | `logical-programming` | Logical Programming | 3 | 55 | 26 |
-| `microprocessor` | Microprocessor & Assembly | 4 | 59 | 33 |
+| `microprocessor` | Microprocessor & Assembly | 4 | 68 | 33 |
 | `qa-ac` | Quality Assurance & Control | 4 | 70 | 39 |
 | `web` | Web Technology | 4 | 69 | 38 |
-| **Total** | **7 subjects** | **27** | **536** | **250** |
+| **Total** | **7 subjects** | **27** | **545** | **250** |
 
-Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs and True/False questions with explanations, and flashcards.
+Every subject has: English summaries, **Arabic explanations** (English terms preserved), key terms, formulas, **worked examples (code + solved problems)**, Arabic hints, MCQs and True/False questions with explanations, and flashcards.
 
 ---
 
@@ -42,7 +42,7 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
 3. **Arabic hints** are collapsible per chapter.
 4. **PWA** target: online + offline.
 5. **No videos** — written material only.
-6. Design: calm study palette, teal accent, Cairo (Arabic) + Inter (English) + Fira Code.
+6. Design: modern indigo/violet study palette, gradient hero, glass tiles, Cairo (Arabic) + Inter (English) + Fira Code.
 7. Light/dark mode.
 8. No backend: progress stored in `localStorage`.
 9. HashRouter + `base: './'` for static hosting anywhere.
@@ -66,6 +66,10 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
 - **Deployed on GitHub Pages:** <https://badranuxui.github.io/exam-night/> (public repo `badranuxui/exam-night`). Auto-deploys on every push to `main` via `.github/workflows/deploy.yml`.
 - **Scanned Data Structures exams OCR'd and mined.** `tools/ocr.py` (RapidOCR) + `tools/ocr-scans.sh` produced `content/ocr/`. The 2023/2024 and 2025/2026 finals, the solved midterm and the Arabic midterm added **73 new questions** (Data Structures 84 → 157). Answers were taken from the marked/circled options in the scans.
 - The exam countdown was **removed from the Home page** because no real exam timetable exists yet. The component (`src/components/ExamCountdown.tsx`) is kept for when the schedule arrives.
+- **Bilingual explanations:** every one of the 27 chapters now has an Arabic explanation (`summaryAr`) that keeps the English technical terms. In Arabic UI the Arabic explanation is shown by default, with a per-chapter **Arabic ⇄ English** toggle. Questions stay English in both modes.
+- **Worked examples:** 55 examples (C++, SQL, Prolog, assembly, HTML/CSS/JS, and solved problems) live in `src/data/enrichment/` and render in a dedicated **Examples** tab with code blocks and bilingual captions/solutions.
+- **UI redesign:** new indigo/violet palette, gradient hero panel with glass stat tiles, wider layout, gradient subject accents, refreshed sidebar active state, dark-mode tuning, and updated code-block theme.
+- **More questions from the banks:** re-scanned the raw question banks and added **9 missing Microprocessor questions** (ASCII case conversion, hex subtraction, CF, SI, OR/XOR, ROL/ROR). Total 536 → 545.
 - Content extraction pipeline: `tools/extract.py`.
   - 140 / 172 files extracted.
   - 21 files need vision/OCR.
@@ -78,7 +82,8 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
   - `tools/pwa-test.mjs` — service worker, manifest, offline reload.
   - `tools/ds-test.mjs` — Data Structures subject end to end.
   - `tools/all-subjects-test.mjs` — all 7 subjects: pages, chapter counts, quiz start/answer/feedback, flashcard counts, totals.
-  - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (536 total, Data Structures chapter/quiz).
+  - `tools/bilingual-test.mjs` — Arabic/English explanations, examples tab, language toggle, English quiz prompts.
+  - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (545 total, Data Structures chapter/quiz).
 
 ### In progress
 
@@ -94,6 +99,7 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
    They can enrich chapter summaries but contain no MCQs.
 3. **Database answers:** the sheet is a summary, not an answer key. Answers were checked against the lecture mapping rules and SQL semantics, but a marked key would still be ideal.
 4. Optional: code-split the bundle (single chunk ~600 KB / ~175 KB gzip). Offline is unaffected because the PWA precaches it.
+5. **When new material arrives:** drop it in the subject folder, run `tools/extract.py` (and `tools/ocr.py` if scanned), dedupe against `src/data/*.ts`, then add the new questions plus the chapter's `summaryAr` and `examples` in `src/data/enrichment/`.
 
 ---
 
@@ -120,6 +126,7 @@ exam-platform/
 │   ├── pwa-test.mjs            # service worker + offline test
 │   ├── ds-test.mjs             # Data Structures test
 │   ├── all-subjects-test.mjs   # all 7 subjects end-to-end test
+│   ├── bilingual-test.mjs      # AR/EN explanations + examples test
 │   └── verify-live.mjs         # deployed-site check
 ├── content/
 │   ├── inventory.json
@@ -144,6 +151,15 @@ exam-platform/
     │   ├── qa-ac.ts
     │   ├── web.ts
     │   └── subjects.ts         # registry + helpers
+    ├── data/enrichment/        # Arabic summaries + worked examples
+    │   ├── index.ts            # keyed by subjectId/chapterId
+    │   ├── database.ts
+    │   ├── data-structure.ts
+    │   ├── linear-algebra.ts
+    │   ├── logical-programming.ts
+    │   ├── microprocessor.ts
+    │   ├── qa-ac.ts
+    │   └── web.ts
     ├── components/
     │   ├── ui.tsx
     │   ├── Layout.tsx
@@ -181,6 +197,7 @@ node tools/qa2.mjs
 node tools/pwa-test.mjs
 node tools/ds-test.mjs
 node tools/all-subjects-test.mjs
+node tools/bilingual-test.mjs
 node tools/verify-live.mjs
 ```
 

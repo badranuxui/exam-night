@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -7,27 +7,88 @@ import {
   ChevronLeft,
   ChevronRight,
   Circle,
+  Code2,
+  Languages,
   Lightbulb,
   ListChecks,
   Play,
+  Puzzle,
   Sparkles,
   Zap,
 } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { useProgress } from '../lib/progress'
 import { chapterKey, getChapter, getSubject } from '../data/subjects'
+import { getChapterExtra } from '../data/enrichment'
 import { ArabicHints, EmptyState, Markdown } from '../components/ui'
+import type { Lang, StudyExample } from '../types'
 
-type Tab = 'summary' | 'terms' | 'hints'
+type Tab = 'summary' | 'examples' | 'terms' | 'hints'
+
+function ExampleCard({ example, lang }: { example: StudyExample; lang: Lang }) {
+  const { t } = useI18n()
+  const caption = lang === 'ar' ? example.captionAr ?? example.caption : example.caption
+  const solution = lang === 'ar' ? example.solutionAr ?? example.solution : example.solution
+  const isCode = example.kind === 'code'
+
+  return (
+    <article className="surface overflow-hidden">
+      <div className="flex flex-wrap items-center gap-2.5 border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-3">
+        <span
+          className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
+            isCode
+              ? 'bg-[var(--blue-soft)] text-[var(--blue)]'
+              : 'bg-[var(--violet-soft)] text-[var(--violet)]'
+          }`}
+        >
+          {isCode ? <Code2 size={16} /> : <Puzzle size={16} />}
+        </span>
+        <h3 className="min-w-0 flex-1 text-sm font-extrabold">{example.title}</h3>
+        <span className="chip">{isCode ? t('codeExample') : t('problemExample')}</span>
+        {isCode && example.language && <span className="chip chip-primary">{example.language}</span>}
+      </div>
+
+      <div className="space-y-4 p-4 sm:p-5">
+        {caption && (
+          <p className="text-sm leading-7 text-[var(--text-2)]" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+            {caption}
+          </p>
+        )}
+
+        {example.code && (
+          <div className="study-prose overflow-hidden rounded-xl" dir="ltr">
+            <pre className="!mt-0">
+              <code>{example.code}</code>
+            </pre>
+          </div>
+        )}
+
+        {solution && (
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+            <div className="mb-2 flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wide text-[var(--primary)]">
+              <Lightbulb size={13} />
+              {t('solution')}
+            </div>
+            <Markdown dir={lang === 'ar' ? 'rtl' : 'ltr'}>{solution}</Markdown>
+          </div>
+        )}
+      </div>
+    </article>
+  )
+}
 
 export function ChapterPage() {
   const { subjectId, chapterId } = useParams<{ subjectId: string; chapterId: string }>()
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { state, markChapter } = useProgress()
   const [tab, setTab] = useState<Tab>('summary')
+  const [explainLang, setExplainLang] = useState<Lang>(lang)
+
+  useEffect(() => setExplainLang(lang), [lang])
 
   const subject = getSubject(subjectId)
   const chapter = getChapter(subjectId, chapterId)
+  const extra = getChapterExtra(subjectId, chapterId)
 
   const nav = useMemo(() => {
     if (!subject || !chapter) return { prev: undefined, next: undefined }
@@ -54,10 +115,21 @@ export function ChapterPage() {
 
   const key = chapterKey(subject.id, chapter.id)
   const complete = Boolean(state.completed[key])
+  const hasArabic = Boolean(extra?.summaryAr)
+  const contentLang: Lang = hasArabic ? explainLang : 'en'
+  const summaryText =
+    contentLang === 'ar' && extra?.summaryAr ? extra.summaryAr : chapter.summary
+  const examples = extra?.examples ?? []
+
   const tabs: { id: Tab; label: string; icon: typeof BookOpen; count?: number }[] = [
     { id: 'summary', label: t('summary'), icon: BookOpen },
+    ...(examples.length
+      ? [{ id: 'examples' as Tab, label: t('examples'), icon: Code2, count: examples.length }]
+      : []),
     { id: 'terms', label: t('keyTerms'), icon: ListChecks, count: chapter.keyTerms.length },
-    ...(chapter.hintsAr.length ? [{ id: 'hints' as Tab, label: t('arabicHint'), icon: Lightbulb }] : []),
+    ...(chapter.hintsAr.length
+      ? [{ id: 'hints' as Tab, label: t('arabicHint'), icon: Lightbulb }]
+      : []),
   ]
 
   return (
@@ -73,9 +145,13 @@ export function ChapterPage() {
       {/* Header */}
       <section className="surface-raised relative overflow-hidden p-5 sm:p-6">
         <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
+          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--violet))` }}
+        />
+        <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `radial-gradient(600px 200px at 100% 0%, color-mix(in srgb, ${subject.color} 14%, transparent), transparent 70%)`,
+            background: `radial-gradient(600px 200px at 100% 0%, color-mix(in srgb, ${subject.color} 16%, transparent), transparent 70%)`,
           }}
         />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -92,6 +168,9 @@ export function ChapterPage() {
             <div className="mt-2 flex flex-wrap gap-3 text-[0.7rem] font-semibold text-[var(--muted)]">
               <span className="flex items-center gap-1">
                 <ListChecks size={13} /> {chapter.questions.length} {t('questions')}
+              </span>
+              <span className="flex items-center gap-1">
+                <Code2 size={13} /> {examples.length} {t('examples')}
               </span>
               <span className="flex items-center gap-1">
                 <Zap size={13} /> {chapter.flashcards.length} {t('cards')}
@@ -137,7 +216,49 @@ export function ChapterPage() {
 
       {/* Content */}
       <section className="surface p-5 sm:p-7">
-        {tab === 'summary' && <Markdown>{chapter.summary}</Markdown>}
+        {tab === 'summary' && (
+          <div className="space-y-5">
+            {hasArabic && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2">
+                <span className="flex items-center gap-1.5 text-[0.72rem] font-bold text-[var(--muted)]">
+                  <Languages size={14} />
+                  {t('explanationIn')}
+                </span>
+                <div className="flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5">
+                  {(['ar', 'en'] as Lang[]).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setExplainLang(code)}
+                      className={`rounded-md px-2.5 py-1 text-[0.7rem] font-bold transition-colors ${
+                        contentLang === code
+                          ? 'bg-[var(--primary)] text-[var(--primary-ink)]'
+                          : 'text-[var(--muted)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      {code === 'ar' ? t('arabic') : t('english')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <Markdown dir={contentLang === 'ar' ? 'rtl' : 'ltr'}>{summaryText}</Markdown>
+          </div>
+        )}
+
+        {tab === 'examples' && (
+          <div>
+            <div className="mb-4">
+              <h2 className="text-lg font-extrabold">{t('workedExamples')}</h2>
+              <p className="mt-1 text-sm text-[var(--muted)]">{t('examplesSubtitle')}</p>
+            </div>
+            <div className="space-y-4">
+              {examples.map((example) => (
+                <ExampleCard key={example.title} example={example} lang={contentLang} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {tab === 'terms' && (
           <div className="grid gap-3 sm:grid-cols-2">
