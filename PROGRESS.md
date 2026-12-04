@@ -1,0 +1,222 @@
+# Exam Night — Project Handoff
+
+Last updated: 2026-12-04
+
+This file is the single source of truth for resuming the project in a new session or with a different model. Read it first, then continue from **Next steps**.
+
+---
+
+## 1. What we are building
+
+A study platform for exam nights, covering all Level 2 / First semester subjects.
+
+- **Content language:** English (the exams are in English).
+- **UI language:** Arabic ⇄ English toggle (RTL/LTR).
+- **Arabic hints:** collapsible hints for hard concepts.
+- **Deployment:** PWA (online + offline).
+- **Videos:** ignored completely; written content only.
+- **Project location:**
+  `/mnt/e53a0a0f-0a79-45e9-98ae-714e69243bd0/Study Notes/College/Level 2/First semester/exam-platform`
+
+### Subjects — all ready
+
+| ID | Subject | Chapters | Questions | Flashcards |
+|---|---|---|---|---|
+| `database` | Database Systems | 4 | 78 | 40 |
+| `data-structure` | Data Structures | 5 | 84 | 46 |
+| `linear-algebra` | Linear Algebra | 3 | 48 | 28 |
+| `logical-programming` | Logical Programming | 3 | 55 | 26 |
+| `microprocessor` | Microprocessor & Assembly | 4 | 59 | 33 |
+| `qa-ac` | Quality Assurance & Control | 4 | 70 | 39 |
+| `web` | Web Technology | 4 | 69 | 38 |
+| **Total** | **7 subjects** | **27** | **463** | **250** |
+
+Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs and True/False questions with explanations, and flashcards.
+
+---
+
+## 2. Decisions locked
+
+1. Content (summaries, questions, answers) is **English**.
+2. UI has a **language toggle** (Arabic default, English available).
+3. **Arabic hints** are collapsible per chapter.
+4. **PWA** target: online + offline.
+5. **No videos** — written material only.
+6. Design: calm study palette, teal accent, Cairo (Arabic) + Inter (English) + Fira Code.
+7. Light/dark mode.
+8. No backend: progress stored in `localStorage`.
+9. HashRouter + `base: './'` for static hosting anywhere.
+
+---
+
+## 3. Current status
+
+### Done
+
+- Vite + React + TypeScript + Tailwind v4.
+- Full page set: Home, Subjects, Subject, Chapter, Quiz, Flashcards, Tools, Search, Progress, 404.
+- Quiz engine: practice + exam mode, timer, explanations, retry wrong answers, keyboard shortcuts.
+- Flashcards: 3D flip, shuffle, known/review tracking.
+- Tools: matrix determinant/inverse, number-base converter, 8086 physical address, truth tables, Pomodoro.
+- Bilingual UI (AR/EN, RTL/LTR), light/dark theme, localStorage progress.
+- **PWA complete**: manifest, icons (192/512/maskable/apple), service worker with precache + Google Fonts runtime caching. Offline verified with Chrome offline mode (home and chapter load with the network disabled).
+- **All seven subjects written and registered** (`status: 'ready'`).
+- Home quick actions (random quiz / flashcards) now pick a **random ready subject** instead of always Database.
+- Content extraction pipeline: `tools/extract.py`.
+  - 140 / 172 files extracted.
+  - 21 files need vision/OCR.
+  - 10 media files skipped.
+  - 7 exact duplicates detected.
+  - Report: `content/REPORT.md`; inventory: `content/inventory.json`; raw text: `content/raw/`.
+- Automated tests (all pass, zero console errors):
+  - `tools/smoke.mjs` — routing, quiz flow, search, progress.
+  - `tools/qa2.mjs` — language toggle, dark mode, flashcards flip, tools, mobile.
+  - `tools/pwa-test.mjs` — service worker, manifest, offline reload.
+  - `tools/ds-test.mjs` — Data Structures subject end to end.
+  - `tools/all-subjects-test.mjs` — all 7 subjects: pages, chapter counts, quiz start/answer/feedback, flashcard counts, totals.
+
+### In progress
+
+- Nothing broken. All requested content and features are complete.
+
+### Next steps (optional polish)
+
+1. OCR the 21 scanned files to add more past-exam questions. Full list in `content/REPORT.md`.
+   - Notable: `DataBase/Exams/DataBase Sheet.pdf` (32 pages), `Microprocessor&Assembly/شرح وملخصات/Sheet.pdf` (24 pages), `QA&AC/Exmas/sheet Quality assurance and control_.pdf` (24 pages), Data Structure scanned exams.
+2. Verify the inferred Database answers against the scanned answer sheet when OCR is available.
+3. Add real exam dates (the countdown is manual).
+4. Deploy (Netlify / GitHub Pages) and give install instructions for the PWA.
+5. Optional: code-split the bundle (single chunk ~600 KB / ~175 KB gzip). Offline is unaffected because the PWA precaches it.
+
+---
+
+## 4. File map
+
+```
+exam-platform/
+├── index.html                  # manifest meta, fonts, theme color
+├── vite.config.ts              # base './', VitePWA config
+├── public/
+│   ├── icon.svg                # app icon source
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon-maskable-512.png
+│   └── apple-touch-icon.png
+├── tools/
+│   ├── extract.py              # content extraction pipeline
+│   ├── smoke.mjs               # core app smoke test
+│   ├── qa2.mjs                 # UI interactions test
+│   ├── pwa-test.mjs            # service worker + offline test
+│   ├── ds-test.mjs             # Data Structures test
+│   └── all-subjects-test.mjs   # all 7 subjects end-to-end test
+├── content/
+│   ├── inventory.json
+│   ├── REPORT.md
+│   └── raw/                    # extracted text, by subject
+└── src/
+    ├── main.tsx
+    ├── index.css               # design tokens, prose, flashcards, animations
+    ├── types.ts
+    ├── i18n.tsx
+    ├── App.tsx                 # providers + HashRouter routes
+    ├── lib/
+    │   ├── theme.tsx
+    │   └── progress.tsx
+    ├── data/
+    │   ├── database.ts
+    │   ├── data-structure.ts
+    │   ├── linear-algebra.ts
+    │   ├── logical-programming.ts
+    │   ├── microprocessor.ts
+    │   ├── qa-ac.ts
+    │   ├── web.ts
+    │   └── subjects.ts         # registry + helpers
+    ├── components/
+    │   ├── ui.tsx
+    │   ├── Layout.tsx
+    │   ├── SubjectCard.tsx
+    │   ├── ExamCountdown.tsx
+    │   └── tools.tsx
+    └── pages/
+        ├── Home.tsx
+        ├── SubjectsPage.tsx
+        ├── SubjectPage.tsx
+        ├── ChapterPage.tsx
+        ├── QuizPage.tsx
+        ├── FlashcardsPage.tsx
+        ├── ToolsPage.tsx
+        ├── SearchPage.tsx
+        └── ProgressPage.tsx
+```
+
+---
+
+## 5. How to run
+
+```bash
+cd "/mnt/e53a0a0f-0a79-45e9-98ae-714e69243bd0/Study Notes/College/Level 2/First semester/exam-platform"
+npm run dev        # development
+npm run build      # production build (tsc + vite + PWA)
+npm run preview    # preview the production build on :4173
+```
+
+Tests (preview server must be running on :4173):
+
+```bash
+node tools/smoke.mjs
+node tools/qa2.mjs
+node tools/pwa-test.mjs
+node tools/ds-test.mjs
+node tools/all-subjects-test.mjs
+```
+
+Content extraction (if sources change):
+
+```bash
+python3 tools/extract.py \
+  "/mnt/e53a0a0f-0a79-45e9-98ae-714e69243bd0/Study Notes/College/Level 2/First semester" \
+  "/mnt/e53a0a0f-0a79-45e9-98ae-714e69243bd0/Study Notes/College/Level 2/First semester/exam-platform/content"
+```
+
+For DOCX/PPTX, use the project venv:
+
+```bash
+./.venv/bin/python tools/extract.py "<source>" "<project>/content"
+```
+
+---
+
+## 6. Content model cheat-sheet
+
+`src/types.ts`:
+
+- `Subject` → `chapters[]`, `resources?`
+- `Chapter` → `summary` (markdown), `keyTerms[]`, `formulas[]`, `hintsAr[]`, `questions[]`, `flashcards[]`
+- `Question` → `type: 'mcq' | 'tf'`, `prompt`, `options[]`, `answer` (index), `explanation`, `difficulty`, `source?`, `hintAr?`
+- `Flashcard` → `front`, `back`
+
+IDs must be unique across the whole app (search and progress key on them). Use a subject prefix, e.g. `ds-c1-q1`, `qa-c1-f1`.
+
+**Important:** avoid backticks inside the `summary` template literal; use bold text or quotes instead. Use `\\` for a literal backslash in ASCII drawings.
+
+---
+
+## 7. Known issues / notes
+
+- **21 files need vision/OCR** (scanned PDFs, JPGs, PPSX). Full list in `content/REPORT.md`.
+- The **DB Answers** PDF does not expose marked answers in extracted text. Database answers were derived from the course content and explained.
+- Exam dates are **not parsed yet**; the countdown is manual.
+- Bundle is ~600 KB minified (~175 KB gzip) in one chunk. The PWA precaches it, so offline is fine; code-splitting is optional.
+- Source questions sometimes contain typos; explanations note the correct form.
+- `tools/all-subjects-test.mjs` assumes the Arabic UI labels for the practice button (`وضع التدريب`) and the check button (`تحقق من الإجابة`).
+
+---
+
+## 8. Resume instructions (new session / new model)
+
+1. Read this file.
+2. Read `src/types.ts`, `src/data/subjects.ts`, and any subject file (style reference).
+3. Continue with **Next steps** above.
+4. Keep the rules: English content, bilingual UI, Arabic hints, no videos, PWA.
+5. Do not re-run extraction unless sources changed; use `content/raw/` directly.
+6. If an internet drop or model switch happens: the files on disk are the source of truth. Nothing is lost.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="20" x2="480" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0b3f3c"/>
+    </linearGradient>
+    <linearGradient id="page" x1="256" y1="170" x2="256" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d7f5ef"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="230" y1="200" x2="290" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="410" cy="104" r="150" fill="#14b8a6" opacity="0.18"/>
+
+  <!-- open book -->
+  <path d="M104 182c66-22 122-14 152 6v190c-30-20-86-28-152-6V182z" fill="url(#page)"/>
+  <path d="M408 182c-66-22-122-14-152 6v190c30-20 86-28 152-6V182z" fill="url(#page)"/>
+  <path d="M256 188v190" stroke="#0f766e" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  <path d="M104 182c66-22 122-14 152 6" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- bolt -->
+  <path d="M278 206l-62 100h38l-14 66 66-104h-40l12-62z" fill="url(#bolt)"/>
+</svg>
