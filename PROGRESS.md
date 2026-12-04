@@ -78,6 +78,7 @@ Every subject has: English summaries, key terms, formulas, Arabic hints, MCQs an
   - `tools/pwa-test.mjs` — service worker, manifest, offline reload.
   - `tools/ds-test.mjs` — Data Structures subject end to end.
   - `tools/all-subjects-test.mjs` — all 7 subjects: pages, chapter counts, quiz start/answer/feedback, flashcard counts, totals.
+  - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (536 total, Data Structures chapter/quiz).
 
 ### In progress
 
@@ -118,7 +119,8 @@ exam-platform/
 │   ├── qa2.mjs                 # UI interactions test
 │   ├── pwa-test.mjs            # service worker + offline test
 │   ├── ds-test.mjs             # Data Structures test
-│   └── all-subjects-test.mjs   # all 7 subjects end-to-end test
+│   ├── all-subjects-test.mjs   # all 7 subjects end-to-end test
+│   └── verify-live.mjs         # deployed-site check
 ├── content/
 │   ├── inventory.json
 │   ├── REPORT.md
@@ -179,6 +181,7 @@ node tools/qa2.mjs
 node tools/pwa-test.mjs
 node tools/ds-test.mjs
 node tools/all-subjects-test.mjs
+node tools/verify-live.mjs
 ```
 
 Content extraction (if sources change):

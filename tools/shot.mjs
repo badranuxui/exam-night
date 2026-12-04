@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-gpu'] })
+const p = await b.newPage()
+await p.setViewport({ width: 1440, height: 1100 })
+await p.goto('http://localhost:4173/#/', { waitUntil: 'domcontentloaded' })
+await new Promise((r) => setTimeout(r, 900))
+await p.screenshot({ path: '/tmp/final-home.png' })
+await p.goto('http://localhost:4173/#/subject/data-structure', { waitUntil: 'domcontentloaded' })
+await new Promise((r) => setTimeout(r, 900))
+await p.screenshot({ path: '/tmp/final-ds.png' })
+await b.close()
+console.log('screenshots saved')
