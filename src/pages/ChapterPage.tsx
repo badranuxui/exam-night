@@ -38,7 +38,7 @@ function ExampleCard({ example, lang }: { example: StudyExample; lang: Lang }) {
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
             isCode
               ? 'bg-[var(--blue-soft)] text-[var(--blue)]'
-              : 'bg-[var(--violet-soft)] text-[var(--violet)]'
+              : 'bg-[var(--amber-soft)] text-[var(--amber)]'
           }`}
         >
           {isCode ? <Code2 size={16} /> : <Puzzle size={16} />}
