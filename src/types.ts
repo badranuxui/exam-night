@@ -86,6 +86,7 @@ export interface Subject {
   tagline: string
   taglineAr: string
   description: string
+  descriptionAr?: string
   /** Accent color (hex). */
   color: string
   soft: string

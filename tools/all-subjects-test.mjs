@@ -2,13 +2,13 @@ import puppeteer from 'puppeteer-core'
 
 const BASE = 'http://localhost:4173/#'
 const SUBJECTS = [
-  { id: 'database', name: 'Database Systems', chapters: 4, questions: 78, cards: 40 },
-  { id: 'data-structure', name: 'Data Structures', chapters: 5, questions: 157, cards: 46 },
-  { id: 'linear-algebra', name: 'Linear Algebra', chapters: 3, questions: 48, cards: 28 },
-  { id: 'logical-programming', name: 'Logical Programming', chapters: 3, questions: 55, cards: 26 },
-  { id: 'microprocessor', name: 'Microprocessor & Assembly', chapters: 4, questions: 68, cards: 33 },
-  { id: 'qa-ac', name: 'Quality Assurance & Control', chapters: 4, questions: 70, cards: 39 },
-  { id: 'web', name: 'Web Technology', chapters: 4, questions: 69, cards: 38 },
+  { id: 'database', name: 'Database Systems', chapters: 4, questions: 109, cards: 40, first: 'c1' },
+  { id: 'data-structure', name: 'Data Structures', chapters: 8, questions: 265, cards: 50, first: 'overview' },
+  { id: 'linear-algebra', name: 'Linear Algebra', chapters: 3, questions: 48, cards: 28, first: 'c1' },
+  { id: 'logical-programming', name: 'Logical Programming', chapters: 3, questions: 55, cards: 26, first: 'c1' },
+  { id: 'microprocessor', name: 'Microprocessor & Assembly', chapters: 4, questions: 68, cards: 33, first: 'c1' },
+  { id: 'qa-ac', name: 'Quality Assurance & Control', chapters: 4, questions: 70, cards: 39, first: 'c1' },
+  { id: 'web', name: 'Web Technology', chapters: 4, questions: 69, cards: 38, first: 'c1' },
 ]
 
 const browser = await puppeteer.launch({
@@ -46,12 +46,12 @@ for (const s of SUBJECTS) {
   check(`${s.id}: ${s.chapters} chapters listed`, chapterLinks === s.chapters, `got ${chapterLinks}`)
 
   // Chapter 1 summary
-  await go(`/subject/${s.id}/chapter/c1`)
+  await go(`/subject/${s.id}/chapter/${s.first}`)
   const chapterH1 = await page.$eval('h1', (el) => el.textContent?.trim()).catch(() => null)
-  check(`${s.id}: chapter c1 loads`, !!chapterH1, chapterH1 ?? 'no h1')
+  check(`${s.id}: chapter ${s.first} loads`, !!chapterH1, chapterH1 ?? 'no h1')
 
   // Quiz practice mode
-  await go(`/subject/${s.id}/chapter/c1/quiz`)
+  await go(`/subject/${s.id}/chapter/${s.first}/quiz`)
   const started = await page.evaluate(() => {
     const b = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('وضع التدريب'))
     if (!b) return false
@@ -94,9 +94,9 @@ for (const s of SUBJECTS) {
 await go('/')
 const totalQ = await page.evaluate(() => {
   const t = document.body.textContent ?? ''
-  return t.includes('545')
+  return t.includes('684')
 })
-check('home shows total questions 545', totalQ)
+check('home shows total questions 684', totalQ)
 
 await go('/progress')
 const progressHeadings = await page.$$eval('h1, h2', (els) => els.length)

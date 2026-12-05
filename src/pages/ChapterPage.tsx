@@ -146,7 +146,7 @@ export function ChapterPage() {
       <section className="surface-raised relative overflow-hidden p-5 sm:p-6">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
-          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--violet))` }}
+          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--amber))` }}
         />
         <div
           className="pointer-events-none absolute inset-0"

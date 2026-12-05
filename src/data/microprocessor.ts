@@ -9,6 +9,8 @@ export const microprocessor: Subject = {
   taglineAr: 'معمارية 8086 وأنماط العنونة وتعليمات الأسمبلي.',
   description:
     'The 8086 from the ground up: number systems, registers and segmentation, addressing modes, data movement, arithmetic, logic, flags and control flow — with worked examples and an address calculator.',
+  descriptionAr:
+    'معالج 8086 من الصفر: أنظمة الأرقام والمسجلات والـ segmentation وأنماط العنونة ونقل البيانات والحساب والمنطق والـ flags والتحكم في مسار البرنامج — مع أمثلة محلولة وحاسبة للعناوين.',
   color: '#b42342',
   soft: '#fdecef',
   icon: 'cpu',

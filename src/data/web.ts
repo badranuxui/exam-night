@@ -9,8 +9,10 @@ export const web: Subject = {
   taglineAr: 'HTTP و HTML و CSS و JavaScript والـ DOM.',
   description:
     'How the web works from the ground up: application-layer protocols, URLs and DNS, HTML structure and forms, CSS selectors and the box model, then JavaScript and DOM manipulation — with exam-style questions and explanations.',
-  color: '#2563eb',
-  soft: '#e8f0ff',
+  descriptionAr:
+    'إزاي الويب بيشتغل من الصفر: بروتوكولات الـ application layer والـ URLs والـ DNS وبنية HTML والفورم والـ CSS selectors والـ box model وبعدها JavaScript والـ DOM — مع أسئلة على نمط الامتحان وشرح لكل إجابة.',
+  color: '#0e7490',
+  soft: '#e2f3f7',
   icon: 'globe',
   status: 'ready',
   chapters: [

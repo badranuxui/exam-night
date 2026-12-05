@@ -22,14 +22,14 @@ A study platform for exam nights, covering all Level 2 / First semester subjects
 
 | ID | Subject | Chapters | Questions | Flashcards |
 |---|---|---|---|---|
-| `database` | Database Systems | 4 | 78 | 40 |
-| `data-structure` | Data Structures | 5 | 157 | 46 |
+| `database` | Database Systems | 4 | 109 | 40 |
+| `data-structure` | Data Structures | 8 | 265 | 50 |
 | `linear-algebra` | Linear Algebra | 3 | 48 | 28 |
 | `logical-programming` | Logical Programming | 3 | 55 | 26 |
 | `microprocessor` | Microprocessor & Assembly | 4 | 68 | 33 |
 | `qa-ac` | Quality Assurance & Control | 4 | 70 | 39 |
 | `web` | Web Technology | 4 | 69 | 38 |
-| **Total** | **7 subjects** | **27** | **545** | **250** |
+| **Total** | **7 subjects** | **30** | **684** | **254** |
 
 Every subject has: English summaries, **Arabic explanations** (English terms preserved), key terms, formulas, **worked examples (code + solved problems)**, Arabic hints, MCQs and True/False questions with explanations, and flashcards.
 
@@ -42,7 +42,7 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
 3. **Arabic hints** are collapsible per chapter.
 4. **PWA** target: online + offline.
 5. **No videos** — written material only.
-6. Design: modern indigo/violet study palette, gradient hero, glass tiles, Cairo (Arabic) + Inter (English) + Fira Code.
+6. Design: warm paper background, vermilion primary, permanent ink sidebar, Space Grotesk (display) + Manrope (Latin body) + IBM Plex Sans Arabic + JetBrains Mono.
 7. Light/dark mode.
 8. No backend: progress stored in `localStorage`.
 9. HashRouter + `base: './'` for static hosting anywhere.
@@ -66,10 +66,13 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
 - **Deployed on GitHub Pages:** <https://badranuxui.github.io/exam-night/> (public repo `badranuxui/exam-night`). Auto-deploys on every push to `main` via `.github/workflows/deploy.yml`.
 - **Scanned Data Structures exams OCR'd and mined.** `tools/ocr.py` (RapidOCR) + `tools/ocr-scans.sh` produced `content/ocr/`. The 2023/2024 and 2025/2026 finals, the solved midterm and the Arabic midterm added **73 new questions** (Data Structures 84 → 157). Answers were taken from the marked/circled options in the scans.
 - The exam countdown was **removed from the Home page** because no real exam timetable exists yet. The component (`src/components/ExamCountdown.tsx`) is kept for when the schedule arrives.
-- **Bilingual explanations:** every one of the 27 chapters now has an Arabic explanation (`summaryAr`) that keeps the English technical terms. In Arabic UI the Arabic explanation is shown by default, with a per-chapter **Arabic ⇄ English** toggle. Questions stay English in both modes.
-- **Worked examples:** 55 examples (C++, SQL, Prolog, assembly, HTML/CSS/JS, and solved problems) live in `src/data/enrichment/` and render in a dedicated **Examples** tab with code blocks and bilingual captions/solutions.
-- **UI redesign:** new indigo/violet palette, gradient hero panel with glass stat tiles, wider layout, gradient subject accents, refreshed sidebar active state, dark-mode tuning, and updated code-block theme.
-- **More questions from the banks:** re-scanned the raw question banks and added **9 missing Microprocessor questions** (ASCII case conversion, hex subtraction, CF, SI, OR/XOR, ROL/ROR). Total 536 → 545.
+- **Bilingual explanations:** every one of the 30 chapters now has an Arabic explanation (`summaryAr`) that keeps the English technical terms. In Arabic UI the Arabic explanation is shown by default, with a per-chapter **Arabic ⇄ English** toggle. Questions stay English in both modes.
+- **Worked examples:** 57 examples (C++, SQL, Prolog, assembly, HTML/CSS/JS, and solved problems) live in `src/data/enrichment/` and render in a dedicated **Examples** tab with code blocks and bilingual captions/solutions.
+- **Lecture-order restructure:** Data Structures now has **8 chapters** matching the eight lectures — Overview, Pointers and Arrays, Linked Lists, Stacks, Queue, Trees, Binary Search Trees, Graphs — with the existing 157 questions redistributed and renumbered. No two lectures are merged.
+- **New question banks added:** the 247-question Data Structures MCQ bank, the 85-question True/False bank, and the Database question bank were parsed, deduplicated against existing questions, and merged into `src/data/extra-questions.ts`. Data Structures grew 157 → 265, Database 78 → 109. Total **545 → 684**.
+- **UI redesign:** warm paper background, vermilion/orange primary, permanent ink sidebar, Space Grotesk + Manrope + IBM Plex Sans Arabic + JetBrains Mono, refreshed hero panel, subject cards, chapter header, dark mode, and code blocks.
+- **Arabic RTL fix:** `.study-prose` now uses `text-align: start`, with dedicated `[dir="rtl"]` rules, an Arabic font stack, and isolated inline code so mixed Arabic/English explanations align correctly.
+- **Source-files UI removed:** the old Resources section on the subject page and the per-question source chip in the quiz are gone.
 - Content extraction pipeline: `tools/extract.py`.
   - 140 / 172 files extracted.
   - 21 files need vision/OCR.
@@ -83,7 +86,7 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
   - `tools/ds-test.mjs` — Data Structures subject end to end.
   - `tools/all-subjects-test.mjs` — all 7 subjects: pages, chapter counts, quiz start/answer/feedback, flashcard counts, totals.
   - `tools/bilingual-test.mjs` — Arabic/English explanations, examples tab, language toggle, English quiz prompts.
-  - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (545 total, Data Structures chapter/quiz).
+  - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (684 total, Data Structures chapter/quiz).
 
 ### In progress
 
@@ -145,6 +148,8 @@ exam-platform/
     ├── data/
     │   ├── database.ts
     │   ├── data-structure.ts
+    │   ├── data-structure-lectures.ts   # 8 lecture-aligned DS chapters
+    │   ├── extra-questions.ts           # deduplicated bank additions
     │   ├── linear-algebra.ts
     │   ├── logical-programming.ts
     │   ├── microprocessor.ts
@@ -155,6 +160,7 @@ exam-platform/
     │   ├── index.ts            # keyed by subjectId/chapterId
     │   ├── database.ts
     │   ├── data-structure.ts
+    │   ├── data-structure-lectures.ts   # summaries/examples for the 8 DS lectures
     │   ├── linear-algebra.ts
     │   ├── logical-programming.ts
     │   ├── microprocessor.ts
@@ -239,7 +245,7 @@ gh run watch
 - `Question` → `type: 'mcq' | 'tf'`, `prompt`, `options[]`, `answer` (index), `explanation`, `difficulty`, `source?`, `hintAr?`
 - `Flashcard` → `front`, `back`
 
-IDs must be unique across the whole app (search and progress key on them). Use a subject prefix, e.g. `ds-c1-q1`, `qa-c1-f1`.
+IDs must be unique across the whole app (search and progress key on them). Use a subject/chapter prefix, e.g. `ds-overview-q1`, `ds-stacks-q12`, `qa-c1-f1`.
 
 **Important:** avoid backticks inside the `summary` template literal; use bold text or quotes instead. Use `\\` for a literal backslash in ASCII drawings.
 

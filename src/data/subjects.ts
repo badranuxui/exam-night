@@ -1,21 +1,33 @@
 import type { Subject } from '../types'
 import { database } from './database'
-import { dataStructure } from './data-structure'
+import { dataStructureLectures } from './data-structure-lectures'
 import { linearAlgebra } from './linear-algebra'
 import { logicalProgramming } from './logical-programming'
 import { microprocessor } from './microprocessor'
 import { qaAc } from './qa-ac'
 import { web } from './web'
+import { extraQuestions } from './extra-questions'
+
+/** Append questions that were scanned from the extra lecture banks. */
+function withExtras(subject: Subject): Subject {
+  return {
+    ...subject,
+    chapters: subject.chapters.map((chapter) => {
+      const extra = extraQuestions[`${subject.id}/${chapter.id}`]
+      return extra ? { ...chapter, questions: [...chapter.questions, ...extra] } : chapter
+    }),
+  }
+}
 
 export const subjects: Subject[] = [
   database,
-  dataStructure,
+  dataStructureLectures,
   linearAlgebra,
   logicalProgramming,
   microprocessor,
   qaAc,
   web,
-]
+].map(withExtras)
 
 export const readySubjects = subjects.filter((s) => s.status === 'ready')
 

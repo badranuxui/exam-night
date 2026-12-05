@@ -9,8 +9,10 @@ export const database: Subject = {
   taglineAr: 'من البيانات الخام للـ ERD والـ Mapping والـ SQL.',
   description:
     'A complete exam-night pass over the Database course: concepts, file-based problems, DBMS architecture, ERD modelling, relational mapping and SQL DDL — with exam-style questions and explanations.',
-  color: '#0f766e',
-  soft: '#e3f3ef',
+  descriptionAr:
+    'مراجعة كاملة ليلة الامتحان لمادة قواعد البيانات: المفاهيم ومشاكل الملفات ومعمارية الـ DBMS ونمذجة الـ ERD والـ Mapping والـ SQL DDL — مع أسئلة على نمط الامتحان وشرح لكل إجابة.',
+  color: '#b45309',
+  soft: '#fdf0d8',
   icon: 'database',
   status: 'ready',
   chapters: [

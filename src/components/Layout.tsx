@@ -44,7 +44,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         aria-hidden="true"
       />
       <aside
-        className={`fixed inset-y-0 start-0 z-50 flex w-[282px] shrink-0 flex-col border-e border-[var(--border)] bg-[var(--surface)] transition-transform duration-300 lg:sticky lg:top-0 lg:z-30 lg:h-svh lg:translate-x-0 ${
+        className={`sidebar-shell fixed inset-y-0 start-0 z-50 flex w-[282px] shrink-0 flex-col border-e border-[var(--border)] transition-transform duration-300 lg:sticky lg:top-0 lg:z-30 lg:h-svh lg:translate-x-0 ${
           open ? 'translate-x-0' : closed
         }`}
       >
@@ -52,7 +52,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link to="/" className="flex items-center gap-3" onClick={onClose}>
             <span
               className="grid h-10 w-10 place-items-center rounded-xl text-white shadow-sm"
-              style={{ background: 'linear-gradient(135deg, var(--primary), var(--violet))' }}
+              style={{ background: 'var(--primary)' }}
             >
               <GraduationCap size={21} />
             </span>

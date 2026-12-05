@@ -359,7 +359,6 @@ export function QuizPage() {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="chip">{current.type === 'tf' ? 'True / False' : 'MCQ'}</span>
           <DifficultyBadge difficulty={current.difficulty} />
-          {current.source && <span className="chip">{current.source}</span>}
         </div>
 
         <h1 dir="ltr" className="text-left text-lg font-extrabold leading-relaxed sm:text-xl">{current.prompt}</h1>

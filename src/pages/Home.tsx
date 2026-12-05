@@ -61,7 +61,7 @@ export function Home() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to={next ? `/subject/${next.subject.id}/chapter/${next.chapter.id}` : '/subjects'}
-                className="btn border-transparent bg-white text-[#3a2a9e] hover:bg-white/90"
+                className="btn border-transparent bg-[#fff9f0] text-[#171410] hover:bg-white"
               >
                 {next ? t('continueStudying') : t('heroCta')}
                 <ArrowRight size={16} className="flip-x" />

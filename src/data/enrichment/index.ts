@@ -1,6 +1,6 @@
 import type { ChapterExtra } from '../../types'
 import { databaseExtras } from './database'
-import { dataStructureExtras } from './data-structure'
+import { dataStructureLectureExtras } from './data-structure-lectures'
 import { linearAlgebraExtras } from './linear-algebra'
 import { logicalProgrammingExtras } from './logical-programming'
 import { microprocessorExtras } from './microprocessor'
@@ -10,7 +10,7 @@ import { webExtras } from './web'
 /** Extra study material keyed by `subjectId/chapterId`. */
 export const chapterExtras: Record<string, ChapterExtra> = {
   ...databaseExtras,
-  ...dataStructureExtras,
+  ...dataStructureLectureExtras,
   ...linearAlgebraExtras,
   ...logicalProgrammingExtras,
   ...microprocessorExtras,

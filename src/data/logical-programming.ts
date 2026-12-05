@@ -9,8 +9,10 @@ export const logicalProgramming: Subject = {
   taglineAr: 'برولوج والحقائق والقواعد والاستدلال والقوائم.',
   description:
     'Everything the exam asks about Logic Programming and Prolog: paradigms, syntax and semantics, unification, the SLD execution model, backtracking, cut, recursion and lists — with solved-style questions and explanations.',
-  color: '#a85a12',
-  soft: '#fdf1e2',
+  descriptionAr:
+    'كل اللي الامتحان بيسأل عنه في البرمجة المنطقية وProlog: الـ paradigms والـ syntax والـ semantics والـ unification ونموذج تنفيذ SLD والـ backtracking والـ cut والـ recursion والقوائم — مع أسئلة محلولة وشرح.',
+  color: '#0f766e',
+  soft: '#e3f3ef',
   icon: 'brain',
   status: 'ready',
   chapters: [

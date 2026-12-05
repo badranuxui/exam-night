@@ -9,8 +9,10 @@ export const dataStructure: Subject = {
   taglineAr: 'المصفوفات والمؤشرات والقوائم والستاك والكيو والأشجار والجراف.',
   description:
     'A complete exam-night pass over Data Structures: C++ foundations, arrays and pointers, linked lists, stacks and queues, trees and BSTs, and graphs — with exam-style questions and explanations.',
+  descriptionAr:
+    'مراجعة كاملة ليلة الامتحان لهياكل البيانات: أساسيات C++ والمصفوفات والمؤشرات والقوائم والستاك والكيو والأشجار وBST والجراف — مع أسئلة على نمط الامتحان وشرح لكل إجابة.',
   color: '#2456c7',
-  soft: '#eef3ff',
+  soft: '#e9efff',
   icon: 'binary',
   status: 'ready',
   chapters: [

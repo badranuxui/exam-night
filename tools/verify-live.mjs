@@ -20,14 +20,14 @@ async function go(path) {
 
 await go('/')
 const home = await page.evaluate(() => document.body.innerText)
-console.log('home has 545:', home.includes('545'))
+console.log('home has 684:', home.includes('684'))
 
 await go('/subject/data-structure')
 const h1 = await page.$eval('h1', (el) => el.textContent?.trim())
 const chapters = await page.$$eval('a.surface', (els) => els.length)
 console.log('DS h1:', h1, '| chapters:', chapters)
 
-await go('/subject/data-structure/chapter/c3/quiz')
+await go('/subject/data-structure/chapter/stacks/quiz')
 const started = await page.evaluate(() => {
   const b = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('وضع التدريب'))
   if (!b) return false
@@ -60,4 +60,4 @@ console.log('DS quiz answer + feedback:', picked && checked && feedback)
 
 console.log('ERRORS:', errors.length ? errors : 'none')
 await browser.close()
-process.exit(errors.length === 0 && home.includes('545') && chapters === 5 ? 0 : 1)
+process.exit(errors.length === 0 && home.includes('684') && chapters === 8 ? 0 : 1)

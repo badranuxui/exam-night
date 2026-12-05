@@ -9,8 +9,10 @@ export const linearAlgebra: Subject = {
   taglineAr: 'النظم الخطية والمصفوفات والمعكوس والمحددات.',
   description:
     'A focused exam-night guide to Linear Algebra: solving linear systems, matrix algebra and inverses, subspaces and rank, and determinants with their properties — plus exam-style questions and a matrix calculator.',
+  descriptionAr:
+    'مراجعة مركّزة للجبر الخطي: حل النظم الخطية وجبر المصفوفات والمعكوس والفضاءات الجزئية والرتبة والمحددات وخواصها — مع أسئلة على نمط الامتحان وحاسبة للمصفوفات.',
   color: '#6d3fc4',
-  soft: '#f3eeff',
+  soft: '#f1ebff',
   icon: 'sigma',
   status: 'ready',
   chapters: [

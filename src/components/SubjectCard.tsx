@@ -29,7 +29,7 @@ export function SubjectCard({ subject, index = 0 }: { subject: Subject; index?: 
         className="absolute inset-x-0 top-0 h-1.5"
         style={{
           background: ready
-            ? `linear-gradient(90deg, ${subject.color}, var(--violet))`
+            ? `linear-gradient(90deg, ${subject.color}, var(--amber))`
             : 'var(--border-strong)',
         }}
       />

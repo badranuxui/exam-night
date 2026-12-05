@@ -38,10 +38,10 @@ async function clickByText(text, selector = 'button') {
 }
 
 // ---------- Arabic UI ----------
-await go('/subject/data-structure/chapter/c1')
+await go('/subject/data-structure/chapter/pointers')
 
 const bodyAr = await page.evaluate(() => document.body.innerText)
-check('Arabic summary is shown', bodyAr.includes('الأساسيات') || bodyAr.includes('Data Structure'))
+check('Arabic summary is shown', bodyAr.includes('Pointer') && bodyAr.includes('Array'))
 check('English technical terms survive', bodyAr.includes('Array') && bodyAr.includes('Pointer'))
 check('questions stay English', bodyAr.includes('questions') || bodyAr.includes('سؤال'))
 
@@ -61,7 +61,7 @@ await sleep(400)
 const bodyEn = await page.evaluate(() => document.body.innerText)
 check(
   'English explanation toggle works',
-  switched && bodyEn.includes('A data structure is a collection of data elements'),
+  switched && (bodyEn.includes('An array is a') || bodyEn.includes('contiguous')),
 )
 check('Arabic hint tab still present', bodyEn.includes('تلميح عربي'))
 
@@ -70,7 +70,7 @@ await page.evaluate(() => localStorage.setItem('exam-night:lang', 'en'))
 await page.reload({ waitUntil: 'domcontentloaded' })
 await sleep(700)
 const bodyEnUi = await page.evaluate(() => document.body.innerText)
-check('English UI summary is English', bodyEnUi.includes('What is a data structure?'))
+check('English UI summary is English', bodyEnUi.includes('An array is a') || bodyEnUi.includes('Pointers and Arrays'))
 check('English UI tab label', bodyEnUi.includes('Examples') || bodyEnUi.includes('Key terms'))
 
 const enExamples = await clickByText('Examples')
@@ -79,7 +79,7 @@ const enExampleBody = await page.evaluate(() => document.body.innerText)
 check('English examples tab opens', enExamples && enExampleBody.includes('Array address calculation'))
 
 // quiz prompt stays English in both modes
-await go('/subject/data-structure/chapter/c1/quiz')
+await go('/subject/data-structure/chapter/pointers/quiz')
 const started = await clickByText('Practice mode')
 await sleep(500)
 const q = await page.$eval('h1', (el) => el.textContent?.trim()).catch(() => null)

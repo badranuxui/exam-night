@@ -4,7 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronRight,
-  FileText,
   ListChecks,
   Lock,
   Play,
@@ -55,7 +54,7 @@ export function SubjectPage() {
       <section className="surface-raised relative overflow-hidden p-6 sm:p-7">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
-          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--violet))` }}
+          style={{ background: `linear-gradient(90deg, ${subject.color}, var(--amber))` }}
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -79,8 +78,10 @@ export function SubjectPage() {
               </span>
             </div>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{name}</h1>
-            <p className="mt-1 text-sm font-medium text-[var(--text-2)]" dir="ltr">{tagline}</p>
-            <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--muted)]" dir="ltr">{subject.description}</p>
+            <p className="mt-1 text-sm font-medium text-[var(--text-2)]" dir="auto">{tagline}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--muted)]" dir="auto">
+              {lang === 'ar' ? subject.descriptionAr ?? subject.description : subject.description}
+            </p>
 
             <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-[var(--muted)]">
               <span className="flex items-center gap-1.5">
@@ -165,27 +166,6 @@ export function SubjectPage() {
               })}
             </div>
           </section>
-
-          {/* Resources */}
-          {subject.resources && subject.resources.length > 0 && (
-            <section>
-              <SectionTitle title={t('resources')} />
-              <div className="surface divide-y divide-[var(--border)] overflow-hidden">
-                {subject.resources.map((r) => (
-                  <div key={r.file} className="flex items-center gap-3 px-4 py-3">
-                    <FileText size={16} className="shrink-0 text-[var(--muted)]" />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold">{r.label}</div>
-                      <div className="truncate text-[0.66rem] text-[var(--muted)]" dir="ltr">
-                        {r.file}
-                      </div>
-                    </div>
-                    <span className="chip">{r.kind.toUpperCase()}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
         </>
       )}
     </div>

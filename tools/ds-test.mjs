@@ -26,16 +26,16 @@ await go('/subject/data-structure')
 console.log('DS h1:', await page.$eval('h1', (el) => el.textContent?.trim()))
 console.log('DS chapters listed:', await page.$$eval('a.surface', (els) => els.length))
 
-await go('/subject/data-structure/chapter/c4')
-console.log('DS C4 h1:', await page.$eval('h1', (el) => el.textContent?.trim()))
+await go('/subject/data-structure/chapter/trees')
+console.log('DS TREE h1:', await page.$eval('h1', (el) => el.textContent?.trim()))
 await page.evaluate(() => {
   const b = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('المصطلحات'))
   b?.click()
 })
 await sleep(300)
-console.log('DS C4 terms:', await page.evaluate(() => document.body.textContent?.includes('Preorder')))
+console.log('DS TREE terms:', await page.evaluate(() => document.body.textContent?.includes('Preorder')))
 
-await go('/subject/data-structure/chapter/c5/quiz')
+await go('/subject/data-structure/chapter/graphs/quiz')
 const started = await page.evaluate(() => {
   const b = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('وضع التدريب'))
   if (!b) return false
@@ -54,7 +54,7 @@ console.log('HOME stats:', await page.evaluate(() => {
   const t = document.body.textContent ?? ''
   return { subjects: t.includes('2') && t.includes('المواد'), text: t.slice(0, 0) }
 }))
-console.log('HOME total questions:', await page.evaluate(() => document.body.textContent?.includes('162')))
+console.log('HOME total questions:', await page.evaluate(() => document.body.textContent?.includes('684')))
 await page.screenshot({ path: '/tmp/ds-home.png' })
 
 await go('/subject/data-structure')

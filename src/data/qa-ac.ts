@@ -9,8 +9,10 @@ export const qaAc: Subject = {
   taglineAr: 'الفرق بين QA و QC والاختبارات وأدوات الجودة و Lean و Six Sigma و TQM.',
   description:
     'The complete QA/QC course in exam order: assurance versus control, software testing types, the seven quality tools, statistical sampling, Lean and Six Sigma, and the seven principles of TQM — with a large solved-style question bank.',
-  color: '#059669',
-  soft: '#e6f7f0',
+  descriptionAr:
+    'كورس ضبط وتوكيد الجودة كامل بترتيب الامتحان: الفرق بين QA وQC وأنواع اختبار البرمجيات وأدوات الجودة السبعة والمعاينة الإحصائية وLean وSix Sigma ومبادئ TQM السبعة — مع بنك أسئلة كبير على نمط الامتحان.',
+  color: '#5b7c0f',
+  soft: '#eef5da',
   icon: 'shield-check',
   status: 'ready',
   chapters: [
