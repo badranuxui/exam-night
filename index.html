@@ -2,6 +2,29 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <!--
+      GTM Preview / Tag Assistant append ?gtm_debug=... to the URL. With a
+      HashRouter, that parameter can land inside the hash, where GTM cannot see
+      it. Move it into the real query string before the GTM snippet runs.
+    -->
+    <script>
+      ;(function () {
+        var hash = window.location.hash
+        if (hash.indexOf('gtm_debug=') === -1 || window.location.search.indexOf('gtm_debug=') !== -1) return
+        var body = hash.slice(1)
+        var split = body.indexOf('?')
+        if (split === -1) split = body.indexOf('&')
+        if (split === -1) return
+        var route = body.slice(0, split) || '/'
+        var hashQuery = body.slice(split + 1)
+        var search = window.location.search
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + (search ? search + '&' + hashQuery : '?' + hashQuery) + '#' + route,
+        )
+      })()
+    </script>
     <!-- Google Tag Manager -->
     <script>
       ;(function (w, d, s, l, i) {
