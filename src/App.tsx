@@ -1,4 +1,5 @@
-import { HashRouter, Link, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './lib/theme'
 import { I18nProvider, useI18n } from './i18n'
 import { ProgressProvider } from './lib/progress'
@@ -13,6 +14,33 @@ import { FlashcardsPage } from './pages/FlashcardsPage'
 import { ToolsPage } from './pages/ToolsPage'
 import { SearchPage } from './pages/SearchPage'
 import { ProgressPage } from './pages/ProgressPage'
+
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>
+  }
+}
+
+/**
+ * HashRouter changes do not trigger a normal page load, so GTM only sees the
+ * first page. Push a custom event on every route change; in GTM, create a
+ * Custom Event trigger for `spa_page_view` to send GA4 page views.
+ */
+function RouteAnalytics() {
+  const location = useLocation()
+
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({
+      event: 'spa_page_view',
+      page_path: location.pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }, [location])
+
+  return null
+}
 
 function NotFound() {
   const { t } = useI18n()
@@ -35,6 +63,7 @@ export default function App() {
       <I18nProvider>
         <ProgressProvider>
           <HashRouter>
+            <RouteAnalytics />
             <Routes>
               <Route element={<Layout />}>
                 <Route index element={<Home />} />

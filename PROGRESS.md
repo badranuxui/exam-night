@@ -73,6 +73,7 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
 - **UI redesign:** warm paper background, vermilion/orange primary, permanent ink sidebar, Space Grotesk + Manrope + IBM Plex Sans Arabic + JetBrains Mono, refreshed hero panel, subject cards, chapter header, dark mode, and code blocks.
 - **Arabic RTL fix:** `.study-prose` now uses `text-align: start`, with dedicated `[dir="rtl"]` rules, an Arabic font stack, and isolated inline code so mixed Arabic/English explanations align correctly.
 - **Source-files UI removed:** the old Resources section on the subject page and the per-question source chip in the quiz are gone.
+- **Analytics:** Google Tag Manager container **`GTM-N5RDNWJH`** is installed in `index.html` (head script + noscript fallback). Because the app uses `HashRouter`, every route change pushes a `spa_page_view` event with `page_path`, `page_location` and `page_title` to `dataLayer`; use a Custom Event trigger in GTM to forward it to GA4.
 - Content extraction pipeline: `tools/extract.py`.
   - 140 / 172 files extracted.
   - 21 files need vision/OCR.
