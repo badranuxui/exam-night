@@ -5,44 +5,80 @@ export const microprocessorExtras: Record<string, ChapterExtra> = {
     summaryAr: `
 # أنظمة الأعداد وتمثيل البيانات
 
-## 1. الأنظمة الموضعية
-كل رقم قيمته بتعتمد على **موضعه**:
-- **Binary (base 2)**: 0, 1.
-- **Octal (base 8)**: 0…7.
-- **Decimal (base 10)**: 0…9.
-- **Hexadecimal (base 16)**: 0…9, A…F.
+## 1. أنظمة الأعداد الموضعية
 
-كل **hex digit** = **4 bits** (nibble)، وكل **byte** = **8 bits**.
+| النظام | الأساس (Base) | الأرقام |
+|---|---|---|
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0–7 |
+| Decimal | 10 | 0–9 |
+| Hexadecimal | 16 | 0–9, A–F |
 
-## 2. الأعداد غير الموقعة (Unsigned)
-\`n\` bits بتغطي من **0** إلى **2ⁿ − 1**.
-- 8 bits → 0 … 255.
-- 16 bits → 0 … 65535.
+كل position لها وزن (weight) بيساوي قوة من الـ base. مثلاً:
 
-## 3. الأعداد الموقعة (Signed)
-- **Sign-magnitude**: أول bit للإشارة، والباقي للقيمة (فيه +0 و−0).
-- **Two's complement** هو المستخدم في الـ 8086:
-  1. اقلب كل الـ bits (1's complement).
-  2. أضف 1.
-- المدى: **−2^(n−1) … 2^(n−1) − 1**.
-  - 8 bits → −128 … +127.
+    1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀
 
-## 4. Overflow
-بيحصل لما الناتج يطلع برّه المدى المسموح.
-- في unsigned: الـ **CF (Carry Flag)** بيبقى 1.
-- في signed: الـ **OF (Overflow Flag)** بيبقى 1 لو الإشارة غلط (positive + positive = negative أو العكس).
+**Binary ↔ hex** سهل لأن كل hex digit = **4 bits** بالظبط:
+
+    1010 1111₂ = AF₁₆
+    D6₁₆ = 1101 0110₂
+
+## 2. الأعداد الصحيحة غير المؤشرة (Unsigned)
+
+الرقم الـ unsigned بطول n bit بيتراوح من **0 إلى 2ⁿ − 1**.
+
+- 8-bit: 0 … 255
+- 16-bit: 0 … 65,535
+
+## 3. الأعداد المؤشرة (Signed)
+
+فيه تلات تمثيلات شائعة:
+
+**Sign–magnitude** — leftmost bit هي الإشارة (0 = +، 1 = −)، والباقي هو المقدار (magnitude).
+مشاكلها: صفرين (+0 و−0) وحساب صعب.
+
+**One’s complement** — اعكس كل bits بتاعة الرقم الموجب.
+مشاكلها: لسه فيه صفرين.
+
+**Two’s complement** — اعكس كل bits وضيف 1. وده اللي الـ 8086 بيستخدمه.
+
+- الأعداد الموجبة: زي الـ unsigned.
+- الأعداد السالبة: two’s complement للقيمة الموجبة.
+- المدى لـ n bit: **−2^(n−1) إلى 2^(n−1) − 1**.
+  - 8-bit: −128 … 127
+  - 16-bit: −32,768 … 32,767
+- فيه **صفر واحد بس**.
+
+**مثال:** مثّل −52 في 8 bits.
+
+    52 = 0011 0100
+    invert → 1100 1011
+    add 1  → 1100 1100 = CCH
+
+**الرجوع للقيمة:** لو sign bit = 1، اعكس وضيف 1 عشان تحصل على الـ magnitude.
+
+## 4. المدى والـ Overflow
+
+- Unsigned 8-bit: 0 … 255. جمع 200 + 100 = 300 مش داخل → **carry out**، والقيمة المخزنة بتلف (wrap) لـ 44.
+- Signed 8-bit: −128 … 127. جمع 100 + 50 = 150 مش داخل → **signed overflow** (OF = 1).
+- الـ Overflow بيحصل لما النتيجة الحقيقية تكون خارج المدى الممكن تمثيله.
+- في جمع الـ signed، الـ overflow بيحصل لما operandين من **نفس الإشارة** ينتجوا نتيجة من **الإشارة المعاكسة**.
 
 ## 5. BCD
-**Binary-Coded Decimal**: كل decimal digit بيتخزن في **4 bits**.
-مثال: \`59\` → \`0101 1001\` = \`59H\` في packed BCD.
 
-## 6. تحويلات سريعة
-- Binary → Hex: قسّم لـ groups من **4 bits**.
-- Hex → Binary: كل digit = 4 bits.
-- Decimal → Binary: اقسم على 2 واجمع البواقي بالعكس.
+**Binary-Coded Decimal** بيخزن كل decimal digit في 4 bits.
 
-> **Exam focus:** اكتب two's complement، احسب المدى، وحدد إمتى الـ CF والـ OF بيبقوا 1.
-`,
+    25₁₀ → 0010 0101 = 25H (BCD)
+    17₁₀ → 0001 0111 = 17H (BCD)
+
+جمع BCD لازم يصحح كل nibble تعدى 9 بإضافة 6 (تعليمة DAA في 8086).
+
+## 6. تحويلات مفيدة في الامتحان
+
+- Hex → binary: فك كل hex digit إلى 4 bits.
+- Binary → hex: جمّع الـ bits رباعيات من **اليمين**.
+- Decimal → hex: اقسم متكرر على 16 واقرأ البواقي من تحت لفوق.
+- Two’s complement negation: اعكس كل الـ bits وضيف 1.`,
     examples: [
       {
         title: "Two's complement of 8-bit numbers",
@@ -117,47 +153,110 @@ Result: \`0011 1111 1000\`.
 
   'microprocessor/c2': {
     summaryAr: `
-# معمارية 8086 والميموري
+# معمارية 8086 والذاكرة
 
 ## 1. نظرة عامة
-الـ 8086 معالج **16-bit**، بيشوف **1 MB** من الميموري، وبيتعامل معها عن طريق **20-bit physical address**.
 
-## 2. الـ Registers
-- **General purpose**: \`AX, BX, CX, DX\` (كل واحد 16-bit وينقسم لـ \`AH/AL\`, \`BH/BL\`, \`CH/CL\`, \`DH/DL\`).
-- **Pointer/Index**: \`SP, BP, SI, DI\`.
-- **Segment**: \`CS, DS, SS, ES\`.
-- **Instruction Pointer**: \`IP\`.
-- **FLAGS**: \`CF, PF, AF, ZF, SF, OF\`.
+الـ Intel 8086 هو **microprocessor 16-bit**:
 
-## 3. الـ Flags المهمة
-- **CF**: carry/borrow.
-- **ZF**: zero.
-- **SF**: sign (أعلى bit).
-- **OF**: signed overflow.
-- **PF**: parity.
-- **AF**: auxiliary carry (للـ BCD).
+- **16-bit** للـ internal registers وللـ data bus.
+- **20-bit** للـ address bus → يقدر يعنون **2²⁰ = 1 MB** من الذاكرة.
+- مساحة العناوين: 00000H إلى FFFFFH.
+- بيستخدم **segmented memory** عشان يوصل لـ 1 MB باستخدام 16-bit registers.
 
-## 4. Segmentation
-الميموري مقسمة لـ **segments** كل واحدة **64 KB**. العنوان بيتكوّن من:
-- **Segment** (base) + **Offset**.
-- **Physical address = segment × 10H + offset**.
+## 2. مجموعة الـ Registers
 
-## 5. Default segment associations
-- \`CS:IP\` → الكود.
-- \`SS:SP/BP\` → الـ stack.
-- \`DS:SI/BX\` → البيانات.
-- \`ES:DI\` → extra segment.
+**General-purpose registers (16-bit، وقابلة للتقسيم لنصين 8-bit)**
 
-## 6. BIU و EU
-- **BIU (Bus Interface Unit)**: بيجيب التعليمات من الميموري ويحطها في **instruction queue**.
-- **EU (Execution Unit)**: بينفذ التعليمات.
-- الاتنين بيشتغلوا بالتوازي (**pipelining**) عشان يسرّعوا التنفيذ.
+| الـ Register | النصين | الاستخدام المعتاد |
+|---|---|---|
+| AX | AH, AL | Accumulator؛ الحساب وI/O وMUL/DIV |
+| BX | BH, BL | Base register؛ غالباً pointer للذاكرة |
+| CX | CH, CL | Counter؛ عدادات الـ loop والـ shift |
+| DX | DH, DL | Data؛ الكلمة العليا في MUL/DIV ورقم الـ port |
+
+**Pointer وIndex registers (16-bit)**
+
+- **SP** — stack pointer (offset داخل الـ stack segment).
+- **BP** — base pointer (بيوصل لـ stack frame).
+- **SI** — source index (عمليات الـ string).
+- **DI** — destination index (عمليات الـ string).
+
+**Segment registers (16-bit)**
+
+- **CS** — code segment (مع IP).
+- **DS** — data segment (الافتراضي للبيانات).
+- **SS** — stack segment (مع SP وBP).
+- **ES** — extra segment (غالباً مع DI).
+
+**Special registers**
+
+- **IP** — instruction pointer: offset بتاع التعليمة اللي بعدها، وبيستخدم مع CS.
+- **FLAGS** — bits الحالة والتحكم.
+
+## 3. الـ Flags
+
+| الـ Flag | المعنى |
+|---|---|
+| **CF** | Carry — unsigned overflow / borrow |
+| **PF** | Parity — عدد زوجي من bits الـ 1 في الـ low byte |
+| **AF** | Auxiliary carry — carry من bit 3 إلى bit 4 (BCD) |
+| **ZF** | Zero — النتيجة صفر |
+| **SF** | Sign — النتيجة سالبة (MSB = 1) |
+| **OF** | Overflow — signed overflow |
+| **IF** | Interrupt enable |
+| **DF** | Direction (عمليات الـ string) |
+| **TF** | Trap (single-step debugging) |
+
+## 4. تقسيم الذاكرة (Memory segmentation)
+
+الذاكرة بتتقسم إلى **segments** بحد أقصى **64 KB** لكل واحد. أي مكان بيتعرف بزوج:
+
+    segment : offset
+
+- الـ segment register بيحمل **base** بتاع الـ segment (paragraph address).
+- الـ offset هو المسافة من بداية الـ segment (من 0 إلى FFFFH).
+- كل segment بيبدأ عند **paragraph boundary** (مضاعف لـ 16 byte).
+
+**معادلة العنوان الفيزيائي**
+
+    Physical address = (segment × 10H) + offset
+
+وبطريقة تانية: حرّك الـ segment شمال 4 bits، وبعدين ضيف الـ offset. الناتج عنوان 20-bit.
+
+**مثال:** CS = 1234H، IP = 0010H
+
+    1234H × 10H = 12340H
+    12340H + 0010H = 12350H
+
+## 5. ارتباطات الـ Segment الافتراضية
+
+| نوع الوصول للذاكرة | الـ Segment الافتراضي | Offset register |
+|---|---|---|
+| Instruction fetch | CS | IP |
+| Stack (push/pop) | SS | SP |
+| Stack frame | SS | BP |
+| Data | DS | BX, SI, DI |
+| String destination | ES | DI |
+
+الـ **segment override prefix** بيقدر يغيّر الـ segment الافتراضي لتعليمة واحدة.
+
+## 6. Bus Interface Unit وExecution Unit
+
+الـ 8086 بيقسم الشغل بين وحدتين بيشتغلوا بالتوازي:
+
+- **BIU (Bus Interface Unit)** — بيجيب التعليمات، ويقرأ/يكتب في الذاكرة والـ I/O، وبيدير **instruction queue** (6 bytes).
+- **EU (Execution Unit)** — بيفك ويشتغل التعليمات، ويعمل العمليات الحسابية والمنطقية، ويحدّث الـ flags.
+
+التداخل ده شكل بسيط من **pipelining**، وبيحسّن الـ throughput.
 
 ## 7. الـ Stack
-بينمو **لأسفل** في الميموري. \`PUSH\` بينقص \`SP\` بـ 2 وبعدين يخزن، و\`POP\` بيقرأ وبعدين يزوّد \`SP\` بـ 2.
 
-> **Exam focus:** احسب الـ physical address، اعرف default segments، واشرح دور BIU و EU.
-`,
+- الـ stack موجود في **stack segment (SS)** وبي grow **لتحت (downward)** ناحية العناوين الأقل.
+- **SP** بيشير لقمة الـ stack.
+- **PUSH** بتنقص SP بمقدار 2 وتخزن word.
+- **POP** بتحمّل word وتزيد SP بمقدار 2.
+- الـ stack بيستخدم في **procedure calls** و**interrupts** والتخزين المؤقت.`,
     examples: [
       {
         title: 'Physical address calculation',
@@ -232,50 +331,118 @@ The stack grows **downward**; little-endian stores the low byte first.`,
 
   'microprocessor/c3': {
     summaryAr: `
-# أساسيات الأسمبلي وطرق العنونة
+# أساسيات الـ Assembly وAddressing Modes
 
-## 1. شكل التعليمة
-\`MNEMONIC destination, source\`
-- **Mnemonic**: اسم العملية (\`MOV\`, \`ADD\`).
-- **Operand**: الـ destination والـ source.
+## 1. تعليمات الـ Assembly
+
+تعليمة الـ assembly فيها **mnemonic** (العملية) و**operands** صفر أو أكتر:
+
+    MOV AX, BX
+    ADD AL, 5
+    INC CX
+
+- **MOV destination, source** — الـ destination بياخد الـ source.
+- الـ destination عادةً register أو memory؛ والـ source ممكن register أو memory أو immediate value.
+- الـ operandين لازم يكونوا **نفس الحجم** (8-bit مع 8-bit، و16-bit مع 16-bit).
 
 ## 2. قواعد MOV
-- لازم الـ operands يكونوا **same size**.
-- **ممنوع memory-to-memory** مباشرة.
-- ممنوع تحط \`CS\` كـ destination.
-- **Immediate** مينفعش يكون destination.
-- \`MOV AX, BX\` صح، \`MOV AL, BX\` غلط (size mismatch).
 
-## 3. Addressing modes
-| Mode | الشكل | المعنى |
+صحيح:
+
+    MOV AX, BX          register to register
+    MOV AL, 5           immediate to register
+    MOV AX, [BX]        memory to register
+    MOV [BX], AX        register to memory
+    MOV AX, 1234H       immediate to register
+
+غير صحيح:
+
+    MOV [BX], [SI]      memory to memory غير مسموح
+    MOV AL, 1234H       عدم تطابق الحجم (8-bit مقابل 16-bit)
+    MOV CS, AX          CS مينفعش تتحمل مباشرة بـ MOV
+
+عشان تنقل memory to memory، استخدم register كوسيط.
+
+## 3. أنماط العنونة (Addressing modes)
+
+| النمط | المثال | المعنى |
 |---|---|---|
-| **Immediate** | \`MOV AX, 1234H\` | القيمة نفسها |
-| **Register** | \`MOV AX, BX\` | من register |
-| **Direct** | \`MOV AX, [2000H]\` | من عنوان ثابت |
-| **Register indirect** | \`MOV AX, [BX]\` | العنوان في register |
-| **Based** | \`MOV AX, [BX+4]\` | base + displacement |
-| **Indexed** | \`MOV AX, [SI+4]\` | index + displacement |
-| **Based-indexed** | \`MOV AX, [BX+SI+4]\` | base + index + displacement |
+| **Register** | MOV AX, BX | الـ operand في register |
+| **Immediate** | MOV AX, 1234H | ثابت متشفر في التعليمة |
+| **Direct** | MOV AX, [1234H] | ذاكرة عند offset 1234H |
+| **Register indirect** | MOV AX, [BX] | ذاكرة عند العنوان الموجود في BX |
+| **Based** | MOV AX, [BX+10] | BX زائد displacement |
+| **Indexed** | MOV AX, [SI+10] | SI (أو DI) زائد displacement |
+| **Based-indexed** | MOV AX, [BX+SI+10] | Base + index + displacement |
+| **Implied** | INC AX | الـ operand ضمني |
 
-## 4. Directives
-- \`DB\`: define byte.
-- \`DW\`: define word.
-- \`DD\`: define doubleword.
-- \`EQU\`: ثابت.
-- \`SEGMENT/ENDS\`, \`ASSUME\`.
+الـ base/index registers المسموحة لـ memory operands: **BX, BP, SI, DI** (BX/BP bases، وSI/DI indexes). أما SP فبتستخدم في عمليات stack محددة بس.
 
-## 5. الـ Stack
-- \`PUSH src\`: \`SP = SP − 2\` ثم تخزين.
-- \`POP dst\`: تحميل ثم \`SP = SP + 2\`.
-- الـ stack **LIFO**.
+## 4. الـ Directives وتعريف البيانات
 
-## 6. Procedures و Interrupts
-- \`CALL\` بتحفظ return address على الـ stack وتنقل للـ procedure.
-- \`RET\` بترجع.
-- \`INT n\` بتنادي interrupt handler.
+الـ Directives تعليمات للـ **assembler**، مش للـ CPU.
 
-> **Exam focus:** افرق بين addressing modes، افحص صحة تعليمات MOV، وتتبع الـ stack.
-`,
+| الـ Directive | المعنى |
+|---|---|
+| **DB** | تعريف byte(s) |
+| **DW** | تعريف word(s) |
+| **DD** | تعريف doubleword |
+| **EQU** | تعريف ثابت (constant) |
+| **SEGMENT / ENDS** | بداية/نهاية segment |
+| **ASSUME** | تقول للـ assembler أنهي segment register يقابل أنهي segment |
+| **END** | نهاية ملف الـ source |
+
+مثال:
+
+    DATA SEGMENT
+        num  DB 10
+        arr  DW 100, 200, 300
+    DATA ENDS
+
+## 5. الـ Stack وPUSH/POP
+
+- الـ stack في **SS**، وبيتعنون بـ **SP**.
+- بي grow **لتحت (downward)**.
+- **PUSH source**: SP = SP − 2، وبعدين الـ word بيتخزن في SS:SP.
+- **POP destination**: الـ word اللي في SS:SP بيتحمّل، وبعدين SP = SP + 2.
+- في 8086 بيتدفع/يتشال **16-bit** بس (الـ byte مش مسموح مباشرة).
+- الـ stack **LIFO**، وبيستخدم في procedure calls وinterrupts والحفظ المؤقت.
+
+مثال:
+
+    MOV AX, 1234H
+    PUSH AX        ; SP بتنقص 2
+    POP BX         ; BX = 1234H، وSP بتزيد 2
+
+## 6. الـ Procedures والـ Interrupts
+
+- **CALL** بتدفع return address (IP، وCS في الـ far calls) وتقفز لـ procedure.
+- **RET** بتشيل return address من الـ stack وترجع.
+- **INT n** بتشغّل software interrupt؛ والـ CPU بتدفع FLAGS وCS وIP، وبعدين تقفز لـ interrupt vector.
+- **IRET** بترجع من الـ interrupt وتستعيد FLAGS.
+
+## 7. هيكل البرنامج (Program structure)
+
+أقل برنامج 8086:
+
+    ASSUME CS:CODE, DS:DATA
+    DATA SEGMENT
+        msg DB 'Hello$'
+    DATA ENDS
+
+    CODE SEGMENT
+    START:
+        MOV AX, DATA
+        MOV DS, AX
+        MOV AH, 09H
+        LEA DX, msg
+        INT 21H
+        MOV AH, 4CH
+        INT 21H
+    CODE ENDS
+    END START
+
+الـ segment registers مينفعش تتحمل بقيمة immediate مباشرة؛ حمّل general register الأول، وبعدين انقلها إلى DS.`,
     examples: [
       {
         title: 'Valid and invalid MOV instructions',
@@ -344,53 +511,144 @@ The **effective address** is the offset inside the brackets; the segment comes f
 
   'microprocessor/c4': {
     summaryAr: `
-# الحساب والمنطق والـ Flags والتحكم
+# الحساب والمنطق والـ Flags والتحكم في التدفق
 
 ## 1. الجمع والطرح
-- \`ADD dst, src\`: \`dst = dst + src\`.
-- \`SUB dst, src\`: \`dst = dst − src\`.
-- \`ADC\`: جمع مع **carry**.
-- \`SBB\`: طرح مع **borrow**.
-- \`INC/DEC\`: زيادة/نقصان 1 (بتأثر على الـ flags ما عدا CF).
-- \`CMP dst, src\`: بتعمل \`dst − src\` من غير حفظ الناتج، بس لتحديث الـ flags.
-- \`TEST\`: بتعمل **AND** من غير حفظ الناتج.
+
+| التعليمة | العملية |
+|---|---|
+| **ADD d, s** | d = d + s |
+| **ADC d, s** | d = d + s + CF (جمع مع carry) |
+| **INC d** | d = d + 1 (مش بيأثر على CF) |
+| **SUB d, s** | d = d − s |
+| **SBB d, s** | d = d − s − CF (طرح مع borrow) |
+| **DEC d** | d = d − 1 (مش بيأثر على CF) |
+| **NEG d** | d = 0 − d (two’s complement negation) |
+| **CMP d, s** | بيحسب d − s لكن **مش** بيخزن النتيجة؛ الـ flags بس هي اللي بتتغير |
+
+**ADC وSBB** بيستخدموا في الحساب متعدد الكلمات (multi-word): الـ carry/borrow من الكلمة الأقل بيتضم للكلمة الأعلى.
+
+**CMP** هي أساس الـ conditional jumps: بتضبط الـ flags بالظبط زي SUB، لكن بتسيب الـ operands كما هي.
 
 ## 2. الضرب والقسمة
-- **8-bit MUL**: \`AL × operand → AX\`.
-- **16-bit MUL**: \`AX × operand → DX:AX\`.
-- **8-bit DIV**: \`AX ÷ operand\` → **quotient في AL** و **remainder في AH**.
-- **16-bit DIV**: \`DX:AX ÷ operand\` → **quotient في AX** و **remainder في DX**.
+
+**MUL (unsigned) / IMUL (signed)**
+
+| حجم الـ operand | العملية | النتيجة |
+|---|---|---|
+| 8-bit | AL × operand | **AX** |
+| 16-bit | AX × operand | **DX:AX** |
+
+**DIV (unsigned) / IDIV (signed)**
+
+| حجم الـ operand | المقسوم (Dividend) | خارج القسمة (Quotient) | الباقي (Remainder) |
+|---|---|---|---|
+| 8-bit | AX | **AL** | **AH** |
+| 16-bit | DX:AX | **AX** | **DX** |
+
+القسمة على صفر أو خارج قسمة مش داخل في المدى بيسبب **divide error interrupt**.
 
 ## 3. العمليات المنطقية
-\`AND, OR, XOR, NOT\` — bitwise.
-- \`XOR AX, AX\` بتصفّر الـ register بسرعة.
-- \`TEST\` بتستخدم للفحص من غير تعديل.
 
-## 4. Shifts و Rotates
-- \`SHL\`: ضرب في 2 لكل shift.
-- \`SHR\`: قسمة unsigned على 2.
-- \`SAR\`: قسمة signed مع الحفاظ على الإشارة.
-- \`ROL/ROR/RCL/RCR\`: دوران مع/بدون carry.
+| التعليمة | العملية |
+|---|---|
+| **AND** | bitwise AND — بتستخدم لقناع/تصفير bits |
+| **OR** | bitwise OR — بتستخدم لضبط bits |
+| **XOR** | bitwise XOR — بتستخدم لقلب bits؛ وXOR reg, reg بتصفّر الـ register |
+| **NOT** | bitwise complement (مش بتأثر على الـ flags) |
+| **TEST** | بتعمل AND لكن مش بتخزن النتيجة؛ الـ flags بس هي اللي بتتغير |
+
+**TEST** بالنسبة لـ AND زي **CMP** بالنسبة لـ SUB.
+
+## 4. الـ Shifts والـ Rotates
+
+| التعليمة | التأثير |
+|---|---|
+| **SHL / SAL** | Shift left؛ الـ bits الفاضية بتبقى 0؛ بتضرب في 2 لكل shift |
+| **SHR** | Logical shift right؛ الـ bits الفاضية بتبقى 0؛ بتقسم الـ unsigned على 2 |
+| **SAR** | Arithmetic shift right؛ الـ sign bit بيتنسخ، فبت preserv الإشارة |
+| **ROL** | Rotate left؛ الـ bits اللي بتخرج من الشمال بتدخل من اليمين |
+| **ROR** | Rotate right؛ الـ bits اللي بتخرج من اليمين بتدخل من الشمال |
+| **RCL / RCR** | Rotate through the carry flag |
+
+عدد الـ shift إما 1 أو موجود في **CL**. الـ shifts بتأثر على CF وOF وSF وZF وPF.
+
+**أمثلة (متحققة):**
+
+    AL = 95H, SHR AL,3  → 12H
+    AL = 95H, SHL AL,2  → 54H
+    AL = 36H, SAR AL,1  → 1BH
+    AL = 64H, ROR AL,2  → 19H
 
 ## 5. الـ Flags بعد الحساب
-- **CF**: carry out / borrow.
-- **ZF**: الناتج صفر.
-- **SF**: أعلى bit (الإشارة).
-- **OF**: signed overflow.
-- **PF**: parity of low byte.
-- **AF**: carry من nibble للي بعده.
 
-## 6. Conditional jumps
-\`JZ/JE\`, \`JNZ/JNE\`, \`JC\`, \`JNC\`, \`JS\`, \`JNS\`, \`JO\`, \`JNO\`, \`JA/JB\` (unsigned), \`JG/JL\` (signed).
+- **CF** — carry out من الـ MSB (unsigned overflow/borrow).
+- **ZF** — النتيجة صفر.
+- **SF** — النتيجة سالبة (MSB = 1).
+- **OF** — signed overflow.
+- **PF** — even parity للـ low byte.
+- **AF** — carry من bit 3 إلى bit 4 (بيستخدم في BCD).
 
-## 7. Loops
-\`LOOP label\` بتنقص \`CX\` وتقفز لو \`CX ≠ 0\`.
+**INC/DEC مش بيأثروا على CF**، ودي حاجة بتفاجئ طلاب كتير.
 
-## 8. Procedures و Interrupts
-\`CALL/RET\` للـ procedures، و\`INT/IRET\` للـ interrupts.
+## 6. الـ Conditional Jumps
 
-> **Exam focus:** احسب الناتج والـ flags، افرق بين MUL/DIV، واختر الـ jump الصح signed vs unsigned.
-`,
+الـ conditional jump بتفحص flags اتعملت من تعليمة سابقة (عادةً CMP أو TEST).
+
+| الـ Jump | الشرط |
+|---|---|
+| **JZ / JE** | ZF = 1 (equal / zero) |
+| **JNZ / JNE** | ZF = 0 (not equal) |
+| **JC** | CF = 1 (carry / below) |
+| **JNC** | CF = 0 (no carry / above or equal) |
+| **JS** | SF = 1 (negative) |
+| **JNS** | SF = 0 (non-negative) |
+| **JO** | OF = 1 (overflow) |
+| **JA / JB** | unsigned above / below |
+| **JG / JL** | signed greater / less |
+| **JMP** | unconditional jump |
+
+## 7. الـ Loops
+
+**LOOP label** بتعمل تلقائياً:
+
+1. تنقص **CX**.
+2. تقفز للـ label لو CX ≠ 0.
+
+وهي مكافئة لـ DEC CX وبعدها JNZ. ولو CX بدأت من 0، الـ LOOP هتلف حواليها لـ 65,535 تكرار — وده bug كلاسيكي.
+
+## 8. الـ Procedures والـ Interrupts
+
+- **CALL** بتدفع return address وتقفز.
+- **RET** بتشيل return address.
+- **INT n** بتستدعي interrupt رقم n؛ والـ CPU بتدفع FLAGS وCS وIP، وبعدين تقفز للـ vector.
+- **IRET** بتستعيد IP وCS وFLAGS.
+
+## 9. أمثلة حسابية محلولة
+
+**ADD AL, BL** مع AL = F5H وBL = 0BH:
+
+    F5 + 0B = 100H → AL = 00H, CF = 1
+
+**SUB AX, BX** مع AX = 56BCH وBX = 47CDH:
+
+    56BC − 47CD = 0EEFH, CF = 0
+
+**ADC AL, BL** مع AL = 35H وBL = 25H وCF = 1:
+
+    35 + 25 + 1 = 5BH
+
+**SBB AL, BL** مع AL = 85H وBL = 95H وCF = 1:
+
+    85 − 95 − 1 = EFH (حصل borrow)
+
+**MUL BL** مع AL = 25H وBL = 15H:
+
+    25H × 15H = 0309H → AX = 0309H
+
+**DIV BL** مع AX = 0095H وBL = 15H:
+
+    95H ÷ 15H = 7 والباقي 2 → AL = 07H, AH = 02H`,
     examples: [
       {
         title: 'ADD and the flags',

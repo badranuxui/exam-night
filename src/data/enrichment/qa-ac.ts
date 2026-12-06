@@ -5,42 +5,93 @@ export const qaAcExtras: Record<string, ChapterExtra> = {
     summaryAr: `
 # QA و QC واختبار البرمجيات
 
-## 1. Quality
-**Quality** = درجة مطابقة المنتج للمتطلبات وتوقعات العميل. مش معناها "أغلى" أو "أفخم"، لكن **conformance to requirements** و **fitness for use**.
+## 1. الجودة: نقطة البداية
 
-## 2. Verification vs Validation
-- **Verification**: "Are we building the product **right**?" — بنراجع الـ specs والتصميم والكود (reviews, inspections, static analysis).
-- **Validation**: "Are we building the **right** product?" — بنختبر إن المنتج بيلبي احتياجات المستخدم (testing, UAT).
+**Quality** معناها مطابقة أو تجاوز **توقعات العميل (customer expectations)** والالتزام بـ **المتطلبات (requirements)**. والحكم عليها للعميل، مش للمنتج بس.
 
-## 3. QA vs QC
-| | **QA** | **QC** |
-|---|---|---|
-| Focus | **Prevention** (العمليات) | **Detection** (المنتج) |
-| Scope | العملية كلها | المنتج النهائي |
-| Example | تدريب، standards، process audits | testing، inspection، bug reports |
-| Timing | قبل وأثناء التطوير | بعد إنتاج الـ product |
+فيه مفهومين بيتلخبطوا كتير:
 
-## 4. عمليات QA الأربعة
-1. **Quality planning**.
-2. **Quality assurance** (تنفيذ الخطة).
-3. **Quality control** (فحص النتائج).
-4. **Quality improvement** (تحسين مستمر).
+| المصطلح | المعنى |
+|---|---|
+| **Quality assurance (QA)** | **Process-oriented**. بناء النظام بحيث العيوب تكون **ممنوعة (prevented)**. |
+| **Quality control (QC)** | **Product-oriented**. فحص واختبار الناتج عشان **نكتشف (detect)** العيوب. |
 
-## 5. أنواع الاختبار
-- **Functional**: هل الوظائف شغالة؟
-- **Non-functional**: performance, security, usability.
-- **Regression**: التأكد إن التعديل مكسرش حاجة قديمة.
-- **Unit → Integration → System → Acceptance**.
-- **Black-box**: من غير معرفة الكود.
-- **White-box**: بمعرفة الكود والمسارات.
+- الـ QA **proactive** — بيحصل **قبل** وأثناء التطوير.
+- الـ QC **reactive** — بيحصل **بعد** ما الشغل ينتج.
+- الـ QA بيسأل: *"هل إحنا بنعمل الحاجات الصح بالطريقة الصح؟"*
+- الـ QC بيسأل: *"هل الناتج ده بالتحديد صحيح؟"*
 
-## 6. Modern QA
-- **Shift-left**: الاختبار يبدأ بدري.
-- **Automation** و **CI/CD**.
-- **Agile**: testing مستمر مع كل sprint.
+> **حيلة الحفظ:** QA = **A**void defects (منع). QC = **C**atch defects (اكتشاف).
 
-> **Exam focus:** افرق بين QA/QC و verification/validation، واعرف مستويات الاختبار.
-`,
+## 2. Verification مقابل Validation
+
+| Verification | Validation |
+|---|---|
+| *هل إحنا بنبني المنتج **صح**؟* | *هل إحنا بنبني **المنتج الصح**؟* |
+| بتفحص مقابل **المواصفات (specifications)** | بتفحص مقابل **احتياجات المستخدم (user needs)** |
+| Static: reviews, inspections, walkthroughs | Dynamic: تشغيل البرنامج فعلاً |
+| بتتعمل أثناء التطوير | بتتعمل في النهاية / مع المستخدم |
+
+ملخص كلاسيكي: **verification = "did we build it right?", validation = "did we build the right thing?"**
+
+## 3. عمليات الـ QA الأربعة
+
+1. **Test planning** — حدد تختبر إيه، والنطاق، والجدول، والموارد.
+2. **Test design** — اكتب test cases وسيناريوهات تحاكي الاستخدام الحقيقي، بما فيهم edge cases.
+3. **Test execution** — شغّل الاختبارات اليدوية والآلية وسجّل السلوك الفعلي.
+4. **Defect tracking** — سجّل كل bug وصنّفه ورتب أولويته وتابعه لحد ما يتعاد اختباره ويتقفل.
+
+## 4. ليه الـ QA مهم
+
+- بيكتشف العيوب **بدري**، وقت ما إصلاحها رخيص.
+- بيضمن **الالتزام (compliance)** بالمعايير واللوائح (مثلاً OWASP Top 10 للأمان).
+- بيدعم **التحسين المستمر** للعمليات.
+- بيحسّن **الكفاءة** بأتمتة الفحوصات المتكررة.
+- بيحمي **السمعة (reputation)** و**رضا العميل**.
+
+**تكلفة العيب بتزيد** بشكل هائل كل ما يتكتشف متأخر: bug في المتطلبات إصلاحه رخيص، وbug في الإنتاج مكلف جداً.
+
+## 5. أنواع اختبار البرمجيات
+
+| النوع | بيفحص إيه |
+|---|---|
+| **Functional testing** | المنتج بيعمل اللي المفروض يعمله |
+| **Performance testing** | الحمل والضغط وconcurrency والحجم وقت الذروة |
+| **Security testing** | الحماية من الهجمات وتسريب البيانات (OWASP Top 10) |
+| **Usability testing** | سهولة الاستخدام والتنقل وUI وتجربة المستخدم |
+| **Compatibility testing** | الشغل على أنظمة وتصفحات وأجهزة وأحجام شاشات مختلفة |
+| **Regression testing** | المميزات القديمة لسه شغالة بعد التغيير |
+| **Unit testing** | دالة أو module واحدة بمعزل عن الباقي |
+| **Integration testing** | الـ modules بتشتغل صح مع بعض |
+| **System testing** | النظام الكامل مقابل المتطلبات |
+| **Acceptance testing** | العميل موافق إن المنتج بيلبي احتياجاته |
+
+**مستويات الاختبار** عادةً بتمشي: **unit → integration → system → acceptance**.
+
+## 6. Black-box مقابل White-box
+
+- **Black-box testing** — الـ tester بيشوف الـ inputs والـ outputs بس، مش الكود. التقنيات: equivalence partitioning وboundary value analysis وdecision tables.
+- **White-box testing** — الـ tester بيشوف الكود والهيكل الداخلي. التقنيات: statement coverage وbranch coverage وpath testing.
+- **Grey-box** — معرفة جزئية بالداخل.
+
+## 7. ممارسات الـ QA الحديثة
+
+- **Shift-left testing** — حرّك الـ QA بدري، في المتطلبات والتصميم، عشان تكتشف العيوب أسرع.
+- **Test automation** — اختبارات قابلة للتكرار بتشغلها أدوات، وضرورية في CI/CD pipelines.
+- **CI/CD** — continuous integration وcontinuous delivery، مع اختبارات آلية عند كل تغيير.
+- **AI وmachine learning في الاختبار** — توليد test cases، والتوقع بالمناطق الخطرة، وself-healing tests.
+- **Cloud-based testing environments** — بنية اختبار قابلة للتوسع وon-demand.
+
+## 8. الـ QA في فرق Agile
+
+في Agile، الـ QA **مش مرحلة منفصلة في الآخر**. مهندس الـ QA:
+
+- بينضم لـ **requirement refinement** عشان المتطلبات تكون قابلة للاختبار،
+- بيكتب **acceptance criteria** مع الفريق،
+- بيعمل أتمتة لاختبارات **regression**،
+- بيشتغل باستمرار جوه الـ sprint بدل مرحلة اختبار نهائية.
+
+المتطلب الغامض زي "المنتج لازم يكون سريع" بيبقى قابل للاختبار بس لما يتحول لحاجة قابلة للقياس: "نتائج البحث لازم تظهر في **أقل من ثانية**".`,
     examples: [
       {
         title: 'QA or QC?',
@@ -91,41 +142,109 @@ The classic order is **unit → integration → system → acceptance**.`,
 
   'qa-ac/c2': {
     summaryAr: `
-# أدوات الجودة و SPC
+# أدوات الجودة وStatistical Process Control
 
-## 1. أدوات الجودة السبعة
-1. **Pareto chart**: ترتيب المشاكل حسب التكرار (80/20).
-2. **Cause-and-effect (Ishikawa / fishbone)**: أسباب المشكلة (Man, Machine, Material, Method, Measurement, Environment).
-3. **Check sheet**: تسجيل البيانات.
-4. **Histogram**: توزيع البيانات.
-5. **Scatter diagram**: العلاقة بين متغيرين.
-6. **Control chart**: متابعة العملية مع **UCL/LCL**.
-7. **Flowchart**: خطوات العملية.
+## 1. أدوات الجودة السبع الأساسية
 
-## 2. أنواع التباين
-- **Common-cause**: تباين طبيعي داخل العملية.
-- **Special-cause**: سبب غير طبيعي لازم يتصلح.
-- **Control chart** بيفرّق بينهم.
+دي الأدوات الكلاسيكية لحل المشاكل المستخدمة في الـ QC والتحسين المستمر:
 
-## 3. تكاليف الجودة
-- **Prevention cost**: منع العيوب.
-- **Appraisal cost**: الفحص والاختبار.
-- **Internal failure cost**: عيوب اتكتشفت قبل التسليم.
-- **External failure cost**: عيوب وصلت للعميل (الأغلى).
+| الأداة | الغرض |
+|---|---|
+| **Check sheet** | نموذج منظم لجمع البيانات بشكل متسق |
+| **Histogram** | بيوضح توزيع مجموعة بيانات |
+| **Pareto chart** | بيرتب المشاكل حسب التكرار أو التأثير (قاعدة 80/20) |
+| **Cause-and-effect (Fishbone / Ishikawa) diagram** | بيلاقي **السبب الجذري (root cause)** للمشكلة |
+| **Scatter diagram** | بيوضح العلاقة بين متغيرين |
+| **Control chart** | بيمتابع هل العملية مستقرة عبر الزمن |
+| **Flow chart** | بيرسم خطوات العملية |
 
-## 4. Sampling
-- **Acceptance sampling**: فحص عينة وتقرر تقبل الـ lot أو لا.
-- **AQL**: أعلى نسبة عيوب مقبولة.
-- **LTPD**: نسبة العيوب اللي لازم ترفضها.
+### تحليل Pareto
 
-## 5. Process capability
-- **Cp** = \`(USL − LSL) / 6σ\` — بيقيس الاتساع بالنسبة للـ spec.
-- **Cpk** = \`min(USL − μ, μ − LSL) / 3σ\` — بيقيس الاتساع **والتمركز**.
-- **Cpk ≥ 1.33** مقبول في العادة.
-- **Six Sigma** = **3.4 DPMO**.
+- مبني على **قاعدة 80/20**: تقريباً **80% من المشاكل بتيجي من 20% من الأسباب**.
+- الأعمدة بتترتب من **الأكبر للأصغر**، مع خط نسبة تراكمية (cumulative percentage).
+- استخدمه عشان تحدد **أنهي مشكلة تهاجمها الأول**.
 
-> **Exam focus:** اختار الأداة الصح، احسب Cp/Cpk، واعرف أنواع التكاليف.
-`,
+### Cause-and-effect (Ishikawa) diagram
+
+- بيتسمى كمان **fishbone diagram** بسبب شكله.
+- الأثر (المشكلة) هو الرأس؛ والأسباب هي العظام.
+- الأسباب غالباً بتتجمع في **6 Ms**: Man, Machine, Material, Method, Measurement, Mother Nature (environment).
+- استخدمه في **root-cause analysis**، مش لترتيب الأولويات.
+
+> **اختصار الامتحان:** *root cause* → **Fishbone/Ishikawa**. *ترتيب أولويات المشاكل* → **Pareto**.
+
+### Control charts
+
+الـ control chart بيرسم مقياس العملية عبر الزمن بتلات خطوط:
+
+- **UCL** — upper control limit
+- **CL** — centre line (متوسط العملية)
+- **LCL** — lower control limit
+
+العملية بتكون **in statistical control** لما كل النقاط تقع داخل الحدود ومفيش نمط غير عشوائي. النقاط خارج الحدود، أو الاتجاهات (trends) والـ runs، بتدل على **special-cause variation**.
+
+نوعين من التباين (variation):
+
+- **Common-cause variation** — عشوائية طبيعية متأصلة في العملية. قلّلها بتغيير العملية نفسها.
+- **Special-cause variation** — حدث غير عادي وقابل للتحديد (assignable). لاقي السبب وشيله.
+
+## 2. فئات تكلفة الجودة
+
+| التكلفة | المعنى | مثال |
+|---|---|---|
+| **Prevention cost** | تجنّب العيوب قبل حدوثها | تدريب، quality planning |
+| **Appraisal cost** | اكتشاف العيوب | فحص، اختبار |
+| **Internal failure cost** | عيوب اتكتشفت **قبل** التسليم | rework، scrap |
+| **External failure cost** | عيوب اتكتشفت **بعد** التسليم | warranty، recalls، فقدان عملاء |
+
+**External failure هي أغلى فئة**. والهدف إنك تصرف أكتر على prevention وappraisal عشان تقلل تكاليف الفشل.
+
+## 3. المعاينة الإحصائية والفحص
+
+فحص كل وحدة (100% inspection) غالباً مستحيل أو مكلف جداً، عشان كده بنعمل **sampling**.
+
+- **Population** — كل مجموعة الوحدات.
+- **Sample** — مجموعة جزئية بتستخدم للاستدلال على الـ population.
+- **Sampling plan** — بيحدد حجم العينة ومعايير القبول/الرفض.
+- **Acceptance sampling** — تقرر تقبل **lot** بناءً على عينة.
+- **AQL (Acceptable Quality Level)** — مستوى العيوب اللي بيتعتبر مقبول.
+- **LTPD (Lot Tolerance Percent Defective)** — مستوى العيوب اللي بيتعتبر غير مقبول.
+- **Producer's risk (α)** — رفض lot جيد.
+- **Consumer's risk (β)** — قبول lot سيئ.
+
+الـ sampling دايماً بيحمل مخاطرة؛ والخطة بتوازن بين تكلفة الفحص ومخاطرة قبول جودة سيئة.
+
+## 4. قدرة العملية (Process capability)
+
+**Cp** و**Cpk** بيقيسوا هل العملية تقدر تحقق حدود المواصفات (specification limits).
+
+    Cp  = (USL − LSL) / (6σ)
+    Cpk = min(USL − μ, μ − LSL) / (3σ)
+
+- **USL / LSL** — upper وlower specification limits.
+- **σ** — الانحراف المعياري (standard deviation) للعملية.
+- **Cp** بيقيس القدرة المحتملة (الانتشار spread بس).
+- **Cpk** بيقيس القدرة الفعلية، وبيحسب **التمركز (centring)**.
+- Cpk ≥ 1.33 مطلوب عادةً؛ وSix Sigma بيقابل تقريباً **2 defects per billion** (Cpk = 2 على المدى القصير)، أو **3.4 DPMO** على المدى الطويل.
+
+## 5. قراءة الـ Histogram
+
+- **Normal distribution** — شكل جرس ومتماثل؛ mean = median = mode.
+- **Skewed** — ذيل طويل في ناحية واحدة.
+- **Bimodal** — قمتين، وده بيوحي بمجموعتين مختلطتين.
+- **Shifted** — التوزيع كله مزحزح عن الهدف.
+
+## 6. اختيار الأداة الصح
+
+| السؤال | الأداة |
+|---|---|
+| إيه أكتر المشاكل تكراراً؟ | Pareto chart |
+| ليه المشكلة دي حصلت؟ | Fishbone diagram |
+| هل العملية مستقرة عبر الزمن؟ | Control chart |
+| إيه شكل البيانات؟ | Histogram |
+| هل فيه علاقة بين متغيرين؟ | Scatter diagram |
+| إزاي العملية بتتحرك؟ | Flow chart |
+| إزاي أجمع بيانات متسقة؟ | Check sheet |`,
     examples: [
       {
         title: 'Pareto analysis',
@@ -202,38 +321,100 @@ If \`Cpk\` were below 1, the process would produce defects outside the spec.`,
 
   'qa-ac/c3': {
     summaryAr: `
-# Lean و Six Sigma والتحسين المستمر
+# Lean وSix Sigma والتحسين المستمر
 
-## 1. Lean
-**Lean** = تقليل الـ **waste (Muda)** وزيادة القيمة للعميل.
-- **Value stream mapping**: رسم رحلة القيمة.
-- **5S**: Sort, Set in order, Shine, Standardise, Sustain.
-- **Kanban**: نظام سحب بصري.
-- **Poka-yoke**: منع الخطأ قبل حدوثه.
-- **Kaizen**: تحسين مستمر صغير.
-- أنواع الـ waste: **overproduction, waiting, transport, overprocessing, inventory, motion, defects** (TIMWOOD).
+## 1. تفكير Lean
+
+**Lean** فلسفة بتحقق أقصى **قيمة للعميل (customer value)** عن طريق إزالة **الهدر (waste)** — بالمصطلح الياباني *muda*.
+
+**الهدر الثمانية (eight wastes)** بيتحفظوا غالباً بكلمة **DOWNTIME**:
+
+| الحرف | الهدر |
+|---|---|
+| **D** | Defects (العيوب) |
+| **O** | Overproduction (الإنتاج الزائد) |
+| **W** | Waiting (الانتظار) |
+| **N** | Non-utilised talent (المواهب غير المستغلة) |
+| **T** | Transportation (النقل) |
+| **I** | Inventory (المخزون) |
+| **M** | Motion (الحركة) |
+| **E** | Extra processing (معالجة زيادة) |
+
+أدوات Lean:
+
+- **Value Stream Mapping (VSM)** — ارسم تدفق القيمة وحدد الخطوات اللي مش بتضيف قيمة.
+- **5S** — Sort, Set in order, Shine, Standardise, Sustain؛ طريقة لتنظيم مكان العمل.
+- **Kanban** — نظام pull بصري بيحدد الشغل الجاري (work in progress).
+- **Just-in-Time (JIT)** — أنتج بس اللي محتاجه، وقت ما تحتاجه.
+- **Poka-yoke** — mistake-proofing بحيث الأخطاء متقدرش تحصل.
+- **Kaizen** — تحسين مستمر بتغييرات **صغيرة تدريجية** بيعملها الكل.
 
 ## 2. Six Sigma
-منهجية لتقليل التباين والعيوب لحد **3.4 DPMO**.
-- **DMAIC** (تحسين عملية موجودة): Define, Measure, Analyse, Improve, Control.
-- **DMADV** (تصميم عملية جديدة): Define, Measure, Analyse, Design, Verify.
-- **Belts**: Yellow, Green, Black, Master Black.
-- **Y = f(x)**: الناتج \`Y\` دالة في المدخلات \`x\`.
 
-## 3. Lean vs Six Sigma vs TQM
-- **Lean**: سرعة وتقليل waste.
-- **Six Sigma**: دقة وتقليل variation.
-- **TQM**: ثقافة وفلسفة شاملة للجودة.
-- **Lean Six Sigma** = الاتنين مع بعض.
+**Six Sigma** منهجية **data-driven** بتقلل **التباين (variation)** والعيوب.
 
-## 4. PDCA
-**Plan → Do → Check → Act** — دورة Deming للتحسين المستمر.
+- الهدف: **3.4 defects per million opportunities (DPMO)** — يعني 99.99966% صح.
+- النموذج الأساسي: **Y = f(x)** — الناتج Y دالة في متغيرات الـ input/process اللي هي x.
+- وهي **project-oriented** و**defect-centric**، وليها هرمية محددة من الـ **belts**.
+
+### DMAIC — لتحسين عملية موجودة
+
+| المرحلة | المعنى | النشاط الأساسي |
+|---|---|---|
+| **D** | Define | حدد المشكلة والهدف ومتطلبات العميل |
+| **M** | Measure | قِس الأداء الحالي واجمع البيانات |
+| **A** | Analyse | لاقي الأسباب الجذرية للتباين |
+| **I** | Improve | نفّذ الحل وتأكد منه |
+| **C** | Control | وحّد وراقب عشان المكاسب تستمر |
+
+### DMADV — لتصميم عملية جديدة (DFSS)
+
+**D**efine, **M**easure, **A**nalyse, **D**esign, **V**erify. بتستخدم لما تكون العملية لسه مش موجودة أو مش قابلة للإصلاح (Design for Six Sigma).
+
+### الـ Six Sigma Belts
+
+- **White belt** — وعي عام.
+- **Yellow belt** — بيساعد المشاريع والأدوات الأساسية.
+- **Green belt** — بيقود مشاريع صغيرة part-time.
+- **Black belt** — بيقود مشاريع معقدة full-time وبيوجّه green belts.
+- **Master black belt** — بيملك الاستراتيجية ويدرّب الـ belts.
+
+## 3. Lean مقابل Six Sigma مقابل TQM
+
+| البُعد | Lean | Six Sigma | TQM |
+|---|---|---|---|
+| **التركيز الأساسي** | إزالة الهدر | تقليل التباين والعيوب | بناء ثقافة جودة |
+| **الهدف** | تدفق سريع وسلس | 3.4 DPMO واستقرار إحصائي | تحسين مستمر في كل حاجة |
+| **الطريقة** | VSM, 5S, Kanban | DMAIC, DMADV, statistics | PDCA, quality circles |
+| **دور الموظف** | فرق تشغيل بتشيل الهدر | هرمية belts محددة | تمكين كامل للكل |
+| **الطبيعة** | مستوى التدفق والعملية | مشاريع وموجّه مالياً | تغيير ثقافي على مستوى المنظمة |
+
+**Lean Six Sigma** بيجمع الاتنين: Lean بيشيل الهدر ويسرّع التدفق، وSix Sigma بيقلل التباين والعيوب.
+
+## 4. التحسين المستمر وPDCA
+
+دورة **PDCA** (دورة Deming) هي محرك التحسين المستمر:
+
+1. **Plan** — حدد المشكلة وخطّط للتغيير.
+2. **Do** — نفّذ التغيير على نطاق صغير.
+3. **Check** — قِس النتائج مقابل الخطة.
+4. **Act** — وحّد اللي نجح، أو عدّل وكرر.
+
+**Kaizen** هي الجانب الثقافي لنفس الفكرة: الكل، كل يوم، بيعملوا تحسينات صغيرة.
 
 ## 5. Benchmarking
-مقارنة أداء المنظمة بأفضل الممارسات (داخلية، تنافسية، وظيفية، عامة).
 
-> **Exam focus:** افرق بين DMAIC و DMADV، اعدّد 5S وأنواع الـ waste، واعرف Y = f(x).
-`,
+الـ **Benchmarking** بيقارن عمليات وأداء المنظمة بـ **المنافسين أو قادة الصناعة** عشان يلاقي الفجوات ويتبنى أفضل الممارسات.
+
+الأنواع: internal وcompetitive وfunctional وgeneric.
+
+## 6. فخاخ شائعة في الامتحان
+
+- Kaizen **مستمر وصغير وتدريجي** — مش تغيير كبير لمرة واحدة.
+- الـ Benchmarking بيقارن بـ **الأفضل**، مش بماضيك أنت.
+- DMAIC لـ **تحسين** عملية موجودة؛ وDMADV لـ **تصميم** عملية جديدة.
+- هدف Six Sigma هو **3.4 DPMO**، مش صفر عيوب حرفياً.
+- Lean بيشيل **الهدر**؛ وSix Sigma بيشيل **التباين**.`,
     examples: [
       {
         title: 'DMAIC in practice',
@@ -298,45 +479,87 @@ Reference points:
 
   'qa-ac/c4': {
     summaryAr: `
-# TQM ورجال الجودة وأنظمة الجودة
+# TQM ورواد الجودة وأنظمة الجودة
 
-## 1. TQM
-**Total Quality Management** فلسفة إدارية بتخلي الجودة مسؤولية **كل فرد** في المنظمة، وبتfocus على **العميل** و**التحسين المستمر**.
+## 1. إدارة الجودة الشاملة (TQM)
+
+**TQM** منهج إداري شامل بيسعى لـ **نجاح طويل المدى عن طريق رضا العميل**. وبيشرك **كل فرد** في المنظمة في تحسين العمليات والمنتجات والخدمات والثقافة.
+
+الـ TQM **culture-centric** و**organisation-wide**، على عكس Six Sigma اللي project-oriented وdefect-centric.
 
 ### مبادئ TQM السبعة
-1. **Customer focus**.
-2. **Leadership**.
-3. **Involvement of people**.
-4. **Process approach**.
-5. **System approach to management**.
-6. **Continual improvement**.
-7. **Fact-based decision making** + **mutually beneficial supplier relationships**.
 
-## 2. مين المسؤول عن الجودة؟
-**كل الموظفين** من الإدارة العليا لأصغر عامل — مش قسم الجودة لوحده.
+1. **Customer focus** — حقق وتجاوز توقعات العميل.
+2. **Total employee involvement** — الجودة مسؤولية الكل؛ مكّن الموظفين.
+3. **Process-centred** — أدِر وحسّن العملية، مش النتيجة بس.
+4. **Integrated system** — المنظمة شبكة مترابطة؛ عيب في جزء بيأثر على الكل.
+5. **Strategic and systematic approach** — ضمّن الجودة في الرؤية والرسالة والاستراتيجية طويلة المدى.
+6. **Continual improvement** — الجودة مش بتنتهي؛ استخدم دورة PDCA.
+7. **Fact-based decision making** — القرارات مبنية على بيانات، مش آراء أو تخمين.
 
-## 3. رجال الجودة
-- **Deming**: PDCA، 14 point، الإدارة مسؤولة عن 85% من المشاكل.
-- **Juran**: **Quality trilogy** (planning, control, improvement)، و**Pareto**.
-- **Crosby**: **"Quality is free"**، **Zero Defects**، **cost of non-conformance**.
-- **Ishikawa**: **Fishbone diagram**، **quality circles**، **company-wide quality control**.
-- **Feigenbaum**: **Total Quality Control**.
-- **Taguchi**: **robust design** و loss function.
+> **فخ الامتحان:** "Hierarchical, rigid decision-making" **مش** مبدأ من مبادئ TQM. الـ TQM بيفضّل التمكين والعمل الجماعي.
 
-## 4. PDCA
-**Plan → Do → Check → Act** — التحسين المستمر.
+## 2. مين المسؤول عن الجودة في TQM؟
 
-## 5. أنظمة الجودة
-- **ISO 9001**: متطلبات **QMS**.
-- **ISO 14001**: البيئة.
-- **Six Sigma / Lean**: منهجيات تحسين.
-- **EFQM**: نموذج التميز.
+**الكل** — من الإدارة العليا لحد العاملين في الصف الأول. الـ TQM مش بيحط الجودة في قسم QC لوحده.
 
-## 6. ثقافة الجودة
-**Empowerment**، **quality at the source**، **quality circles**، و**open communication**.
+## 3. رواد الجودة (Quality gurus)
 
-> **Exam focus:** اربط كل guru بفكرته، اعدّد مبادئ TQM، واعرف ISO 9001.
-`,
+| الرائد | المساهمة الأساسية |
+|---|---|
+| **W. Edwards Deming** | دورة PDCA، و14 نقطة، وstatistical quality control؛ "quality is everyone's responsibility" |
+| **Joseph Juran** | ثلاثية الجودة: **quality planning, quality control, quality improvement**؛ وروّج لمبدأ Pareto |
+| **Philip Crosby** | "**Quality is free**"؛ و**zero defects**؛ وتكلفة عدم المطابقة |
+| **Kaoru Ishikawa** | Fishbone diagram، وquality circles، وcompany-wide quality control في اليابان |
+| **Genichi Taguchi** | Quality loss function؛ والتصميم للصلابة (design for robustness) |
+| **Armand Feigenbaum** | صاغ مصطلح **total quality control**؛ والجودة وظيفة الكل |
+| **Walter Shewhart** | اخترع **control chart**؛ والفكرة الأصلية لـ PDCA |
+
+## 4. PDCA والتحسين المستمر
+
+**Plan → Do → Check → Act** هو العمود الفقري لمبدأ التحسين المستمر في TQM. وكل لفة في الدورة بترفع المعيار، فالتحسين مش بينتهي.
+
+## 5. أنظمة ومعايير الجودة
+
+**عائلة ISO 9000** — معايير دولية لـ **quality management systems (QMS)**.
+
+- **ISO 9001** — المعيار القابل للاعتماد (certifiable) لـ QMS، ومبني على process approach وcustomer focus.
+- الاعتماد بيتطلب عمليات موثقة، وinternal audits، وmanagement review، وتحسين مستمر.
+- ISO 9000 بتوفر المصطلحات والأسس؛ وISO 9001 بتحدد المتطلبات.
+
+معايير تانية:
+
+- **ISO 14000** — الإدارة البيئية.
+- **ISO 45001** — الصحة والسلامة المهنية.
+- **CMMI** — capability maturity model لعمليات البرمجيات.
+
+## 6. ثقافة الجودة والتمكين
+
+الـ TQM بينجح بس لما الثقافة تدعمه:
+
+- **Leadership commitment** — الإدارة العليا لازم تقود، مش توافق بس.
+- **Empowerment** — موظفي الصف الأول يقدروا يوقفوا الخط ويصلحوا المشاكل.
+- **Teamwork وquality circles** — مجموعات صغيرة بتحل المشاكل مع بعض.
+- **Training** — الكل محتاج الأدوات عشان يحسّن.
+- **Recognition** — كافئ التحسين، مش الإنتاج بس.
+
+## 7. TQM مقابل الإدارة التقليدية
+
+| التقليدية | TQM |
+|---|---|
+| الجودة وظيفة قسم QC | الجودة وظيفة الكل |
+| فحص في الآخر | منع من البداية |
+| قرارات بالرأي أو بالرتبة | قرارات بالحقائق والبيانات |
+| تركيز على الإنتاج قصير المدى | تركيز على العميل طويل المدى |
+| لوم الأفراد | تحسين العملية |
+
+## 8. فخاخ شائعة في الامتحان
+
+- "الجودة مسؤولية قسم QC" **غلط** في ظل TQM.
+- التركيز الأساسي لـ TQM هو **التحسين المستمر في كل جوانب المنظمة**.
+- **Benchmarking** بيقارن بالمنافسين/قادة الصناعة.
+- **Quality at the source** معناها إن الموظفين يكتشفوا ويصححوا العيوب في كل مرحلة، مش يفحصوا في الآخر بس.
+- **Customer feedback** بيتستخدم لتحسين المنتجات والخدمات باستمرار، مش للوم الموظفين.`,
     examples: [
       {
         title: 'Match the guru to the idea',

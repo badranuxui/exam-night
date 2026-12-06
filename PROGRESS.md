@@ -67,6 +67,7 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
 - **Scanned Data Structures exams OCR'd and mined.** `tools/ocr.py` (RapidOCR) + `tools/ocr-scans.sh` produced `content/ocr/`. The 2023/2024 and 2025/2026 finals, the solved midterm and the Arabic midterm added **73 new questions** (Data Structures 84 → 157). Answers were taken from the marked/circled options in the scans.
 - The exam countdown was **removed from the Home page** because no real exam timetable exists yet. The component (`src/components/ExamCountdown.tsx`) is kept for when the schedule arrives.
 - **Bilingual explanations:** every one of the 30 chapters now has an Arabic explanation (`summaryAr`) that keeps the English technical terms. In Arabic UI the Arabic explanation is shown by default, with a per-chapter **Arabic ⇄ English** toggle. Questions stay English in both modes.
+- **Full Arabic parity:** all 30 `summaryAr` blocks were rewritten to match the English explanations section for section — same headings, tables, code fences and worked examples, with **≥70% Arabic word ratio** and translated example captions/solutions. Enforced automatically by `tools/language-parity-test.mjs` (use `node tools/set-summary-ar.mjs <file> <subject/chapter> <md>` to update one chapter safely). `tools/rtl-test.mjs` additionally verifies Arabic RTL alignment, table direction, right-aligned headers and clean rendering in the browser.
 - **Worked examples:** 57 examples (C++, SQL, Prolog, assembly, HTML/CSS/JS, and solved problems) live in `src/data/enrichment/` and render in a dedicated **Examples** tab with code blocks and bilingual captions/solutions.
 - **Lecture-order restructure:** Data Structures now has **8 chapters** matching the eight lectures — Overview, Pointers and Arrays, Linked Lists, Stacks, Queue, Trees, Binary Search Trees, Graphs — with the existing 157 questions redistributed and renumbered. No two lectures are merged.
 - **New question banks added:** the 247-question Data Structures MCQ bank, the 85-question True/False bank, and the Database question bank were parsed, deduplicated against existing questions, and merged into `src/data/extra-questions.ts`. Data Structures grew 157 → 265, Database 78 → 109. Total **545 → 684**.
@@ -87,6 +88,8 @@ Every subject has: English summaries, **Arabic explanations** (English terms pre
   - `tools/ds-test.mjs` — Data Structures subject end to end.
   - `tools/all-subjects-test.mjs` — all 7 subjects: pages, chapter counts, quiz start/answer/feedback, flashcard counts, totals.
   - `tools/bilingual-test.mjs` — Arabic/English explanations, examples tab, language toggle, English quiz prompts.
+  - `tools/language-parity-test.mjs` — Arabic summaries must match English structure (headings, tables, code fences, ≥70% Arabic word ratio, example captions/solutions).
+  - `tools/rtl-test.mjs` — Arabic explanation renders RTL with right-aligned headings and table headers, no escaped-character artefacts.
   - `tools/verify-live.mjs` — checks the deployed GitHub Pages site (684 total, Data Structures chapter/quiz).
 
 ### In progress

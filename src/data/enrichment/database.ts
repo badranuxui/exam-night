@@ -3,40 +3,94 @@ import type { ChapterExtra } from '../../types'
 export const databaseExtras: Record<string, ChapterExtra> = {
   'database/c1': {
     summaryAr: `
-# مقدمة في قواعد البيانات
+# مقدمة في نظم قواعد البيانات
 
-## 1. Data و Information و Database
-- **Data**: حقائق خام من غير معنى (مثال: 25، "Ali"، 90).
-- **Information**: بيانات اتعالجت واتنظمت وبقى لها معنى (مثال: "الطالب Ali عمره 25 سنة").
-- **Database**: مجموعة منظمة من الـ data المترابطة، بتخزن إلكترونيًا وبتتم إدارتها بواسطة **DBMS**.
+## 1. البيانات والمعلومات وقواعد البيانات
 
-## 2. مشاكل الـ file-based approach
-قبل الـ DBMS كان كل تطبيق بيحتفظ بملفاته لوحده، وده سبب مشاكل مشهورة:
-- **Data redundancy**: نفس البيانات متكررة في أكتر من ملف.
-- **Data inconsistency**: نسخة بتتعدل ونسخة تانية لأ.
-- **Data isolation**: البيانات متفرقة وصعب تجمعها في تقرير واحد.
-- **Concurrency problems**: أكتر من مستخدم بيعدل نفس الملف في نفس الوقت.
-- **Weak security و integrity**: صعب تفرض rules على كل الملفات.
-- **Program–data dependence**: أي تغيير في شكل الملف بيكسر البرنامج.
+- **Data** — حقائق خام ملهاش معنى لوحدها: اسم، رقم، تاريخ، سعر.
+- **Information** — بيانات اتعالجت واتنظمت واتعطى لها معنى، فتقدر تساعد في اتخاذ قرار.
+- **Database** — مستودع منظم لبيانات مترابطة، مصمم للتخزين والاسترجاع والصيانة بكفاءة.
+- **DBMS** — نظام البرمجيات اللي بيسمح للمستخدم بـ **define, construct, manipulate and share** قاعدة البيانات.
 
-## 3. مميزات الـ DBMS
-بيقلل الـ redundancy، بيضمن الـ integrity و **data independence**، بيوفر **concurrency control** و **backup/recovery**، وبيخلي البيانات مشتركة بين كل التطبيقات.
+> صيغة الامتحان: *A DBMS is a computerized system that enables users to create and maintain a database.*
+> متلخبطش بين الاتنين: الـ **database** هي البيانات نفسها، والـ **DBMS** هو البرنامج اللي بيديرها.
 
-## 4. Metadata و Data dictionary
-- **Metadata**: بيانات عن البيانات (اسم الجدول، نوع العمود، الحجم…).
-- **Data dictionary**: مكان تخزين الـ metadata، وبيعرف الـ DBMS شكل كل object.
+**ليه المعلومات مهمة:** المعلومات الجيدة وفي وقتها ومناسبة للموضوع هي مفتاح اتخاذ القرار، والقرارات الجيدة هي مفتاح بقاء أي منظمة.
 
-## 5. Architecture
-- **External level**: الـ views اللي كل مستخدم بيشوفها.
-- **Conceptual level**: الشكل المنطقي الكامل للبيانات.
-- **Internal level**: طريقة التخزين الفعلية على الـ disk.
-الـ **data independence** معناها تغيير level من غير ما تكسر اللي فوقه.
+## 2. أنواع قواعد البيانات
 
-## 6. الـ DBA
-مسؤول عن التصميم، الأمان، الـ backup والـ recovery، ضبط الأداء، وإدارة المستخدمين والصلاحيات.
+| النوع | طريقة تخزين البيانات | الاستخدام المعتاد |
+|---|---|---|
+| **Relational** | جداول (صفوف وأعمدة) | معظم أنظمة الأعمال، وهو محور الكورس |
+| **Hierarchical** | هيكل شجرة (parent–child) | الأنظمة القديمة وأنظمة الملفات |
+| **Network** | Graph من الكائنات والعلاقات | علاقات many-to-many المعقدة |
+| **Object-oriented / NoSQL** | Objects، documents، key-value، graphs | البيانات الحديثة الكبيرة والمرنة |
 
-> **Exam focus:** اعرف تفرق بين data و information، اعدّد مشاكل الملفات، واشرح الـ three-level architecture.
-`,
+قواعد البيانات كمان ممكن تتخصص حسب المحتوى: multimedia (صور وفيديو وصوت)، و**GIS** (خرائط وطقس وصور أقمار صناعية)، و**data warehouses / OLAP** (تحليل لدعم القرار)، وreal-time وactive databases (تحكم صناعي)، وweb search indexes.
+
+## 3. ليه قواعد البيانات؟ مشاكل أسلوب الملفات
+
+قبل الـ DBMS، كل قسم كان بيحتفظ بملفاته لوحده. ده خلق ست مشاكل كلاسيكية:
+
+1. **Data redundancy** — نفس الحقيقة متخزنة في كذا ملف، فبتضيع مساحة ومجهود.
+2. **Data inconsistency** — نسخ مختلفة من نفس الحقيقة بتتناقض (مثلاً عنوانين مختلفين لعميل واحد).
+3. **Data isolation** — البيانات مبعترة في ملفات، فأي تطبيق جديد بيتعب في إيجادها ودمجها.
+4. **Integrity problems** — قواعد الاتساق مدفونة جوه كود التطبيقات، فتفعيل قاعدة جديدة معناه تعديل برامج كتير.
+5. **Security problems** — صعب تفرض صلاحيات الوصول لما كل ملف له قواعد وصول عشوائية خاصة بيه.
+6. **Concurrency problems** — في نظام الملفات، فتح الملف عادةً **بيقفله (locks)**، فمستخدمين تانيين ميعرفوش يشتغلوا عليه في نفس الوقت.
+
+## 4. مميزات الـ DBMS
+
+1. تحسين مشاركة البيانات (data sharing).
+2. تحسين أمان البيانات (data security).
+3. تكامل بيانات أفضل (data integration).
+4. تقليل عدم الاتساق (data inconsistency) لأقل حد.
+5. تحسين الوصول للبيانات (data access).
+6. تحسين اتخاذ القرار (decision making).
+
+**أهداف الـ DBMS:** **availability** و**integrity** و**security** و**independence** للبيانات.
+
+- **Data availability** — البيانات متاحة لعدد كبير من المستخدمين بصيغة مفيدة وسهلة الوصول.
+- **Data integrity** — البيانات صحيحة وموثوقة.
+- **Data security** — بس المستخدمين المصرح لهم يقدروا يوصلوا للبيانات (مثلاً بكلمات السر والصلاحيات).
+- **Data independence** — التطبيقات محصنة ضد التغييرات في تعريف البيانات وتنظيمها.
+
+## 5. قاموس البيانات والـ metadata
+
+- **Data dictionary** (ويسمى كذلك **system catalog**) — مخزن مركزي لمعلومات عن قاعدة البيانات: الجداول والحقول وأنواع البيانات وprimary keys والـ indexes والـ joins والـ referential integrity والـ cascade update والـ cascade delete.
+- **Metadata** — بيانات عن البيانات. كل حاجة متخزنة في data dictionary هي metadata.
+
+> إجابة امتحان في سطر: *Metadata is the information (data) about the data in a database.*
+
+## 6. معمارية الـ DBMS
+
+| المعمارية | الهيكل | ملاحظات |
+|---|---|---|
+| **1-tier** | المستخدم بيشتغل مباشرة على الـ DBMS وقاعدة البيانات على جهاز واحد | بسيطة ومحلية وغير قابلة للتوسع |
+| **2-tier (client–server)** | Client (UI) ↔ database server (DBMS + data) | شائعة في تطبيقات الـ LAN |
+| **3-tier** | Client ↔ application server ↔ database server | أمان وتوسع وفصل للمنطق أفضل |
+
+في نشر **web-based**، المتصفح هو الـ client، والـ web/application server بيحمل business logic، والـ database server بيخزن البيانات.
+
+## 7. مدير قاعدة البيانات (DBA)
+
+الـ **DBA** مسؤول عن **maintenance, performance, integrity and security** لقاعدة البيانات. من أدواره المعتادة:
+
+- تحديد احتياجات المستخدمين؛ ومتابعة الوصول والأمان.
+- متابعة الأداء وضبط المعاملات لسرعة استجابة الاستعلامات.
+- تحويل التصميم الـ conceptual ثم تحسين التصميم الـ logical والـ physical.
+- تركيب واختبار إصدارات DBMS الجديدة.
+- الحفاظ على معايير البيانات وكتابة الوثائق، ومنها data dictionary.
+- التحكم في صلاحيات الوصول والامتيازات.
+- تطوير وإدارة واختبار خطط الـ backup والـ recovery.
+- التخطيط للسعة والعمل مع IT project managers وdatabase programmers وweb developers.
+
+## Exam focus
+
+- اقدر **تفرّق بين data وinformation وdatabase وDBMS** كل واحد في جملة.
+- احفظ **مشاكل أسلوب الملفات الستة** و**مميزات الـ DBMS الستة**.
+- اعرف **أهداف الـ DBMS الأربعة** و**المعماريات الثلاث**.
+- متوقع فخ True/False: *"A DB is a computerized system that enables users to create and maintain a database"* — دي تعريف الـ **DBMS** مش الـ DB.`,
     examples: [
       {
         title: 'File-based vs DBMS: a university case',
@@ -81,46 +135,106 @@ Changing the index does not change the conceptual schema or the clerk's view: th
 
   'database/c2': {
     summaryAr: `
-# تصميم قواعد البيانات و ERD
+# تصميم قواعد البيانات والـ ERD
 
-## 1. مراحل التصميم الأربعة
-1. **Conceptual design**: فهم المتطلبات ورسم الـ **ERD** (مستقل عن أي DBMS).
-2. **Logical design**: تحويل الـ ERD لـ **relational schema** (جداول ومفاتيح).
-3. **Normalization**: تقليل التكرار ومنع anomalies.
-4. **Physical design**: اختيار التخزين، الـ indexes، والـ file organisation.
+## 1. مراحل تصميم قاعدة البيانات الأربعة
 
-## 2. مكونات الـ ERD
-- **Entity**: شيء له وجود مستقل (Student, Course). بيتكتب في **rectangle**.
-- **Attribute**: خاصية للـ entity (Name, Age). بيتكتب في **oval**.
-- **Relationship**: ارتباط بين entities (Enrolls). بيتكتب في **diamond**.
-- **Weak entity**: مش له key خاص بيه، وبيعتمد على entity تاني (dependent).
-- **Line** بيربط الـ entity بالـ attributes والـ relationships.
+1. **Conceptual design** — تحديد الـ entities والعلاقات بينها. بيحدد النطاق والقواعد العامة بأقل تفاصيل.
+2. **Logical design (data modelling / mapping)** — تحويل الـ ER أو class diagram إلى **relation schemas** بقواعد mapping ميكانيكية.
+3. **Normalization** — آخر جزء من الـ logical design. هدفها إزالة **superfluity (redundancy)** و**update anomalies** المحتملة. كل خطوة normalization عادةً بتضيف جدول جديد.
+4. **Physical design** — تنفيذ التصميم على DBMS مختار: التخزين والـ indexes وأنواع البيانات والهياكل الفيزيائية.
 
-## 3. أنواع الـ attributes
-- **Simple**: قيمة واحدة (Age).
-- **Composite**: بيتقسم لأجزاء (Name → First, Last).
-- **Multivalued**: أكتر من قيمة (Phone numbers) — بيتكتب في **double oval**.
-- **Derived**: بيتحسب من غيره (Age من DateOfBirth) — **dashed oval**.
-- **Key attribute**: بيميز كل entity — بيتكتب **underlined**.
+> الترتيب اللي تحفظه: **Conceptual → Logical → Normalization → Physical.**
 
-## 4. المفاتيح
-- **Candidate key**: أي attribute بيحدد الـ row بشكل فريد.
-- **Primary key**: الـ candidate key المختار.
-- **Foreign key**: بيشير لـ primary key في جدول تاني.
-- **Composite key**: مكوّن من أكتر من attribute.
+## 2. إيه هو الـ ERD؟
 
-## 5. العلاقات والـ cardinality
-- **1:1**، **1:M**، **M:N**.
-- **Participation**: total (كل entity لازم يشارك) أو partial.
-- **Weak entity** بياخد **partial key** (dashed underline).
+**Entity Relationship Diagram (ERD)** بيوضح الـ entities وخصائصها (attributes) والعلاقات بينها. وبيوضح الهيكل المنطقي لقاعدة البيانات.
 
-## 6. الـ constraints
-- **Domain integrity**: القيمة من النوع والمدى المسموح.
-- **Entity integrity**: الـ primary key مش NULL ومش مكرر.
-- **Referential integrity**: الـ foreign key لازم يشير لـ row موجود أو يكون NULL.
+**ليه نستخدم ERD؟**
 
-> **Exam focus:** ارسم ERD صحيح، ميّز أنواع الـ attributes، وحدد الـ cardinality والـ constraints.
-`,
+- توثيق هيكل قاعدة بيانات موجودة
+- التصحيح واستكشاف المشاكل والتحليل (debug, troubleshoot and analyse)
+- تصميم قاعدة بيانات جديدة
+- جمع متطلبات التصميم
+- دعم إعادة هندسة العمليات (BPR)
+
+## 3. مكونات الـ ERD ورموزها
+
+| المكوّن | الرمز | المعنى |
+|---|---|---|
+| **Entity** | مستطيل | كائن أو مفهوم واقعي بنخزن عنه معلومات |
+| **Weak entity** | مستطيل مزدوج | entity ميقدرش يتميز بخصائصه لوحده |
+| **Attribute** | شكل بيضاوي (oval) | خاصية أو صفة للـ entity |
+| **Key attribute** | oval تحته خط | يميز الـ entity بشكل فريد |
+| **Relationship** | معيّن (diamond) | يوضح إزاي اتنين entities بيتشاركوا معلومات |
+| **Connecting line** | خط | يربط الـ attributes بالـ entities |
+
+**Entity set** هي مجموعة entities من نفس النوع وبتشترك في نفس الخصائص. و**اسم العلاقة (relationship name)** لازم يكون **فعل (verb)**.
+
+## 4. أنواع الـ attributes
+
+- **Simple** — ميقدرش يتقسم أكتر (مثلاً Age).
+- **Composite** — ممكن يتقسم لأجزاء ذات معنى (مثلاً Name → First name, Middle initial, Last name).
+- **Multivalued** — ممكن يكون له أكتر من قيمة لنفس الـ entity (مثلاً أرقام تليفونات أو مهارات متعددة لموظف).
+- **Derived** — بيتحسب من attribute تاني (مثلاً monthly salary مشتق من annual salary؛ وAge مشتق من Date of Birth).
+- **Mandatory** — لازم تكون له قيمة.
+- **Optional** — ممكن يكون null.
+- **Unique identifier / key** — بيفرّق بين instance وinstance تاني.
+
+> مهم: الـ derived attributes **مش بتتخزن فيزيائياً** في الـ relation بعد الـ mapping؛ بتتحسب وقت الحاجة.
+
+## 5. المفاتيح (Keys)
+
+- **Candidate key** — attribute أو مجموعة attributes بتميز سجل بشكل فريد.
+- **Primary key (PK)** — واحد من الـ candidate keys بيتم اختياره. كل relation لازم يكون له واحد، ومينفعش يكون null.
+- **Simple key** — attribute واحد.
+- **Composite key** — أكتر من attribute مع بعض.
+- **Foreign key (FK)** — attribute في relation بيشير إلى primary key في relation تاني؛ وبيكوّن العلاقة بين الاتنين.
+
+## 6. العلاقات (Relationships)
+
+- **Recursive (unary)** — entity مرتبط بنفسه (مثلاً موظف بيدير موظف تاني).
+- **Binary** — اتنين entities مرتبطين (الحالة الأشهر).
+- **Ternary** — تلات entities مرتبطين.
+- **Degree** — عدد الـ entities المشاركة في العلاقة.
+
+**Cardinality** بتحدد كام instance من entity معينة ممكن ترتبط بـ instances من entity تانية:
+
+- **One-to-one (1:1)** — كل طالب له ID card واحدة.
+- **One-to-many (1:M)** — عميل واحد يقدر يعمل أوردرات كتير.
+- **Many-to-one (M:1)** — طلاب كتير لهم advisor واحد.
+- **Many-to-many (M:N)** — الطلاب بيسجلوا في كورسات كتير؛ وكل كورس فيه طلاب كتير.
+
+## 7. القيود (Constraints)
+
+- **Domain integrity** — بتحدد القيم المسموحة وصيغة الـ attribute (مثلاً الراتب لازم يكون بين 10 و100؛ وتاريخ الميلاد لازم يكون في نطاق صحيح).
+- **Entity integrity** — كل جدول لازم يكون له primary key، وأي جزء من الـ PK مينفعش يكون null.
+- **Referential integrity** — الـ foreign key لازم إما يطابق primary key موجود أو يكون null.
+
+مثال:
+
+~~~text
+Customer(CustID, CustName)
+Order(OrderID, CustID, OrderDate)
+~~~
+
+الـ Order.CustID هو foreign key بيشير إلى Customer.CustID. أي قيمة في Order.CustID لازم تكون موجودة في Customer، أو تكون null.
+
+## 8. نماذج الـ ERD الثلاثة
+
+| النموذج | مستوى التفاصيل | الاستخدام |
+|---|---|---|
+| **Conceptual ERD** | أعلى تجريد وأقل تفاصيل؛ entities وrelationships بس | المشاريع الكبيرة وbusiness analysts |
+| **Logical ERD** | تفاصيل أكتر؛ بيضيف operational وtransactional entities | تحسين التصميم |
+| **Physical ERD** | المخطط الفعلي: columns وأنواع البيانات والـ cardinality والـ PK والـ FK | التنفيذ |
+
+## Exam focus
+
+- احفظ **مراحل التصميم الأربعة بترتيبها** وإيه اللي بتنتجه كل مرحلة.
+- اعرف **الرمز** اللي بيمثل entity وweak entity وattribute وrelationship وkey.
+- اقدر تصنّف أي attribute: simple ولا composite ولا multivalued ولا derived.
+- اعرف **قيود التكامل الثلاثة** واقدر تدّي مثال على كل واحد.
+- فخ شائع: الـ weak entity **مش** بيتميز بخصائصه لوحده؛ محتاج primary key بتاع الـ owner.`,
     examples: [
       {
         title: 'ERD for a small library',
@@ -165,36 +279,98 @@ Cardinality: \`Member (1) —— (M) Loan (M) —— (1) Book\`.`,
     summaryAr: `
 # التصميم المنطقي والـ Mapping
 
-الهدف: تحويل الـ **ERD** لـ **relational schema** (جداول) بطريقة منظمة.
+التصميم المنطقي (ويسمى كذلك **data modelling mapping**) بيحوّل الـ ER أو class diagram إلى **relation schemas**. العملية أغلبها ميكانيكي: طبّق القواعد اللي جاية.
 
-## 1. Entity عادي
-كل **strong entity** بتتحول لجدول، وكل **simple attribute** بيبقى column، والـ **key attribute** بيبقى **primary key**.
+## 1. تحويل entity عادية
 
-## 2. Composite attribute
-بنفرد أجزاءه كأعمدة: \`Name(First, Last)\` → \`FirstName\`, \`LastName\`.
+- كل **entity** بتتحول إلى **relation (table)**.
+- كل **simple attribute** بيتحول إلى **column**.
+- اختار primary key من الـ candidate keys.
 
-## 3. Multivalued attribute
-بتتحول لجدول منفصل، فيه الـ **primary key** بتاع الـ entity + القيمة، والاتنين مع بعض **composite primary key**.
+~~~text
+Student(StudentID, Name, GPA)
+~~~
 
-## 4. Weak entity
-بتتحول لجدول فيه **partial key** + الـ **primary key** بتاع الـ owner، والاتنين مع بعض **composite primary key**، والـ owner key بيبقى **foreign key**.
+## 2. تحويل composite attribute
 
-## 5. العلاقات الثنائية
-- **1:1**: بنحط الـ foreign key في الجدول اللي على الناحية **mandatory** (اللي لازم يشارك)، مع **UNIQUE**.
-- **1:M**: الـ foreign key بتتحط في الجدول بتاع الناحية **M** (many).
-- **M:N**: بنعمل **junction table** فيه مفاتيح الطرفين، والاتنين **composite primary key**.
+كل **مكوّن (component)** من الـ composite attribute بيتحول إلى **column منفصل**.
 
-## 6. Associative entity
-بتتحول لجدول فيه مفاتيح الـ entities المشاركة + attributes الخاصة بيها.
+~~~text
+Name → FirstName, MiddleName, LastName
+~~~
 
-## 7. Recursive relationship
-نفس الجدول بيربط نفسه: الـ foreign key بيشير لـ primary key في نفس الجدول (مثال: \`Employee.ManagerId\`).
+## 3. تحويل multivalued attribute
 
-## 8. Ternary relationship
-بتتحول لجدول فيه مفاتيح الـ 3 entities، والاتنين/التلاتة مع بعض **composite key**.
+الـ multivalued attribute بيتحول إلى **relation منفصل** فيه:
 
-> **Exam focus:** اتحفظ قاعدة الـ 1:1 (الـ FK على الناحية الـ mandatory)، والـ 1:M (الـ FK على ناحية الـ M)، والـ M:N (جدول جديد).
-`,
+- عمود قيمته الخاصة،
+- **foreign key** بيشير للـ entity الأصلية،
+- primary key مكوّن من القيمة + مفتاح الـ owner (عشان نسمح بتكرار القيم بين owners مختلفين).
+
+ده بيتعامل كعلاقة **1:M** بين الـ entity الأصلية والـ relation الجديد.
+
+~~~text
+Employee(EmpID, Name)
+EmployeePhone(EmpID, Phone)
+~~~
+
+## 4. تحويل weak entity
+
+الـ weak entity بتتحول إلى **relation منفصل** فيه foreign key للـ owner. الـ primary key بتاعه بيتكوّن من:
+
+1. **partial identifier** بتاع الـ weak entity، و
+2. **primary key بتاع الـ owner (strong) entity**.
+
+~~~text
+Order(OrderID, ...)
+OrderLine(OrderID, LineNo, ...)
+~~~
+
+## 5. تحويل العلاقات الثنائية (binary)
+
+| العلاقة | القاعدة |
+|---|---|
+| **1:M** | الـ primary key في ناحية الـ **one** بيتحول إلى **foreign key** في ناحية الـ **many**. |
+| **M:N** | اعمل **relation جديد** الـ primary key بتاعه مكوّن من دمج الـ primary keys بتاعة الـ entities الاتنين. |
+| **1:1** | الـ primary key في الناحية الـ **mandatory** بيتحول إلى **foreign key** في الناحية الـ **optional**. |
+
+أمثلة:
+
+~~~text
+-- 1:M: عميل واحد، أوردرات كتير
+Customer(CustomerID, Name)
+Order(OrderID, OrderDate, CustomerID)   -- CustomerID هو FK
+
+-- M:N: طلاب وكورسات
+Student(StudentID, Name)
+Course(CourseID, Title)
+Enrollment(StudentID, CourseID, Grade)  -- composite PK
+~~~
+
+## 6. تحويل associative entities
+
+- **بدون identifier متعين** — الـ primary key الافتراضي هو دمج الـ primary keys بتاعة الـ entities الاتنين (بالظبط زي M:N).
+- **مع identifier متعين** — استخدم الـ identifier المتعين لو طبيعي ومألوف للمستخدمين؛ لأن الـ composite key الافتراضي ممكن ميكونش فريد.
+
+## 7. تحويل العلاقات recursive
+
+- **1:M recursive** — ضيف **recursive foreign key** في نفس الـ relation (مثلاً Employee.ManagerID بيشير إلى Employee.EmpID).
+- **M:N recursive** — اعمل **اتنين relations**: واحد للـ entity، وواحد associative relation الـ primary key بتاعه فيه اتنين attributes، الاتنين مأخوذين من primary key بتاع الـ entity.
+
+## 8. تحويل العلاقات ternary (و n-ary)
+
+- relation واحد لكل entity.
+- relation واحد للـ **associative entity**.
+- الـ associative relation فيه **foreign key لكل entity مشاركة**.
+- الـ primary key بتاعه عادةً دمج الـ foreign keys دي.
+
+## Exam focus
+
+- القواعد ميكانيكية — احفظ **الناحية** اللي الـ foreign key بيروحها.
+- في **M:N**، اعمل **جدول جديد** دايماً؛ متحطش المفتاحين في جدول entity واحد.
+- في **1:1**، الـ FK بيروح للناحية الـ **optional** ويشير للناحية الـ **mandatory**.
+- الـ derived attributes **مش** بتتحول لأعمدة.
+- الـ PK بتاع الـ weak entity دايماً بيشمل **PK بتاع الـ owner**.`,
     examples: [
       {
         title: 'Mapping 1:M and M:N',
@@ -268,42 +444,128 @@ CREATE TABLE Dependent (
 
   'database/c4': {
     summaryAr: `
-# SQL والـ DDL
+# SQL ولغة تعريف البيانات (DDL)
 
-## 1. SQL
-لغة قياسية للتعامل مع قواعد البيانات، وبتتقسم إلى:
-- **DDL** (Data Definition Language): \`CREATE\`, \`ALTER\`, \`DROP\`, \`TRUNCATE\` — بتعرف الهيكل.
-- **DML** (Data Manipulation Language): \`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\` — بتتعامل مع البيانات.
-- **DCL** (Data Control Language): \`GRANT\`, \`REVOKE\` — الصلاحيات.
+## 1. إيه هي SQL؟
 
-## 2. إنشاء قاعدة بيانات وجدول
-\`CREATE DATABASE name;\` ثم \`CREATE TABLE name (...);\`
-كل column له **data type** و **constraints**.
+**SQL (Structured Query Language)** هي لغة عالية المستوى للتعامل مع البيانات العلائقية. أنت بتوصف **إيه** اللي محتاجه، والـ DBMS بيحدد **إزاي** يرجعه. SQL بتشتغل على مستوى **المجموعة (set level)**: الاستعلام بيرجع صفوف من جدول أو أكتر.
 
-## 3. الـ constraints المهمة
-- **PRIMARY KEY**: unique + NOT NULL.
-- **FOREIGN KEY**: يشير لـ primary key في جدول تاني.
-- **UNIQUE**: ممنوع التكرار لكن يسمح بـ NULL.
-- **NOT NULL**: لازم قيمة.
-- **CHECK**: شرط على القيمة.
-- **DEFAULT**: قيمة افتراضية.
+SQL ليها تلات فئات وظيفية:
 
-## 4. ALTER TABLE
-- \`ADD column\`
-- \`DROP COLUMN\`
-- \`MODIFY / ALTER COLUMN\`
-- \`ADD CONSTRAINT\`
+| الفئة | الاسم الكامل | الغرض | أمثلة |
+|---|---|---|---|
+| **DDL** | Data Definition Language | تعريف أو تغيير أو حذف كائنات قاعدة البيانات | CREATE, ALTER, DROP |
+| **DML** | Data Manipulation Language | قراءة وتعديل البيانات | SELECT, INSERT, UPDATE, DELETE |
+| **DCL** | Data Control Language | منح وإلغاء الصلاحيات | GRANT, REVOKE |
 
-## 5. DROP vs TRUNCATE vs DELETE
-- **DROP**: بيمسح الجدول نفسه (structure + data).
-- **TRUNCATE**: بيمسح كل الـ rows بسرعة ويسيب الهيكل.
-- **DELETE**: بيمسح rows بشروط ويمكن التراجع عنه (transaction).
+العمليات الأربعة الأساسية بتتسمى كمان **CRUD**: **C**reate, **R**ead, **U**pdate, **D**elete.
 
-## 6. Aggregate functions
-\`COUNT\`, \`SUM\`, \`AVG\`, \`MIN\`, \`MAX\` — بترجع قيمة واحدة من مجموعة rows.
+## 2. إنشاء قاعدة بيانات
 
-> **Exam focus:** اكتب \`CREATE TABLE\` بـ constraints صح، واعرف الفرق بين DROP و TRUNCATE و DELETE.
-`,
+~~~sql
+CREATE DATABASE myDB;
+~~~
+
+## 3. إنشاء جدول
+
+الصيغة العامة:
+
+~~~sql
+CREATE TABLE table_name (
+  column1 datatype [constraints],
+  column2 datatype [constraints],
+  ...
+  CONSTRAINT c1 PRIMARY KEY (column_name),
+  CONSTRAINT c2 FOREIGN KEY (column_name) REFERENCES other_table(pk_column)
+);
+~~~
+
+مثال:
+
+~~~sql
+CREATE TABLE CUSTOMER (
+  CUSTOMER_ID INT NOT NULL PRIMARY KEY,
+  CUSTOMER_NAME VARCHAR(9),
+  DEPT SMALLINT CHECK (DEPT BETWEEN 10 AND 100),
+  JOB CHAR(5) CHECK (JOB IN ('Sales', 'Mgr', 'Clerk')),
+  HIREDATE DATE,
+  SALARY DECIMAL
+);
+~~~
+
+## 4. القيود المهمة (Constraints)
+
+| القيد | وظيفته |
+|---|---|
+| **NOT NULL** | العمود مينفعش يحتوي على null |
+| **UNIQUE** | كل القيم في العمود لازم تكون مختلفة |
+| **PRIMARY KEY** | يميز كل صف بشكل فريد؛ ويعني ضمناً NOT NULL + UNIQUE |
+| **FOREIGN KEY** | بيشير إلى primary key في جدول تاني |
+| **CHECK** | بيقيد القيم بشرط أو بقائمة |
+| **DEFAULT** | بيوفر قيمة لما مفيش قيمة متعطية |
+
+مثال فيه foreign key:
+
+~~~sql
+CREATE TABLE ORDERS (
+  ORDER_ID INT NOT NULL PRIMARY KEY,
+  ORDER_DATE DATE,
+  CUSTOMER_ID INT,
+  CONSTRAINT c1 FOREIGN KEY (CUSTOMER_ID)
+    REFERENCES CUSTOMER(CUSTOMER_ID)
+);
+~~~
+
+## 5. تعديل جدول (ALTER)
+
+**إضافة قيد:**
+
+~~~sql
+ALTER TABLE department
+ADD CONSTRAINT fk_dept FOREIGN KEY (ID)
+REFERENCES base_table(primary_key);
+~~~
+
+**إضافة عمود:**
+
+~~~sql
+ALTER TABLE department
+ADD dept_description VARCHAR(20);
+~~~
+
+**حذف عمود:**
+
+~~~sql
+ALTER TABLE department
+DROP COLUMN dept_description;
+~~~
+
+## 6. حذف الكائنات
+
+~~~sql
+DROP TABLE department;
+DROP DATABASE myDB;
+~~~
+
+- **DROP TABLE** بيشيل **هيكل الجدول وكل بياناته**.
+- **DELETE FROM** بيشيل **الصفوف** لكن بيسيب هيكل الجدول.
+- **TRUNCATE TABLE** بيشيل **كل الصفوف** بسرعة لكن بيسيب هيكل الجدول.
+
+## 7. تفاصيل SQL مفيدة
+
+- **AS** بيعيد تسمية عمود في النتيجة أو بيدّي اسم لعمود محسوب.
+- **Aggregate functions** بترجع **قيمة واحدة**: COUNT, SUM, AVG, MIN, MAX. (COMPUTE مش aggregate function قياسية.)
+- \`COUNT(*)\` بترجع عدد الصفوف.
+- **IN** بتقارن قيمة بقائمة قيم محددة.
+- **BETWEEN** بتفحص نطاق.
+
+## Exam focus
+
+- اعرف الفرق بين **DDL وDML وDCL** واقدر تصنّف أي أمر.
+- احفظ **كلمات الـ constraints** وكل واحد بيفرض إيه.
+- فرّق بين **DROP TABLE** (هيكل + بيانات)، و**DELETE** (صفوف بس)، و**TRUNCATE** (كل الصفوف مع الاحتفاظ بالهيكل).
+- خد بالك من الصيغة: **ALTER TABLE … DROP COLUMN**، مش DELETE COLUMN.
+- متوقع سؤال عن **AS** (column alias) و**aggregate functions** (قيمة واحدة).`,
     examples: [
       {
         title: 'CREATE TABLE with constraints',

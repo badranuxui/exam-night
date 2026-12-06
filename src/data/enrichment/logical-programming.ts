@@ -3,42 +3,99 @@ import type { ChapterExtra } from '../../types'
 export const logicalProgrammingExtras: Record<string, ChapterExtra> = {
   'logical-programming/c1': {
     summaryAr: `
-# مقدمة في البرمجة المنطقية
+# مقدمة في البرمجة المنطقية (Logic Programming)
 
-## 1. paradigms
-- **Imperative**: بتقول للكمبيوتر **إزاي** تنفذ خطوة بخطوة (C, Java).
-- **Declarative**: بتوصف **إيه** اللي عايزه، والـ engine بيحدد إزاي.
-- **Logic programming** (Prolog) فرع من الـ declarative: البرنامج **facts** و **rules**، والتنفيذ **query**.
+## 1. نماذج البرمجة (Programming paradigms)
 
-## 2. Facts و Rules و Queries
-- **Fact**: حقيقة مؤكدة.
-  \`parent(ali, omar).\`
-- **Rule**: استنتاج بيعتمد على شروط.
-  \`ancestor(X, Y) :- parent(X, Y).\`
-- **Query**: سؤال بنسأله للـ engine.
-  \`?- ancestor(ali, omar).\`
+الـ **paradigm** هو أسلوب تفكير في طريقة كتابة البرنامج.
 
-## 3. Rule form
-\`Head :- Body.\`
-- \`:-\` تتقري **if**.
-- **Comma** في الـ body = **AND**.
-- **Semicolon** = **OR**.
+| النموذج | الفكرة الأساسية | لغات نموذجية |
+|---|---|---|
+| **Imperative** | تقول **إزاي** تحل المشكلة: تسلسل أوامر وتغييرات في الحالة | C, Pascal |
+| **Procedural** | Imperative مع procedures/functions | C, Fortran |
+| **Object-oriented** | نظّم الحالة والسلوك في objects | Java, C++ |
+| **Functional** | الحساب كتقييم دوال؛ immutability وrecursion | Haskell, Lisp |
+| **Declarative** | تقول **إيه** اللي صحيح / إيه اللي لازم يتحسب، مش إزاي | SQL, Prolog |
+| **Logic** | أعلن facts وrules؛ والنظام بيستنتج الإجابات | Prolog |
 
-## 4. Resolution
-الـ engine بيحاول يثبت الـ **goal** عن طريق:
-1. إيجاد **fact** أو **rule head** بيتوافق مع الـ goal (**unification**).
-2. استبدال الـ goal بـ **body** الـ rule.
-3. تكرار العملية لحد ما الـ body تفضى (success) أو مفيش حل (failure).
+الـ **imperative** بيشبه معمارية **Von Neumann** (ذاكرة + تعليمات متسلسلة).
 
-## 5. Declarative vs Procedural
-- **Declarative semantics**: معنى البرنامج من ناحية الـ logic (إيه الحقيقة اللي بيوصفها).
-- **Procedural semantics**: إزاي Prolog بينفذ فعليًا (search order و backtracking).
+الـ **functional** بيركّز على first-class functions وimmutability وrecursion — **مش** mutable state.
 
-## 6. Horn clause
-Rule أو fact فيه **head** واحد على الأكثر و body من **goals** موجبة. Prolog مبني على **Horn clauses**.
+والـ **declarative** بيسيب الـ "how" (search strategy والتحسين) لـ runtime بتاع اللغة.
 
-> **Exam focus:** اكتب facts/rules، افرق بين declarative و procedural، واشرح خطوات resolution.
-`,
+## 2. إيه اللي يميز الـ logic programming؟
+
+برنامج الـ logic هو **مجموعة عبارات عن إيه اللي صحيح**، مش تسلسل خطوات. والنظام بيستخدم **logical deduction** عشان يجاوب الأسئلة.
+
+- الأساس النظري: **first-order predicate logic**.
+- الحساب = **theorem proving**: الاستعلام هو theorem لازم يتثبت من البرنامج.
+- المبرمج بيوفّر **facts** و**rules**؛ والمحرك بيوفّر البحث.
+
+## 3. Facts وRules وQueries
+
+**Fact** — حقيقة غير مشروطة:
+
+    parent(sarah, emma).
+
+ده بيعلن إن Sarah parent لـ Emma. الـ facts مش محتاجة إثبات؛ بتتقبل كصحيحة.
+
+**Rule** — حقيقة شرطية، وتسمى **Horn clause**:
+
+    grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+تتقرأ: *X هو grandparent لـ Z **لو** X parent لـ Y **و** Y parent لـ Z.*
+
+- **Head** — النتيجة (grandparent(X, Z)).
+- **Body** — الشروط (parent(X, Y), parent(Y, Z)).
+- **:-** تتقرأ **"if"**.
+- **,** بين الأهداف معناها **AND**.
+- **;** معناها **OR**.
+
+**Query** — سؤال بيتوجه للبرنامج:
+
+    ?- grandparent(sarah, Who).
+
+الاستعلام بيشبه fact أو rule head. وبيبدأ عملية **theorem-proving**:
+
+1. وحّد (unify) الاستعلام مع fact أو rule head.
+2. لو كان rule، فـ body بتاعه بيبقى sub-goals جديدة.
+3. كمّل لحد ما كل الـ sub-goals تتحقق، أو كل البدائل تخلص.
+
+**yes/no query** فيها constants بس. و**generative query** فيها variables وبتطلب من Prolog يلاقي كل القيم اللي بتخليها صحيحة.
+
+## 4. ليه الـ Rules مهمة
+
+الـ Rules بتوفر **abstraction**. بدل ما تكتب كل grandparent facts صريحة، rule واحدة بتستنتجهم كلهم من parent facts. ده **knowledge representation + inference**: معرفة جديدة بتُستنتج عن طريق **chaining** للـ rules.
+
+## 5. Resolution
+
+- **Resolution Principle** قدّمها **Alan Robinson** (1965).
+- الـ logic programming بيستخدم صيغة مقيدة وفعّالة اسمها **SLD resolution**:
+  - **S**elective
+  - **L**inear
+  - **D**efinite clause resolution
+- الـ **SLD** بتشتغل على **definite clauses** (Horn clauses فيها literal موجب واحد بالظبط).
+- Prolog اتطورت بواسطة **Alain Colmerauer** و**Philippe Roussel** (مرسيليا)، بمساهمات من **Robert Kowalski** (المنطق) و**David Warren** (Warren Abstract Machine, WAM).
+
+## 6. المعنى Declarative مقابل Procedural
+
+برنامج Prolog له قراءتين:
+
+| القراءة | السؤال اللي بتجاوب عليه |
+|---|---|
+| **Declarative** | *إيه اللي صحيح منطقياً؟* — معنى الـ facts والـ rules |
+| **Procedural** | *إزاي Prolog بتبحث عن الإثبات؟* — ترتيب الـ clauses وترتيب الأهداف والـ backtracking |
+
+المفروض الاتنين يتفقوا. لكن عملياً، **ترتيب الـ clauses** و**ترتيب الأهداف** بيأثروا على هل البرنامج المنطقي الصحيح بينتهي وكام سرعته. وعشان كده Prolog بتوصف بأنها **procedural interpretation of a declarative language**.
+
+## 7. مصطلحات أساسية
+
+- **Horn clause** — clause فيها literal موجب واحد على الأكثر؛ rule أو fact.
+- **Predicate** — علاقة لها اسم، مثل parent/2 (الاسم + الـ arity).
+- **Arity** — عدد الـ arguments بتاع الـ predicate.
+- **Goal** — استدعاء predicate وProlog بتحاول تحققه.
+- **Knowledge base** — مجموعة الـ facts والـ rules.`,
     examples: [
       {
         title: 'A family knowledge base',
@@ -93,55 +150,135 @@ can_enter(X) :- adult(X) ; has_ticket(X).`,
 
   'logical-programming/c2': {
     summaryAr: `
-# Syntax و Semantics في Prolog
+# Syntax وSemantics في Prolog
 
-## 1. Terms
-كل حاجة في Prolog **term**:
-- **Atom**: بيبدأ بحرف صغير أو بين quotes: \`ali\`, \`'New York'\`.
-- **Variable**: بيبدأ بحرف **كبير** أو \`_\`: \`X\`, \`Who\`, \`_\`.
-- **Number**: \`42\`, \`3.14\`.
-- **Compound term**: \`functor(arg1, arg2, …)\`، زي \`parent(ali, omar)\`.
+## 1. المصطلحات (Terms)
 
-## 2. Facts و Rules
-- Fact: \`likes(ali, tea).\`
-- Rule: \`Head :- Goal1, Goal2.\`
-- **Arity** = عدد الـ arguments. \`parent/2\` معناها functor اسمه parent وليه 2 arguments.
+كل حاجة في Prolog هي **term**. وفيه أربع أنواع:
 
-## 3. Unification
-**Unification** = محاولة جعل termين متساويين عن طريق **substitution** للمتغيرات.
-- \`X = ali\` → \`X\` اتحدد بـ \`ali\`.
-- \`f(X, b) = f(a, Y)\` → \`X = a\`, \`Y = b\`.
-- لو مفيش substitution ممكن → **fail**.
+| النوع | أمثلة | القاعدة |
+|---|---|---|
+| **Atom** | john, cat, 'CS 312' | يبدأ بحرف **صغير (lowercase)**، أو يكون بين علامات اقتباس |
+| **Number** | 42, 3.14, −7 | Integer أو real |
+| **Variable** | X, Who, _Temp, _ | يبدأ بحرف **كبير (uppercase)** أو underscore |
+| **Compound term** | parent(ali, omar), book(prolog, 2026) | functor(arg1, …, argn) |
 
-## 4. Occurs check
-\`X = f(X)\` بيعمل **infinite term**. الـ occurs check بيمنع ده، لكنه **مش مفعّل افتراضيًا** في معظم implementations للسرعة.
+- الـ **functor** هو اسم الـ compound term: في book(prolog, 2026)، الـ functor هو **book**.
+- الـ **arity** هو عدد الـ arguments: parent(ali, omar) عنده arity **2**، وبيتكتب parent/2.
+- الـ compound term ممكن يحتوي compound terms، فيكوّن هيكل **شبه شجرة**: owns(john, book(prolog, clocksin)).
+- أي atom فيه مسافات أو رموز خاصة لازم يكون **بين علامات اقتباس**: 'CS 312'.
+- الـ anonymous variable **_** بتستخدم لما تكون محتاج قيمة شكلياً بس مش هتستخدمها. وكل _ بتعتبر متغير جديد.
 
-## 5. Lists
-- \`[]\` = empty list.
-- \`[a, b, c]\` = \`[a | [b | [c | []]]]\`.
-- \`[Head | Tail]\` بتفصل أول عنصر عن الباقي.
+## 2. Facts
 
-## 6. Arithmetic
-- \`X is Expr\` **بيقيّم** التعبير ويحسبه.
-- \`=\` unification مش حساب: \`X = 2 + 3\` بتدي \`X = 2 + 3\` (مش 5).
-- \`=:=\` numeric equality، و \`=\\=\` not equal.
-- \`+ - * / mod\` محتاجة \`is\` عشان تتقيّم.
+الـ fact هو predicate متبوع بنقطة:
 
-## 7. Equality operators
-| Operator | المعنى |
+    cat(tom).
+    parent(ali, omar).
+
+بيعلن حقيقة غير مشروطة: Tom قط؛ وAli parent لـ Omar.
+
+## 3. Rules
+
+    Head :- Body.
+
+- **:-** معناها **if**.
+- الـ body ممكن يحتوي كذا goal مفصولين بفواصل (**AND**) أو semicolons (**OR**).
+- الـ rule بتعبّر عن **conditional truth**: الـ head صحيح لما كل goals الـ body تكون صحيحة.
+
+    grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+المتغيرات **local to the clause**. نفس اسم المتغير جوه نفس الـ clause معناه نفس القيمة؛ ونفس الاسم في clauses مختلفة ملهوش علاقة ببعضه.
+
+## 4. Unification
+
+الـ **unification** بتخلي termين متطابقين عن طريق **binding variables**. وهي العملية الأساسية في Prolog.
+
+قواعد الـ unification:
+
+1. الـ atomين يتوحدوا بس لو كانوا متطابقين.
+2. المتغير يتوحد مع أي حاجة (وبيتعمله binding).
+3. الرقمين يتوحدوا بس لو كانوا متساويين.
+4. الـ compound termين يتوحدوا بس لو **functors وarities متطابقة**، وarguments بتوعهم تتوحد **recursively**.
+
+مثال:
+
+    ?- likes(john, X) = likes(john, pizza).
+
+بينجح مع **X = pizza**.
+
+الـ unification مختلفة عن فحص المساواة العادي: المساواة بتقارن بس، بينما unification بتقدر **تعمل bind للمتغيرات** وتنشر الـ bindings دي على الاستعلام كله.
+
+لو الـ unification فشلت في أي نقطة، Prolog بتعمل **backtrack** لآخر choice point.
+
+## 5. الـ Occurs check
+
+بشكل افتراضي Prolog بتتجاهل الـ **occurs check**، فـ X = f(X) ممكن تنجح وتكوّن term دائري (cyclic). الـ occurs check (unify_with_occurs_check/2) بيمنع ده لكنه بيكلف وقت.
+
+## 6. القوائم (Lists)
+
+القائمة compound term بـ functor **.**/2 (dot) وarity 2، وبتتكتب بأقواس مربعة.
+
+    [a, b, c]
+    []                 القائمة الفاضية
+    [H | T]            الـ head H والـ tail T
+
+- **Head** — أول عنصر.
+- **Tail** — باقي القائمة (وهي نفسها قائمة).
+- [a, b, c] هي بالظبط '.'(a, '.'(b, '.'(c, []))).
+
+Built-ins مفيدة:
+
+- member(X, L) — X عنصر في L.
+- append(A, B, C) — C هو concatenation بتاع A وB.
+- length(L, N) — N عدد العناصر.
+- reverse(L, R) — R هو عكس L.
+
+القوائم بتتعالج recursively: القائمة الفاضية هي الـ base case، و[H|T] هي الـ recursive case.
+
+## 7. الحساب (Arithmetic)
+
+Prolog بتفرّق بين **terms** و**evaluated expressions**.
+
+- 2 + 3 هو term، مش الرقم 5.
+- عامل **is** بيقيّم الناحية اليمين ويوحد الناتج مع الناحية الشمال:
+
+    X is 2 + 3.      → X = 5
+    X =:= 5.         → مساواة رقمية (بتقيّم الناحيتين)
+
+عوامل المقارنة (الناحيتين بيتقيّموا):
+
+| العامل | المعنى |
 |---|---|
-| \`=\` | unify |
-| \`\\=\` | not unifiable |
-| \`==\` | identical |
-| \`=\\=\` | not identical |
-| \`=:=\` | numeric equal |
-| \`is\` | evaluate |
+| =:= | يساوي |
+| \\\\= | لا يساوي |
+| < | أصغر من |
+| > | أكبر من |
+| =< | أصغر من أو يساوي |
+| >= | أكبر من أو يساوي |
 
-## 8. Recursion
-Prolog بيستخدم recursion بدل loops، ولازم يكون فيه **base case** عشان يوقف.
+**مقارنة الـ Terms** (بدون تقييم): ==, \\\\==, @<, @>, @=<, @>=.
 
-> **Exam focus:** افرق بين \`=\` و \`is\` و \`=:=\`، اكتب predicates على الـ lists، وتتبع unification.
-`,
+## 8. عوامل المساواة
+
+| العامل | المعنى |
+|---|---|
+| **=** | Unification (ممكن تعمل binding للمتغيرات) |
+| **\\\\=** | غير قابل للتوحيد (not unifiable) |
+| **==** | Terms متطابقة (بدون binding) |
+| **\\\\==** | Terms غير متطابقة |
+| **is** | تقييم حسابي وunification |
+
+> **فخ الامتحان:** X = 2 + 3 بتربط X بالـ term 2 + 3؛ أما X is 2 + 3 بتربط X بالرقم 5.
+
+## 9. Recursion
+
+Prolog ملهاش loops؛ التكرار بيتعبّر عنه بـ **recursion**:
+
+    count([], 0).
+    count([_|T], N) :- count(T, N1), N is N1 + 1.
+
+أي recursive predicate محتاج **base case** و**recursive case**، والاستدعاء recursive لازم يتقدم ناحية الـ base case.`,
     examples: [
       {
         title: 'member/2 and length/2',
@@ -207,48 +344,136 @@ Query: \`?- X = 2 + 3, Y is X.\`
 
   'logical-programming/c3': {
     summaryAr: `
-# الـ Interpreter و Execution Model
+# الـ Interpreter ونموذج التنفيذ في Prolog
 
 ## 1. الـ Interpreter
-بيقرأ البرنامج بـ \`consult\`، وبيحول الـ **query** لـ **goal**، وبيحاول يثبتها.
 
-## 2. Unification
-هي العملية الأساسية: مطابقة الـ goal مع **head** كل clause. لو نجحت، الـ body بتاع الـ clause بيتحول لـ **subgoals** جديدة.
+Prolog أفضل وصف لها إنها **theorem prover**، مش executor تقليدي.
 
-## 3. Search strategy
-Prolog بيستخدم:
-- **Depth-first search** (ينزل في أول فرع لآخره).
-- **Left-to-right** في الـ body (أول goal الأول).
+- لما تعمل **consult** لملف، الـ facts والـ rules بتاعته بتتحمل في الـ **internal database** (knowledge base).
+- الاستعلام بيتحول إلى **goal**؛ والـ interpreter بيحاول يثبته من قاعدة البيانات.
+- النتيجة بتكون **success مع bindings**، أو **failure**، أو ممكن يدخل في loop.
 
-## 4. Choice points و Backtracking
-- **Choice point**: مكان فيه أكتر من clause ممكن تنجح.
-- لما goal يفشل، Prolog بيرجع لآخر **choice point** ويجرب البديل (**backtracking**).
-- الـ **trail** بيحتفظ بالـ bindings عشان تترجع عند الـ backtracking.
+## 2. العملية الأساسية: Unification
 
-## 5. SLD resolution
-1. اختار الـ leftmost goal.
-2. اختار clause بيتوحد معاه.
-3. استبدل الـ goal بـ body الـ clause.
-4. كرر لحد النجاح أو الفشل.
+كل خطوة تنفيذ بتعتمد على **unification**:
 
-## 6. Recursion و Termination
-لازم **base case**، ولازم كل recursive call تقرب من الـ base case. وإلا → **infinite loop**.
+1. خد الـ goal الحالي.
+2. حاول توحده مع head بتاع clause، بالترتيب اللي الـ clauses ظاهرة بيه.
+3. لو توحد مع **fact**، الـ goal بينجح فوراً مع الـ bindings.
+4. لو توحد مع **rule**، goals الـ body بتاعتها بتبقى sub-goals جديدة.
 
-## 7. Cut \`!\`
-- بيمنع الـ **backtracking** على الـ choice points اللي قبله في نفس الـ clause.
-- \`!\` **بيقطع** البحث، فممكن يخلي الـ predicate أدق وأسرع، لكنه بيغيّر الـ declarative meaning.
+من غير unification، Prolog هتفقد **قوتها الـ declarative** ومش هتقدر تنشر الـ bindings.
 
-## 8. Negation as failure
-\`\\+ Goal\` بتنجح لو \`Goal\` **فشلت**. مش negation منطقي حقيقي، وبتتأثر بترتيب الـ clauses.
+## 3. استراتيجية البحث
 
-## 9. fail
-\`fail\` بتفشل دايمًا، وبتستخدم مع \`!\` عشان تجبر الـ backtracking أو تمنع حل معين.
+Prolog بتستخدم بحث **depth-first, left-to-right**:
 
-## 10. findall
-\`findall(Template, Goal, List)\` بتجمع كل حلول \`Goal\` في \`List\`.
+- **Left-to-right** — الـ goals في الـ body بتتحل بالترتيب المكتوب.
+- **Depth-first** — بعد اختيار clause، Prolog بتلتزم بـ sub-goals بتاعتها قبل ما تجرب الـ clause اللي بعدها.
 
-> **Exam focus:** اتبع trace لـ query، اشرح choice point و backtracking، واعرف تأثير الـ cut.
-`,
+النتائج المترتبة:
+
+- ترتيب **الـ clauses** مهم: أول clause مطابقة بتتجرب الأول.
+- ترتيب **الـ goals** مهم: recursive rule بترتيب سيئ ممكن تلف للأبد.
+- البحث بيكوّن **شجرة مسارات إثبات محتملة**.
+
+## 4. Choice points والـ Backtracking
+
+الـ **choice point** بتتعمل كل ما يبقى فيه أكتر من clause (أو أكتر من إجابة) ممكنة تحقق goal.
+
+لما goal **تفشل**، Prolog بتعمل **backtrack**:
+
+1. ترجع لآخر choice point.
+2. **تفك (release) الـ bindings** اللي اتعملت من النقطة دي.
+3. تجرب البديل اللي بعده.
+
+ده **non-determinism متطبق بالـ backtracking**. وبيخلي الاستعلام الواحد يطلع كذا حل.
+
+مثال:
+
+    parent(mary, john).
+    parent(mary, anne).
+
+    ?- parent(mary, X).
+
+X = john الأول؛ وعند الـ backtracking، X = anne.
+
+## 5. SLD Resolution
+
+تنفيذ Prolog هو **SLD resolution**:
+
+- **Selective** — بيتختار goal واحدة في كل مرة (الأقصى شمالاً).
+- **Linear** — الـ resolvent عبارة عن تسلسل goals مشتق من اللي قبله.
+- **Definite** — الـ clauses هي definite (Horn) clauses.
+
+اجتماع SLD resolution مع depth-first search بيكون **complete للـ Horn clauses بس لما مساحة البحث تكون محدودة (finite)**؛ الفروع اللانهائية ممكن تسبب non-termination.
+
+## 6. Recursion والـ Termination
+
+Prolog ملهاش loop constructs؛ التكرار بيتعمل بالـ recursion.
+
+    count([], 0).
+    count([_|T], N) :- count(T, N1), N is N1 + 1.
+
+- الـ **base case** لازم تيجي قبل (أو تكون قابلة للتمييز عن) الـ recursive case.
+- كل recursive call لازم تصغّر المشكلة (list أقصر، رقم أصغر).
+- recursive rule فيها الـ recursive goal **قبل** الـ base case ممكن تلف للأبد.
+
+## 7. عامل الـ Cut (!)
+
+الـ **cut** هو control operator بيـ**commit** على الاختيارات اللي اتعملت لحد دلوقتي.
+
+- بترمي (discard) الـ choice points اللي اتعملت من وقت الدخول في الـ parent goal.
+- بتمنع الـ backtracking للـ clauses الأسبق في الـ predicate.
+- **مش** بتأثر على الاختيارات اللي اتعملت قبل استدعاء الـ predicate.
+
+استخدامات شائعة:
+
+- تخلي الـ predicate **deterministic** لما تكون إجابة واحدة صحيحة بس.
+- تنفيذ **if-then-else**.
+- منع استكشاف غير ضروري.
+
+    max(X, Y, X) :- X >= Y, !.
+    max(_, Y, Y).
+
+من غير الـ cut، الـ clause التانية ممكن تنجح كمان عند الـ backtracking، فتدّيك إجابة تانية غلط.
+
+## 8. Negation as Failure
+
+Prolog ملهاش classical negation. بتستخدم **negation as failure**:
+
+    \\+ Goal
+
+بتنجح لو الـ Goal **فشلت**، وتفشل لو الـ Goal نجحت. ودي سليمة (sound) للـ ground goals، لكن ممكن تدّي نتائج غير متوقعة لما المتغيرات تكون unbound.
+
+## 9. fail وإجبار الـ Backtracking
+
+الـ built-in **fail** بتفشل دايماً. وكتير بتتستخدم مع loop لإجبار Prolog تجرب كل البدائل:
+
+    print_all :- parent(mary, X), write(X), nl, fail.
+    print_all.
+
+أول clause بتطبع إجابة وبعدين تفشل، فتجبر الـ backtracking؛ والـ clause التانية بتخلي الـ predicate ينجح في الآخر.
+
+## 10. Tracing
+
+- **trace.** بتشغّل الـ debugger.
+- **notrace.** بتقفله.
+- الـ trace بيوضح ports: **Call** و**Exit** و**Redo** و**Fail**، ودي بتكشف البحث والـ backtracking خطوة بخطوة.
+
+## 11. Built-in Collection Predicates
+
+- **findall(X, Goal, List)** — بتجمع كل الحلول، بما فيهم التكرار.
+- **bagof(X, Goal, List)** — بتجمع الحلول مجمعة حسب الـ free variables؛ وتفشل لو مفيش حلول.
+- **setof(X, Goal, List)** — زي bagof لكن بترتب وتشيل التكرار.
+
+## 12. التعقيد وتحذيرات عملية
+
+- Depth-first search ممكن تستهلك stack كبير في الـ recursion العميق.
+- الـ left-recursive rules ممكن تلف للأبد؛ أعد كتابتها بحيث تستهلك الـ input الأول.
+- ترتيب الـ facts بيأثر على أنهي حل يظهر الأول، لكن مش على مجموعة الحلول (لو البحث بينتهي).
+- الـ Cut بتغيّر المعنى **procedural** وممكن تدمر القراءة **declarative** لو استخدمت بلا حذر.`,
     examples: [
       {
         title: 'Backtracking with multiple solutions',

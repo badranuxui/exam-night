@@ -3,55 +3,128 @@ import type { ChapterExtra } from '../../types'
 export const webExtras: Record<string, ChapterExtra> = {
   'web/c1': {
     summaryAr: `
-# أساسيات الويب و HTML
+# أساسيات الويب وHTML
 
-## 1. طبقة التطبيقات
-**HTTP** بروتوكول request/response بين الـ client (browser) والـ server. **HTTPS** هو HTTP + **TLS** للتشفير.
-- المنافذ: HTTP **80**، HTTPS **443**.
-- أهم الـ methods: **GET** (بيجيب بيانات) و **POST** (بيبعت بيانات).
+## 1. طبقة التطبيقات (Application layer)
 
-## 2. DNS
-**Domain Name System** بيحوّل الاسم (example.com) لـ **IP address**.
-- **TLD**: \`.com\`, \`.org\`, \`.eg\`.
-- **Domain name**: \`example\`.
-- **Subdomain**: \`www\` أو \`mail\`.
+الـ **application layer** هي الطبقة الأقرب للمستخدم النهائي. وبتعمل كـ **interface** بين التطبيقات والشبكة اللي تحتها.
 
-## 3. URL
-\`https://www.example.com:443/path/page.html?q=html#top\`
-- **Scheme**: https.
-- **Host**: www.example.com.
-- **Port**: 443.
-- **Path**: /path/page.html.
-- **Query string**: q=html.
-- **Fragment**: #top.
+بروتوكولات طبقة التطبيقات بتتنفذ على **الجهاز المصدر والجهاز الهدف** الاتنين، وبتحدد إزاي البرامج بتبادل البيانات.
 
-## 4. HTML
-**HyperText Markup Language** — لغة **structure** مش لغة برمجة.
-- **Tag**: \`<p>\`.
-- **Element**: \`<p>text</p>\`.
-- **Attribute**: \`<img src="a.png" alt="a">\`.
-- **Empty element**: \`<br>\`, \`<img>\`, \`<hr>\`, \`<input>\`.
+بروتوكولات مهمة:
 
-## 5. هيكل الصفحة
-\`<!DOCTYPE html>\`, \`<html>\`, \`<head>\` (metadata, title, links), \`<body>\` (المحتوى).
+| البروتوكول | الغرض |
+|---|---|
+| **HTTP / HTTPS** | نقل مستندات hypermedia زي HTML بين المتصفحات والسيرفرات |
+| **DNS** | تحويل أسماء الدومينات الودودة للمستخدم إلى IP addresses |
+| **FTP** | نقل الملفات |
+| **SMTP / IMAP / POP3** | إرسال واستقبال الإيميل |
 
-## 6. وسوم مهمة
-- \`<h1>…<h6>\` للعناوين.
-- \`<p>\` للفقرات.
-- \`<a href="…">\` للروابط.
-- \`<img src="…" alt="…">\` للصور.
-- \`<ul>/<ol>/<li>\` للقوائم.
-- \`<div>\` block container، \`<span>\` inline container.
+**HTTPS** هو HTTP مؤمّن بـ **TLS/SSL** (تشفير، تكامل، مصادقة). وبيستخدم عادةً port **443**؛ أما HTTP فبيستخدم port **80**.
 
-## 7. Block vs Inline
-- **Block**: بياخد العرض كله ويبدأ سطر جديد (div, p, h1).
-- **Inline**: بياخد قد المحتوى بس (span, a, img).
+## 2. DNS وأسماء الدومينات
 
-## 8. link tag
-\`<link rel="stylesheet" href="style.css">\` بيربط ملف CSS خارجي.
+**أسماء الدومينات (Domain names)** موجودة عشان تخلي عناوين السيرفرات **ودودة للمستخدم**. البشر بيفتكروا google.com؛ والكمبيوترات بتوجّه الـ traffic بـ **IP address**.
 
-> **Exam focus:** اعرف أجزاء الـ URL، افرق بين block و inline، واكتب document صحيح.
-`,
+- **DNS (Domain Name System)** هو "دفتر التليفونات" بتاع الإنترنت: بيربط اسم الدومين بـ IP address.
+- اسم الدومين بيتقرأ من اليمين للشمال: top-level domain (.com, .org, .edu, .eg)، وبعدين الدومين المسجل، وبعدين الـ subdomains.
+
+## 3. تشريح الـ URL
+
+الـ **URL (Uniform Resource Locator)** هو عنوان لـ resource فريد على الويب.
+
+مثال: https://www.example.com/courses/html/page.html?id=5
+
+| الجزء | المثال | المعنى |
+|---|---|---|
+| **Scheme** | https | البروتوكول اللي المتصفح لازم يستخدمه |
+| **Subdomain** | www | تقسيم فرعي من الدومين |
+| **Domain name** | example | اسم المالك المسجّل |
+| **Top-level domain (TLD)** | .com | فئة التسجيل |
+| **Path** | /courses/html/page.html | المكان بالظبط بتاع الـ resource |
+| **Query string** | ?id=5 | parameters إضافية بتتبعت للسيرفر |
+
+أشهر الـ TLDs: .com (تجاري)، .org (منظمة)، .edu (تعليم)، .gov (حكومة)، .net (شبكة).
+
+## 4. إيه هي HTML
+
+**HTML = HyperText Markup Language.** وهي لغة **markup**، مش لغة برمجة: **بتوصف هيكل ومعنى** المحتوى باستخدام **tags**.
+
+الـ HTML **element** عادةً بيكون:
+
+    <tagname attribute="value">content</tagname>
+
+- **Opening tag** — اسم الـ tag بين أقواس angle.
+- **Closing tag** — نفس الاسم مع forward slash.
+- **Attribute** — معلومات إضافية في الـ opening tag (name="value").
+- **Content** — نص أو elements متداخلة.
+
+فيه elements **فاضية (void)** وملها closing tag: br, hr, img, input, meta, link.
+
+## 5. هيكل المستند (Document structure)
+
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>My Page</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <h1>Hello</h1>
+        <p>Welcome to my page.</p>
+      </body>
+    </html>
+
+| الجزء | الدور |
+|---|---|
+| **DOCTYPE** | بيقول للمتصفح يستخدم standards mode (HTML5) |
+| **html** | الـ root element |
+| **head** | Metadata مش بتظهر في الصفحة: title وcharset وlinks وscripts |
+| **title** | النص اللي بيظهر في تاب المتصفح |
+| **body** | كل حاجة ظاهرة في الصفحة |
+
+## 6. Tags النص والهيكل الأساسية
+
+| الـ Tag | الغرض |
+|---|---|
+| **h1–h6** | Headings، وh1 هي الأهم |
+| **p** | Paragraph |
+| **br** | Line break (empty element) |
+| **hr** | Horizontal rule (empty element) |
+| **strong** | نص مهم (bold، وsemantic) |
+| **em** | نص مُركّز عليه (italic، وsemantic) |
+| **div** | حاوية block عامة |
+| **span** | حاوية inline عامة |
+| **a** | Anchor / hyperlink |
+| **img** | صورة (empty element) |
+| **ul / ol / li** | قائمة unordered / ordered وعناصرها |
+
+### الـ Anchor tag
+
+    <a href="https://example.com">Click here</a>
+
+- **href** هو أهم attribute: بيدي وجهة الرابط.
+- **نص الرابط (link text)** هو اللي القارئ بيشوفه ويضغط عليه.
+- التنسيق الافتراضي في المتصفح: الروابط غير المزارة **زرقاء وتحتها خط**؛ والمزارة **بنفسجية**.
+
+### الصور (Images)
+
+    <img src="logo.png" alt="Company logo" width="120">
+
+- **src** — مسار الصورة.
+- **alt** — نص بديل بيظهر لو الصورة فشلت، وبيقرأه screen readers (accessibility).
+
+## 7. Block مقابل Inline
+
+- **Block** elements بتبدأ في سطر جديد وبتاخد العرض الكامل المتاح: div وp وh1 وul وtable.
+- **Inline** elements بتسري جوه النص وبتاخد المساحة اللي محتاجاها بس: span وa وstrong وem وimg.
+
+## 8. الـ Link tag والموارد الخارجية
+
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+
+الـ **link** element (في الـ head) بيعمل علاقة بين المستند الحالي وresource خارجي — وأشهر استخدام ليه هو stylesheet.`,
     examples: [
       {
         title: 'A minimal HTML document',
@@ -127,53 +200,132 @@ The **query string** sends data to the server; the **fragment** points to a sect
 
   'web/c2': {
     summaryAr: `
-# الجداول والنماذج والوسائط
+# جداول HTML والنماذج والوسائط
 
-## 1. الجداول
-- \`<table>\` الجدول.
-- \`<tr>\` صف.
-- \`<th>\` خلية heading.
-- \`<td>\` خلية بيانات.
-- \`<caption>\` عنوان الجدول.
-- \`<thead>/<tbody>/<tfoot>\` تقسيم الأجزاء.
+## 1. الجداول (Tables)
 
-**الدمج**
-- \`colspan="n"\` بيدمج **أعمدة**.
-- \`rowspan="n"\` بيدمج **صفوف**.
+الجدول بيتبني **صف صف** باستخدام element الـ **tr**.
 
-**التباعد**
-- \`cellpadding\` مسافة داخل الخلية.
-- \`cellspacing\` مسافة بين الخلايا.
+| الـ Tag | الغرض |
+|---|---|
+| **table** | حاوية الجدول |
+| **tr** | صف في الجدول (table row) |
+| **td** | خلية بيانات (data cell) |
+| **th** | خلية رأس (header cell، bold وcentred افتراضياً) |
+| **caption** | عنوان/تعليق الجدول |
+| **thead** | قسم الرأس (header section) |
+| **tbody** | قسم الجسم الأساسي |
+| **tfoot** | قسم التذييل (footer section) |
+
+### دمج الخلايا (Spanning cells)
+
+- **colspan="n"** — دمج **n أعمدة** في خلية واحدة.
+- **rowspan="n"** — دمج **n صفوف** في خلية واحدة.
+
+### خصائص المسافات (Spacing attributes)
+
+- **cellpadding** — مسافة **جوه** الخلية، بين الحد (border) والمحتوى.
+- **cellspacing** — مسافة **بين** الخلايا المتجاورة.
+
+> **حيلة الحفظ:** **padding** جوه، و**spacing** بين.
 
 ## 2. النماذج (Forms)
-\`<form action="url" method="get|post">\`
-- **GET**: البيانات في الـ URL، مناسبة للبحث.
-- **POST**: البيانات في الـ body، مناسبة للبيانات الحساسة.
 
-## 3. عناصر النموذج
-- \`<input type="text|password|email|number|date|radio|checkbox|file|submit">\`
-- \`<textarea>\` نص طويل.
-- \`<select><option>\` قائمة منسدلة.
-- \`<button>\` زر.
-- \`<label for="id">\` بيربط النص بالحقل.
+الـ form بيجمع input المستخدم ويبعته للسيرفر.
 
-**Radio vs Checkbox**
-- **Radio**: نفس الـ \`name\` → اختيار **واحد**.
-- **Checkbox**: اختيار **أكتر من واحد**.
+    <form action="/submit" method="post">
+      ...
+    </form>
 
-## 4. Attributes
-- \`required\`, \`placeholder\`, \`maxlength\`, \`min/max\`, \`pattern\`.
-- \`readonly\`: مقروء ومش بيتعدل، لكن **بيتبعت** مع الفورم.
-- \`disabled\`: مش بيتعدل و**مش بيتبعت**.
+| الـ Attribute | المعنى |
+|---|---|
+| **action** | الـ URL اللي بيستقبل البيانات |
+| **method** | **GET** (البيانات في الـ URL، ظاهرة، محدودة) أو **POST** (البيانات في request body، مش ظاهرة في الـ URL) |
+| **name** | بيميز بيانات الـ form |
+| **target** | فين تتعرض النتيجة |
 
-## 5. Semantic HTML
-\`<header>\`, \`<nav>\`, \`<main>\`, \`<section>\`, \`<article>\`, \`<aside>\`, \`<footer>\` — معنى واضح للـ browser والـ SEO.
+**GET مقابل POST**
 
-## 6. الوسائط
-\`<audio controls>\`, \`<video controls>\`, \`<source>\`, \`<track>\`.
+| GET | POST |
+|---|---|
+| البيانات بتتضاف للـ URL | البيانات في request body |
+| ظاهرة وقابلة للـ bookmark | مش ظاهرة في الـ URL |
+| الطول محدود | مفيش حد عملي للطول |
+| مينفعش تستخدم لكلمات السر | مناسبة للبيانات الحساسة أو الكبيرة |
 
-> **Exam focus:** اكتب جدول بـ colspan/rowspan، وفرّق بين GET/POST و radio/checkbox و readonly/disabled.
-`,
+## 3. عناصر التحكم في النموذج (Form controls)
+
+| الـ Element | الغرض |
+|---|---|
+| **input** | عنصر تحكم عام؛ سلوكه بيعتمد على الـ type |
+| **textarea** | نص متعدد الأسطر |
+| **select / option** | قائمة منسدلة |
+| **button** | زر قابل للضغط |
+| **label** | تعليق مرتبط بعنصر تحكم (بـ for attribute) |
+| **fieldset / legend** | تجميع عناصر التحكم مع عنوان |
+
+أنواع **input** الشائعة:
+
+- **text** — نص في سطر واحد
+- **password** — حروف متخفية (masked)
+- **email** — بيتحقق من صيغة الإيميل
+- **number** — إدخال رقمي مع min/max/step
+- **checkbox** — اختيارات متعددة مستقلة
+- **radio** — اختيار واحد بالظبط لكل group (نفس الـ **name** بيجمعهم)
+- **file** — رفع ملف
+- **submit** — إرسال النموذج
+- **reset** — إعادة ضبط الحقول
+- **date** و**color** و**range** و**hidden**
+
+**Radio مقابل checkbox:** أزرار الـ radio في نفس مجموعة الـ **name** متعارضة (mutually exclusive)؛ أما الـ checkboxes فتسمح بأكتر من اختيار.
+
+## 4. خصائص الـ Input
+
+| الـ Attribute | المعنى |
+|---|---|
+| **name** | المفتاح اللي بيتبعت مع القيمة |
+| **value** | القيمة الافتراضية أو الحالية |
+| **placeholder** | تلميح بيظهر جوه الحقل الفاضي |
+| **required** | الحقل لازم يتعبأ قبل الإرسال |
+| **readonly** | مينفعش يتعدّل لكن بيتبعت مع النموذج |
+| **disabled** | مينفعش يتعدّل ومش بيتبعت |
+| **maxlength / minlength** | حدود عدد الحروف |
+| **min / max / step** | حدود المدخلات الرقمية والتواريخ |
+
+> **فخ الامتحان:** قيم **readonly** بتتبعت مع النموذج؛ أما قيم **disabled** فمش بتتبعت.
+
+## 5. HTML الدلالية (Semantic HTML)
+
+الـ semantic elements بتوصف **المعنى**، مش الشكل بس:
+
+| الـ Element | المعنى |
+|---|---|
+| **header** | محتوى تمهيدي أو navigation |
+| **nav** | روابط التنقل |
+| **main** | المحتوى الأساسي المسيطر على الصفحة |
+| **section** | تجميع موضوعي (thematic) |
+| **article** | محتوى قائم بذاته |
+| **aside** | محتوى جانبي (sidebar) |
+| **footer** | تذييل الصفحة أو القسم |
+| **figure / figcaption** | وسائط مع تعليق |
+
+الفوائد: **accessibility** أفضل، و**SEO** أفضل، وكود أوضح.
+
+## 6. عناصر الوسائط (Media elements)
+
+- **audio** — بيدمج الصوت، مع controls وsource.
+- **video** — بيدمج الفيديو، مع controls وwidth/height وsource.
+- **source** — بيحدد ملفات وسائط بديلة.
+- **iframe** — بيدمج مستند تاني (مثلاً خريطة أو مشغل فيديو).
+- **canvas** — سطح رسم بيتحكم فيه JavaScript.
+
+## 7. القوائم (Lists)
+
+- **ul** — قائمة unordered (نقاط).
+- **ol** — قائمة ordered (مرقمة).
+- **dl / dt / dd** — description list والـ term والـ definition.
+
+كل عناصر القوائم بتستخدم **li** (ما عدا description lists اللي بتستخدم dt وdd).`,
     examples: [
       {
         title: 'Table with colspan and rowspan',
@@ -250,54 +402,142 @@ The **query string** sends data to the server; the **fragment** points to a sect
 
   'web/c3': {
     summaryAr: `
-# CSS
+# CSS — Cascading Style Sheets
 
-## 1. يعني إيه CSS
-**Cascading Style Sheets** — بتتحكم في **الشكل** (الألوان، الخطوط، المسافات، الـ layout) بعيد عن الـ HTML.
+## 1. إيه هي CSS
 
-## 2. طرق الإضافة
-1. **Inline**: \`style="color:red"\` (أعلى specificity).
-2. **Internal**: \`<style>\` في الـ head.
-3. **External**: ملف \`.css\` عن طريق \`<link>\` (الأفضل).
+الـ CSS بتتعامل مع **شكل وإحساس (look and feel)** صفحة الويب: الألوان والخطوط والمسافات والـ layout والخلفيات والتأثيرات.
 
-## 3. الصيغة
-\`selector { property: value; }\`
+**المميزات**
 
-## 4. Selectors
-- **Element**: \`p\`.
-- **Class**: \`.card\`.
-- **ID**: \`#header\`.
-- **Descendant**: \`div p\`.
-- **Child**: \`div > p\`.
-- **Pseudo-class**: \`:hover\`, \`:focus\`.
-- **Pseudo-element**: \`::before\`.
+- **بتوفر وقت** — اكتب مرة واستخدم في صفحات كتير.
+- **صفحات أسرع** — markup متكرر أقل.
+- **صيانة سهلة** — تغيير واحد بيحدّث كل الصفحات.
+- **قدرة تنسيق أكبر** من HTML attributes.
+- **توافق مع أجهزة متعددة** — نفس الـ HTML ممكن يتنسق للشاشة والطباعة والموبايل.
+- **معايير الويب** — presentation attributes في HTML بقت deprecated لصالح CSS.
 
-## 5. Specificity
-الترتيب من الأقوى للأضعف:
-1. **Inline**.
-2. **ID**.
-3. **Class / attribute / pseudo-class**.
-4. **Element / pseudo-element**.
-لو التساوي → **الأحدث** في الترتيب بيفوز (cascade).
+## 2. تلات طرق لإضافة CSS
 
-## 6. Box model
-\`content → padding → border → margin\`.
-- \`box-sizing: content-box\` → العرض = content فقط.
-- \`box-sizing: border-box\` → العرض شامل padding + border (الأسهل).
+| النوع | المكان | النطاق | الأولوية |
+|---|---|---|---|
+| **Inline** | style attribute على الـ element | element واحد | الأعلى (بدون !important) |
+| **Internal** | style element في الـ head | صفحة واحدة | متوسطة |
+| **External** | link لملف .css | الموقع كله | الأقل، لكنها أفضل ممارسة |
 
-## 7. Display و positioning
-- \`block\`, \`inline\`, \`inline-block\`, \`none\`.
-- \`static, relative, absolute, fixed, sticky\`.
+    <h1 style="color: blue;">Inline</h1>
 
-## 8. Flexbox و Grid
-- **Flexbox**: توزيع عناصر في اتجاه واحد (\`display:flex\`).
-- **Grid**: شبكة صفوف وأعمدة (\`display:grid\`).
+    <style> h1 { color: blue; } </style>
 
-## 9. Responsive
-\`@media (max-width: 768px) { … }\` — تعديل التصميم حسب حجم الشاشة. Mobile-first بيبدأ بالصغير.
+    <link rel="stylesheet" href="style.css">
 
-> **Exam focus:** احسب الـ specificity، اشرح box model، واكتب flex/grid بسيط.
-`,
+الـ External CSS مفضّلة لأنها بتفصل المحتوى عن العرض، والمتصفح بيعمل لها cache.
+
+## 3. صيغة CSS
+
+    selector {
+      property: value;
+    }
+
+مثال:
+
+    p {
+      color: #333;
+      font-size: 16px;
+    }
+
+## 4. الـ Selectors
+
+| الـ Selector | المثال | بيختار إيه |
+|---|---|---|
+| **Element (type)** | p | كل عناصر p |
+| **Class** | .card | كل العناصر اللي عندها class="card" |
+| **ID** | #header | العنصر الوحيد اللي عنده id="header" |
+| **Universal** | * | كل العناصر |
+| **Grouping** | h1, h2, p | كل العناصر المذكورة |
+| **Descendant** | div p | p جوه div (بأي عمق) |
+| **Child** | div > p | p اللي هو child مباشر لـ div |
+| **Adjacent sibling** | h1 + p | الـ p اللي بعد h1 مباشرة |
+| **Attribute** | input[type="text"] | الـ inputs اللي عندها الـ attribute ده |
+| **Pseudo-class** | a:hover | الروابط وقت الـ hover |
+| **Pseudo-element** | p::first-line | أول سطر في الـ paragraph |
+
+- الـ **class** ممكن تتكرر على عناصر كتير (بتتكتب .name).
+- الـ **id** لازم تكون فريدة في الصفحة (بتتكتب #name).
+
+## 5. Specificity والـ Cascade
+
+لما القواعد تتعارض، المتصفح بيطبّق بالترتيب:
+
+1. **Importance** — !important بيفوز.
+2. **Specificity** — inline > id > class/attribute/pseudo-class > element.
+3. **Source order** — القاعدة المتأخرة بتفوز لما الـ specificity تتساوى.
+
+الـ Specificity غالباً بتتكتب كـ triple:
+
+    inline = (1,0,0,0)   id = (0,1,0,0)   class = (0,0,1,0)   element = (0,0,0,1)
+
+**الوراثة (Inheritance):** فيه properties (زي colour وfont) بتتورث من الـ parent للـ child؛ لكن layout properties (زي margin وborder) مش بتتورث.
+
+## 6. الـ Box Model
+
+كل element عبارة عن صندوق من أربع طبقات، من الداخل للخارج:
+
+    content → padding → border → margin
+
+| الطبقة | المعنى |
+|---|---|
+| **Content** | النص أو الصورة |
+| **Padding** | مسافة **جوه** الـ border، حوالين المحتوى |
+| **Border** | الحد اللي حوالين الـ padding |
+| **Margin** | مسافة **بره** الـ border، بين العناصر |
+
+**box-sizing:**
+
+- **content-box** (الافتراضي) — الـ width بتطبق على المحتوى بس؛ والـ padding والـ border بيتضافوا للإجمالي.
+- **border-box** — الـ width بتشمل الـ padding والـ border؛ وأسهل بكتير في الـ layout.
+
+العرض الكلي مع content-box:
+
+    total = width + padding-left + padding-right + border-left + border-right
+
+## 7. Display والـ Positioning
+
+- **display: block** — يبدأ في سطر جديد وياخد العرض الكامل.
+- **display: inline** — يسري جوه النص، والـ width/height بيتجاهلوا.
+- **display: inline-block** — يسري inline لكن بيقبل width وheight.
+- **display: none** — بيشيل العنصر من الـ layout.
+- **visibility: hidden** — بيخفيه لكن بيسيب مساحته.
+
+**position:**
+
+| القيمة | السلوك |
+|---|---|
+| **static** | التدفق الطبيعي الافتراضي |
+| **relative** | إزاحة من مكانه الطبيعي؛ والمساحة بتفضل محفوظة |
+| **absolute** | بيتحدد بالنسبة لأقرب positioned ancestor |
+| **fixed** | بيتحدد بالنسبة للـ viewport؛ وبيفضل ثابت عند الـ scroll |
+| **sticky** | relative لحد عتبة scroll، وبعدين fixed |
+
+## 8. Flexbox وGrid
+
+- **Flexbox** (display: flex) — layout أحادي البُعد على main axis. أهم الخصائص: justify-content وalign-items وflex-direction وgap.
+- **CSS Grid** (display: grid) — layout ثنائي الأبعاد بصفوف وأعمدة. أهم الخصائص: grid-template-columns وgrid-template-rows وgap.
+
+## 9. التصميم المتجاوب (Responsive design)
+
+- **Media queries** بتطبق styles عند أحجام شاشة معينة:
+
+    @media (max-width: 768px) { ... }
+
+- **Mobile-first** — صمم للشاشات الصغيرة الأول، وبعدين حسّن لفوق.
+- **Relative units** — استخدم % وem وrem وvw وvh بدل البكسلات الثابتة.
+- **Flexible images** — max-width: 100%.
+
+## 10. الألوان والوحدات
+
+- صيغ الألوان: named و**hex** (#ff0000) و**rgb()** و**rgba()** و**hsl()**.
+- الوحدات: **px** (مطلقة)، **%**، **em** (نسبة لخط الـ parent)، **rem** (نسبة لخط الـ root)، **vw/vh** (الـ viewport).`,
     examples: [
       {
         title: 'Specificity showdown',
@@ -388,48 +628,134 @@ p { color: orange; }
     summaryAr: `
 # JavaScript والـ DOM
 
-## 1. JavaScript
-لغة **برمجة** بتشتغل في الـ browser (**client-side**) أو على السيرفر (**Node.js**).
+## 1. إيه هي JavaScript
 
-## 2. Client-side vs Server-side
-- **Client-side**: بتشتغل في المتصفح، بتتفاعل مع المستخدم، ومش آمنة للأسرار.
-- **Server-side**: بتشتغل على السيرفر، بتتعامل مع قواعد البيانات والمنطق الحساس.
+**JavaScript** لغة برمجة اتصممت في الأصل للتفاعل مع عناصر صفحات الويب. وهي بتضيف **التفاعل (interactivity)**: التحقق من النماذج والخرائط التفاعلية والرسوم المتحركة والمحتوى الديناميكي.
 
-## 3. الإضافة
-- **Inline**: \`onclick="..."\`.
-- **Internal**: \`<script>…</script>\`.
-- **External**: \`<script src="app.js"></script>\` (الأفضل).
+لما الصفحة تتحمل، وبعد تنزيل HTML وCSS، **JavaScript engine** بتاع المتصفح بينفذ الكود، واللي بيقدر بعدها يعدّل HTML وCSS ويحدّث الواجهة ديناميكياً.
 
-## 4. المتغيرات والأنواع
-- \`let\` (متغير), \`const\` (ثابت), \`var\` (قديم).
-- الأنواع: \`string\`, \`number\`, \`boolean\`, \`null\`, \`undefined\`, \`object\`, \`array\`.
+## 2. Client-side مقابل Server-side
 
-## 5. العمليات والتحكم
-\`+ - * / %\`, \`===\` (strict) vs \`==\` (loose), \`&&\`, \`||\`, \`!\`.
-\`if/else\`, \`for\`, \`while\`, \`switch\`.
+| Client-side JavaScript | Server-side JavaScript |
+|---|---|
+| بيتشغّل في **المتصفح** | بيتشغّل على **السيرفر** |
+| بيتعامل مع الصفحة والأحداث | بيوصل لقواعد البيانات ونظام الملفات |
+| ظاهر للمستخدم | مخفي عن المستخدم |
+| البيئة: المتصفح | البيئة: **Node.js** |
 
-## 6. الدوال
-\`function name(params) { ... }\` أو arrow: \`const f = (x) => x * 2\`.
+## 3. إضافة JavaScript
+
+- **Internal** — جوه script element:
+
+    <script>
+      console.log("Hello");
+    </script>
+
+- **External** — ملف مترابط:
+
+    <script src="app.js"></script>
+
+وضع الـ scripts في **آخر الـ body** (أو استخدام defer) بيخلي الـ HTML يتعرض قبل ما الـ script يشتغل.
+
+## 4. المتغيرات وأنواع البيانات
+
+- **let** — block-scoped، وممكن تعيد تعيينها.
+- **const** — block-scoped، ومينفعش تعيد تعيينها.
+- **var** — function-scoped (أقدم؛ يفضل تتجنبها).
+
+أنواع البيانات: **number, string, boolean, null, undefined, object, symbol, bigint**.
+
+    let age = 21;
+    const name = "Sara";
+    let isStudent = true;
+
+## 5. العوامل والتحكم في التدفق
+
+- الحسابية: + − * / % **
+- المقارنة: == (loose) و=== (strict) و!= و!== و< و> و<= و>=
+- المنطقية: && (and) و|| (or) و! (not)
+
+> **فخ الامتحان:** == بتقارن بعد type coercion؛ أما === فبتقارن القيمة **والنوع**. ويفضل تستخدم ===.
+
+التحكم في التدفق:
+
+    if (score >= 50) {
+      console.log("Pass");
+    } else {
+      console.log("Fail");
+    }
+
+    for (let i = 0; i < 5; i++) { ... }
+    while (condition) { ... }
+
+## 6. الدوال (Functions)
+
+    function add(a, b) {
+      return a + b;
+    }
+
+    const add = (a, b) => a + b;   // arrow function
+
+الدوال ممكن تاخد parameters وترجع values وتتخزن في متغيرات (first-class functions).
 
 ## 7. الـ DOM
-**Document Object Model** — تمثيل شجري للصفحة، وJavaScript بتعدله.
-- \`document.getElementById("id")\`.
-- \`document.querySelector("css")\`.
-- \`element.textContent\` / \`innerHTML\`.
-- \`element.classList.add/remove/toggle\`.
-- \`element.style.property\`.
 
-## 8. Events
-\`element.addEventListener("click", handler)\`.
-أحداث شائعة: click, submit, input, change, keydown, load.
+الـ **DOM (Document Object Model)** هو تمثيل شجري لمستند HTML. وJavaScript بتستخدمه عشان تقرأ وتغيّر الصفحة.
 
-## 9. Validation
-- **Client-side**: سريع وتجربة أفضل، لكن **مش كافي** أمنيًا.
-- **Server-side**: لازم دايًا.
-- \`preventDefault()\` بتمنع السلوك الافتراضي (زي submit).
+    document.getElementById("demo").innerHTML = "Hello JavaScript";
 
-> **Exam focus:** افرق بين == و ===، اكتب DOM manipulation، واربط event listener.
-`,
+طرق شائعة:
+
+| الطريقة | الغرض |
+|---|---|
+| **getElementById(id)** | تختار عنصر واحد بالـ id |
+| **getElementsByClassName(name)** | تختار مجموعة بالـ class |
+| **getElementsByTagName(tag)** | تختار مجموعة بالـ tag |
+| **querySelector(selector)** | تختار أول تطابق لأي CSS selector |
+| **querySelectorAll(selector)** | تختار كل التطابقات |
+
+خصائص شائعة:
+
+- **innerHTML** — محتوى HTML جوه عنصر.
+- **textContent** — المحتوى النصي بس.
+- **value** — القيمة الحالية لـ input.
+- **style** — خصائص التنسيق inline.
+- **classList** — إضافة أو إزالة أو toggle للـ classes.
+
+## 8. الأحداث (Events)
+
+الـ **event** هو إجراء أو حدث المتصفح يقدر يكتشفه: click وsubmit وchange وinput وmouseover وkeydown وload.
+
+    button.addEventListener("click", function () {
+      alert("Clicked");
+    });
+
+ممكن تربط event handlers بـ addEventListener (المفضّل)، أو بـ HTML attributes زي onclick (مش مستحسن).
+
+## 9. التحقق من النماذج (Form validation)
+
+JavaScript بتقدر تتحقق من الـ input **قبل** ما يتبعت للسيرفر، فتدّي feedback فوري وتقلل الحمل على السيرفر.
+
+    function validate() {
+      const email = document.getElementById("email").value;
+      if (email === "") {
+        alert("Email is required");
+        return false;
+      }
+      return true;
+    }
+
+    <form onsubmit="return validate()">
+
+**التحقق من جهة العميل مش بديل عن التحقق من جهة السيرفر**، لأن المستخدم ممكن يعطّل JavaScript أو يتخطاها.
+
+## 10. Built-ins مفيدة
+
+- **alert()** و**prompt()** و**confirm()** — رسائل بسيطة.
+- **console.log()** — إخراج للتشخيص (debugging).
+- **parseInt()** و**parseFloat()** و**Number()** — تحويل النصوص لأرقام.
+- **setTimeout()** و**setInterval()** — تنفيذ مؤجل ومتكرر.
+- **JSON.parse()** و**JSON.stringify()** — تحويل بين نص JSON والكائنات.`,
     examples: [
       {
         title: 'DOM manipulation',
