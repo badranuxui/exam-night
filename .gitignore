@@ -25,3 +25,6 @@ content/raw
 *.njsproj
 *.sln
 *.sw?
+
+# Generated dedup bundle for tools/import-banks.mjs
+tools/bank-cache/subjects.mjs

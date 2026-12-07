@@ -1,0 +1,427 @@
+[
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 1,
+    "prompt": "Array is a dynamic data structure."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 2,
+    "prompt": "Linked List is a dynamic data structure."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 3,
+    "prompt": "Array starts at index 1."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 4,
+    "prompt": "The last index of an array of size 10 is 9."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 5,
+    "prompt": "A data structure is a type of computer hardware."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 6,
+    "prompt": "A data structure is a way to store and organize data."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 7,
+    "prompt": "Trees and Graphs are Linear data structures."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 8,
+    "prompt": "Stack and Queue are Logical data structures."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 9,
+    "prompt": "An array is a static data structure."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 10,
+    "prompt": "The middle elements of the array can be accessed directly."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 11,
+    "prompt": "Dynamic data structures grow and shrink during execution."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 12,
+    "prompt": "A Graph is linear data structure."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 13,
+    "prompt": "A tree data structure is non-linear data structure."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 14,
+    "prompt": "A data structure is an efficient way of storing and organizing the data elements in the computer memory."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 15,
+    "prompt": "Data structures are used in various fields such as Operating system."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 16,
+    "prompt": "Data structures are the building blocks of a program."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 17,
+    "prompt": "Primitive data structures are the fundamental data structures."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 18,
+    "prompt": "Examples of primitive data structure types are integer, float, and char."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 19,
+    "prompt": "Non-primitive data structures are comparatively more complicated data structures."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 20,
+    "prompt": "Examples of non-primitive data structures are arrays, files, linked lists, stacks, trees and queues."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 21,
+    "prompt": "Linear data structure: Data structure in which data elements are arranged sequentially."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 22,
+    "prompt": "Examples of linear data structures are array, stack, queue, linked list."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 23,
+    "prompt": "In a non-linear data structure, we cannot traverse all the elements in a single run only."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 24,
+    "prompt": "Static data structure has a fixed memory size."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 25,
+    "prompt": "Examples of Dynamic data structure are queue, stack."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 26,
+    "prompt": "A homogeneous data structure is one that contains data elements of the same type."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 27,
+    "prompt": "Array: It is a sequential arrangement of data elements paired with the index of the data element."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 28,
+    "prompt": "An array is a collection of data items stored at contiguous memory locations."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 29,
+    "prompt": "Non-Primitive data structures are the fundamental data structures."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 30,
+    "prompt": "Examples of non-linear data structures are array, stack, queue, linked list."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 31,
+    "prompt": "Examples of static data structure are queue, stack."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 32,
+    "prompt": "Examples of linear data structures are integer and float."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 33,
+    "prompt": "A data structure is an organization of data in a computer's memory or disk storage."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 34,
+    "prompt": "Non-linear data structure: data elements are not placed sequentially."
+  },
+  {
+    "chapter": "Overview in Data Structures",
+    "num": 35,
+    "prompt": "Linear data is an organization of data in a computer's memory or disk storage."
+  },
+  {
+    "chapter": "Pointers",
+    "num": 36,
+    "prompt": "Pointer stores a memory address."
+  },
+  {
+    "chapter": "Pointers",
+    "num": 37,
+    "prompt": "The & operator returns the value of a variable."
+  },
+  {
+    "chapter": "Pointers",
+    "num": 38,
+    "prompt": "Public members are accessible by all class users."
+  },
+  {
+    "chapter": "Pointers",
+    "num": 39,
+    "prompt": "Private members are accessible by all users."
+  },
+  {
+    "chapter": "Pointers",
+    "num": 40,
+    "prompt": "Protected members are accessible by derived classes."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 41,
+    "prompt": "Linked List nodes must be stored contiguously."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 42,
+    "prompt": "The last node points to NULL."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 43,
+    "prompt": "Head points to the first node."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 44,
+    "prompt": "Linked List allows direct access to its elements."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 45,
+    "prompt": "Array insertion may require shifting elements."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 46,
+    "prompt": "Linked List size can increase or decrease."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 47,
+    "prompt": "To traverse a linked list, the program must use a pointer different than the head pointer of the list, initialized to the first node in the list."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 48,
+    "prompt": "In a linked list, the order of the elements is determined by the order in which the nodes were created to store the elements."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 49,
+    "prompt": "A single linked list can be traversed in one direction."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 50,
+    "prompt": "Linked lists are static data structures."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 51,
+    "prompt": "In a linked list, the order of the elements is determined by the order in which they were stored in the memory."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 52,
+    "prompt": "Linked List: Each data element contains a link to another element, along with the data present in it."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 53,
+    "prompt": "Linked List is a linear data structure."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 54,
+    "prompt": "Linked list elements are not stored at a contiguous location."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 55,
+    "prompt": "Linked list: it is a sequential arrangement of data elements paired with the index of the data element."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 56,
+    "prompt": "In list each node is divided into two slots: data and address of the next node."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 57,
+    "prompt": "A linked list cannot grow and shrink during compile time."
+  },
+  {
+    "chapter": "Linked Lists",
+    "num": 58,
+    "prompt": "Where each element is attached to its previous and next adjacent elements is called a linear data structure."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 59,
+    "prompt": "Stack follows FIFO."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 60,
+    "prompt": "Stack follows LIFO."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 61,
+    "prompt": "Push removes an element from Stack."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 62,
+    "prompt": "Pop removes the top element."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 63,
+    "prompt": "Peek removes the top element."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 64,
+    "prompt": "An empty array-based Stack has Top = -1."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 65,
+    "prompt": "Stack can be implemented as an array or a linked list."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 66,
+    "prompt": "A stack is a data structure in which the items are added and deleted from one end only."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 67,
+    "prompt": "The middle elements of a stack can be accessed directly."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 68,
+    "prompt": "Stacks are restricted versions of arrays and linked lists."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 69,
+    "prompt": "This form -A/B*C^DE is the prefix of the A-B/(C*D^E)."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 70,
+    "prompt": "A stack is non linear data structure."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 71,
+    "prompt": "A stack is logical data structure."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 72,
+    "prompt": "Stack can be implemented by using only arrays."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 73,
+    "prompt": "Stack: follows specific order of operation. LIFO."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 74,
+    "prompt": "Stack: follows specific order of operation. FILO (First in Last Out)."
+  },
+  {
+    "chapter": "Stacks",
+    "num": 75,
+    "prompt": "pop(): when this operation is performed, an element is removed from the stack."
+  },
+  {
+    "chapter": "Queue",
+    "num": 76,
+    "prompt": "Queue follows LIFO."
+  },
+  {
+    "chapter": "Queue",
+    "num": 77,
+    "prompt": "Enqueue inserts at Rear."
+  },
+  {
+    "chapter": "Queue",
+    "num": 78,
+    "prompt": "Dequeue removes from Front."
+  },
+  {
+    "chapter": "Queue",
+    "num": 79,
+    "prompt": "Queue is open at both ends."
+  },
+  {
+    "chapter": "Queue",
+    "num": 80,
+    "prompt": "Clear removes all elements from Queue."
+  },
+  {
+    "chapter": "Queue",
+    "num": 81,
+    "prompt": "In Linked List Queue, insertion and deletion happen at the same end."
+  },
+  {
+    "chapter": "Queue",
+    "num": 82,
+    "prompt": "A queue is referred to as a Last Input First Output data structure."
+  },
+  {
+    "chapter": "Queue",
+    "num": 83,
+    "prompt": "A queue is linear data structure."
+  },
+  {
+    "chapter": "Queue",
+    "num": 84,
+    "prompt": "A queue is logical data structure."
+  },
+  {
+    "chapter": "Queue",
+    "num": 85,
+    "prompt": "A Queue is a First in First Out (FIFO) data structure."
+  }
+]

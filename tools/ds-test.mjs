@@ -54,7 +54,7 @@ console.log('HOME stats:', await page.evaluate(() => {
   const t = document.body.textContent ?? ''
   return { subjects: t.includes('2') && t.includes('المواد'), text: t.slice(0, 0) }
 }))
-console.log('HOME total questions:', await page.evaluate(() => document.body.textContent?.includes('684')))
+console.log('HOME total questions:', await page.evaluate(() => document.body.textContent?.includes('1313')))
 await page.screenshot({ path: '/tmp/ds-home.png' })
 
 await go('/subject/data-structure')

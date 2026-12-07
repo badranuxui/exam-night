@@ -3,11 +3,11 @@ import puppeteer from 'puppeteer-core'
 const BASE = 'http://localhost:4173/#'
 const SUBJECTS = [
   { id: 'database', name: 'Database Systems', chapters: 4, questions: 109, cards: 40, first: 'c1' },
-  { id: 'data-structure', name: 'Data Structures', chapters: 8, questions: 265, cards: 50, first: 'overview' },
-  { id: 'linear-algebra', name: 'Linear Algebra', chapters: 3, questions: 48, cards: 28, first: 'c1' },
-  { id: 'logical-programming', name: 'Logical Programming', chapters: 3, questions: 55, cards: 26, first: 'c1' },
-  { id: 'microprocessor', name: 'Microprocessor & Assembly', chapters: 4, questions: 68, cards: 33, first: 'c1' },
-  { id: 'qa-ac', name: 'Quality Assurance & Control', chapters: 4, questions: 70, cards: 39, first: 'c1' },
+  { id: 'data-structure', name: 'Data Structures', chapters: 8, questions: 368, cards: 50, first: 'overview' },
+  { id: 'linear-algebra', name: 'Linear Algebra', chapters: 3, questions: 95, cards: 28, first: 'c1' },
+  { id: 'logical-programming', name: 'Logical Programming', chapters: 3, questions: 379, cards: 26, first: 'c1' },
+  { id: 'microprocessor', name: 'Microprocessor & Assembly', chapters: 4, questions: 147, cards: 33, first: 'c1' },
+  { id: 'qa-ac', name: 'Quality Assurance & Control', chapters: 4, questions: 146, cards: 39, first: 'c1' },
   { id: 'web', name: 'Web Technology', chapters: 4, questions: 69, cards: 38, first: 'c1' },
 ]
 
@@ -94,9 +94,9 @@ for (const s of SUBJECTS) {
 await go('/')
 const totalQ = await page.evaluate(() => {
   const t = document.body.textContent ?? ''
-  return t.includes('684')
+  return t.includes('1313')
 })
-check('home shows total questions 684', totalQ)
+check('home shows total questions 1313', totalQ)
 
 await go('/progress')
 const progressHeadings = await page.$$eval('h1, h2', (els) => els.length)

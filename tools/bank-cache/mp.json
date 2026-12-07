@@ -1,0 +1,1052 @@
+[
+  {
+    "prompt": "If AL = F5H and BL = 0BH, after ADD AL, BL, what is AL?",
+    "options": [
+      "F0H",
+      "FFH",
+      "00H",
+      "10H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After F5H + 0BH, what is the value of CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 56BCH and BX = 47CDH, after SUB AX,BX, what is AX?",
+    "options": [
+      "0EEFH",
+      "10EFH",
+      "FEEF H",
+      "47CDH"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "In the previous subtraction, what is CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "If AX = 26ACH and BX = 77CFH, after SUB AX,BX, what is AX?",
+    "options": [
+      "AEDDH",
+      "9EDDH",
+      "50DDH",
+      "77CFH"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "If AL = 85H, BL = 95H and CF = 1, after SBB AL,BL, what is AL?",
+    "options": [
+      "E0H",
+      "EFH",
+      "F0H",
+      "00H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 35H, BL = 25H and CF = 1, after ADC AL,BL, what is AL?",
+    "options": [
+      "5AH",
+      "5CH",
+      "5BH",
+      "6BH"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AL = 32H and DH = 37H, after SUB AL,DH, what is AL?",
+    "options": [
+      "F5H",
+      "FBH",
+      "05H",
+      "95H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 25H and BL = 15H, after MUL BL, what is AX?",
+    "options": [
+      "0250H",
+      "0150H",
+      "02E9H",
+      "003AH"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "In MUL BL, where is the 8-bit × 8-bit result stored?",
+    "options": [
+      "AL",
+      "BL",
+      "AX",
+      "BX"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AX = 0095H and BL = 15H, after DIV BL, what is the quotient?",
+    "options": [
+      "02H",
+      "07H",
+      "08H",
+      "15H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In the previous division, what is the remainder?",
+    "options": [
+      "01H",
+      "02H",
+      "07H",
+      "08H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 95H and CL = 3, after SHR AL,CL, what is AL?",
+    "options": [
+      "25H",
+      "12H",
+      "4AH",
+      "92H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 95H and CL = 2, after SHL AL,CL, what is AL?",
+    "options": [
+      "25H",
+      "54H",
+      "A5H",
+      "15H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 36H, after SAR AL,1, what is AL?",
+    "options": [
+      "1AH",
+      "1BH",
+      "6CH",
+      "0CH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 36H, after SAL AL,1, what is AL?",
+    "options": [
+      "1BH",
+      "36H",
+      "6CH",
+      "72H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AL = 64H and CL = 2, after ROR AL,CL, what is AL?",
+    "options": [
+      "19H",
+      "91H",
+      "11H",
+      "64H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AL = 64H and CL = 2, after ROL AL,CL, what is AL?",
+    "options": [
+      "11H",
+      "19H",
+      "46H",
+      "64H"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "If AX = 5555H and CX = 5AAAH, what is AND AX,CX?",
+    "options": [
+      "5FFFH",
+      "0FFFH",
+      "5000H",
+      "5555H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AX = 5555H and CX = 5AAAH, what is OR AX,CX?",
+    "options": [
+      "5000H",
+      "5FFFH",
+      "0FFFH",
+      "FFFFH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 5555H and CX = 5AAAH, what is XOR AX,CX?",
+    "options": [
+      "5000H",
+      "5FFFH",
+      "0FFFH",
+      "AAAAH"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After MOV BX,2500H / CMP BX,1400H, what is ZF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "In the previous CMP, what is CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "After MOV AL,0FFH / CMP AL,6FH, what is CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "After SUB AX,AX / CMP AX,0000H, what is ZF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "After XOR DX,DX / CMP DX,0FFFFH, what is CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What does JNC mean?",
+    "options": [
+      "Jump if Zero",
+      "Jump if Carry",
+      "Jump if No Carry",
+      "Jump if Overflow"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "In MOV CL,5 / SUB AL,AL / SHL AL,CL / JNC TARGET, does the jump occur?",
+    "options": [
+      "No",
+      "Yes",
+      "Only if ZF=1",
+      "Only if OF=1"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In MOV AL,48H / MOV BH,65H / OR AL,BH / SHL AL,1 / JC TARGET, does the jump occur?",
+    "options": [
+      "No",
+      "Yes",
+      "Always",
+      "Cannot be determined"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "What does JC mean?",
+    "options": [
+      "Jump if Zero",
+      "Jump if Carry",
+      "Jump if No Carry",
+      "Jump if Sign"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In the third jump program, after SHR DL,CL / JNC TARGET, does the jump occur?",
+    "options": [
+      "No",
+      "Yes",
+      "Only if ZF=1",
+      "Only if OF=1"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the purpose of a program that finds the lowest grade?",
+    "options": [
+      "Find the highest grade",
+      "Calculate average",
+      "Find the lowest grade",
+      "Sort grades"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "To convert an uppercase ASCII letter to lowercase, what should be added?",
+    "options": [
+      "10H",
+      "20H",
+      "30H",
+      "40H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What string is converted in the assignment?",
+    "options": [
+      "MICROPROCESSOR",
+      "ASSEMBLY LANGUAGE",
+      "COMPUTER SCIENCE",
+      "HIGH INSTITUTE"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "How many zero bits are in 169CH?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 15H × 45H?",
+    "options": [
+      "05A1H",
+      "05F1H",
+      "04F1H",
+      "06F1H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In MUL BL, the implicit multiplicand is in:",
+    "options": [
+      "AX",
+      "AL",
+      "AH",
+      "BL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In DIV BL, where is the quotient stored?",
+    "options": [
+      "AH",
+      "AL",
+      "AX",
+      "BL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In DIV BL, where is the remainder stored?",
+    "options": [
+      "AL",
+      "AH",
+      "AX",
+      "BL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "For 2FH ÷ 60H, what is the quotient?",
+    "options": [
+      "01H",
+      "00H",
+      "02H",
+      "60H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "For 2FH ÷ 60H, what is the remainder?",
+    "options": [
+      "00H",
+      "01H",
+      "2FH",
+      "60H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 451254E5H − 16C1F21BH?",
+    "options": [
+      "2E5062CAH",
+      "3E5062CAH",
+      "2F5062CAH",
+      "1E5062CAH"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "What does ADC mean?",
+    "options": [
+      "Add with Zero",
+      "Add with Overflow",
+      "Add with Carry",
+      "Add without Carry"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What does SBB mean?",
+    "options": [
+      "Subtract without Borrow",
+      "Subtract with Borrow",
+      "Shift Bit Back",
+      "Subtract Byte and Bit"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = FFH and BL = 01H, after ADD AL,BL, what is AL?",
+    "options": [
+      "FFH",
+      "01H",
+      "00H",
+      "100H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After FFH + 01H, what is CF?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which flag indicates a zero result?",
+    "options": [
+      "CF",
+      "OF",
+      "AF",
+      "ZF"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which flag indicates an unsigned carry or borrow?",
+    "options": [
+      "ZF",
+      "OF",
+      "CF",
+      "SF"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which flag is related to signed overflow?",
+    "options": [
+      "CF",
+      "ZF",
+      "AF",
+      "OF"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "What is 25H + 15H?",
+    "options": [
+      "30H",
+      "3AH",
+      "40H",
+      "45H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is 50H − 20H?",
+    "options": [
+      "20H",
+      "30H",
+      "40H",
+      "70H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 1234H and BX = 1234H, after CMP AX,BX, what is true?",
+    "options": [
+      "AX = 0000H",
+      "AX = 1234H",
+      "ZF = 1",
+      "CF = 1"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What does CMP do?",
+    "options": [
+      "Adds operands",
+      "Stores subtraction result",
+      "Subtracts and updates flags without storing the result",
+      "Multiplies operands"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which instruction performs logical AND?",
+    "options": [
+      "OR",
+      "XOR",
+      "AND",
+      "CMP"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 55H AND 0FH?",
+    "options": [
+      "55H",
+      "05H",
+      "50H",
+      "0FH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is 55H OR 0FH?",
+    "options": [
+      "50H",
+      "0FH",
+      "5FH",
+      "00H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 55H XOR 0FH?",
+    "options": [
+      "50H",
+      "5AH",
+      "5FH",
+      "0FH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the result of XORing a register with itself?",
+    "options": [
+      "FFH",
+      "Original value",
+      "00H",
+      "01H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After XOR AX,AX, what is AX?",
+    "options": [
+      "FFFFH",
+      "0001H",
+      "0000H",
+      "Undefined"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which instruction shifts right and fills the left side with zeros?",
+    "options": [
+      "SHL",
+      "SAR",
+      "SHR",
+      "ROR"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which instruction shifts bits to the left?",
+    "options": [
+      "SHR",
+      "SHL",
+      "ROR",
+      "ROL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the main difference between SHR and SAR?",
+    "options": [
+      "SHR shifts left",
+      "SHR fills with zero while SAR preserves the sign bit",
+      "They are identical",
+      "SAR is only for multiplication"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which instruction performs an arithmetic right shift?",
+    "options": [
+      "SHR",
+      "SHL",
+      "SAR",
+      "ROL"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which instruction performs a logical left shift?",
+    "options": [
+      "SHR",
+      "SAR",
+      "SHL",
+      "ROR"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AL = 80H, after SHR AL,1, what is AL?",
+    "options": [
+      "80H",
+      "40H",
+      "20H",
+      "00H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 04H, after SHL AL,1, what is AL?",
+    "options": [
+      "02H",
+      "08H",
+      "10H",
+      "40H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 08H, after SHR AL,2, what is AL?",
+    "options": [
+      "04H",
+      "02H",
+      "01H",
+      "10H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What does ROL stand for?",
+    "options": [
+      "Rotate Over Left",
+      "Rotate Left",
+      "Rotate One Left",
+      "Register Operation Left"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What does ROR stand for?",
+    "options": [
+      "Register Only Right",
+      "Rotate One Right",
+      "Rotate Right",
+      "Right Operation Register"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the main difference between ROL and SHL?",
+    "options": [
+      "No difference",
+      "ROL rotates shifted-out bits back, while SHL shifts in zeros",
+      "ROL shifts right",
+      "SHL rotates bits"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In 8086, when executing MUL BL, where is the multiplicand?",
+    "options": [
+      "BL",
+      "AX",
+      "AL",
+      "AH"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After MUL BL, where is the 16-bit result stored?",
+    "options": [
+      "BX",
+      "AX",
+      "CX",
+      "DX"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "In 8086, when executing DIV BL, where is the dividend?",
+    "options": [
+      "AL",
+      "BL",
+      "AX",
+      "BX"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "After DIV BL, where is the quotient?",
+    "options": [
+      "AH",
+      "AL",
+      "AX",
+      "BL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "After DIV BL, where is the remainder?",
+    "options": [
+      "AL",
+      "AH",
+      "AX",
+      "BL"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 0010H and BL = 04H, after DIV BL, AL is:",
+    "options": [
+      "02H",
+      "04H",
+      "08H",
+      "10H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 0011H and BL = 04H, what is the remainder?",
+    "options": [
+      "00H",
+      "01H",
+      "02H",
+      "03H"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "What does JC mean?",
+    "options": [
+      "Jump if Clear",
+      "Jump if Carry",
+      "Jump if Compare",
+      "Jump if Zero"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What does JNC mean?",
+    "options": [
+      "Jump if New Carry",
+      "Jump if Zero",
+      "Jump if No Carry",
+      "Jump if Negative Carry"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "When does JC execute the jump?",
+    "options": [
+      "CF = 0",
+      "ZF = 1",
+      "CF = 1",
+      "OF = 1"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "When does JNC execute the jump?",
+    "options": [
+      "CF = 1",
+      "ZF = 1",
+      "CF = 0",
+      "OF = 1"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which instruction is commonly used to repeat a loop using CX?",
+    "options": [
+      "JMP",
+      "JC",
+      "LOOP",
+      "CMP"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the ASCII code for uppercase A?",
+    "options": [
+      "30H",
+      "41H",
+      "61H",
+      "51H"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the ASCII code for lowercase a?",
+    "options": [
+      "41H",
+      "51H",
+      "61H",
+      "71H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the ASCII difference between uppercase and lowercase letters?",
+    "options": [
+      "05H",
+      "10H",
+      "20H",
+      "30H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "How can an uppercase ASCII letter be converted to lowercase?",
+    "options": [
+      "Subtract 20H",
+      "Add 20H",
+      "Add 10H",
+      "XOR with FFH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which addressing mode uses a register to hold a memory address?",
+    "options": [
+      "Immediate",
+      "Direct",
+      "Indirect",
+      "Register"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which is an example of register addressing?",
+    "options": [
+      "MOV AL,[2000H]",
+      "MOV AL,25H",
+      "MOV AL,BL",
+      "MOV AL,[SI]"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which is an example of indirect addressing?",
+    "options": [
+      "MOV AL,25H",
+      "MOV AL,BL",
+      "MOV AL,[2000H]",
+      "MOV AL,[SI]"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which instruction uses direct memory addressing?",
+    "options": [
+      "MOV AL,BL",
+      "MOV AL,25H",
+      "MOV AL,[2000H]",
+      "MOV AL,[SI]"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "If AL = F0H and ADD AL,20H is executed, what are the result and CF?",
+    "options": [
+      "10H, CF=0",
+      "10H, CF=1",
+      "F0H, CF=0",
+      "00H, CF=1"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AL = 80H and SUB AL,01H is executed, what is AL?",
+    "options": [
+      "81H",
+      "7FH",
+      "80H",
+      "FFH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "If AX = 0000H, after CMP AX,0000H, what are ZF and CF?",
+    "options": [
+      "ZF=0, CF=0",
+      "ZF=0, CF=1",
+      "ZF=1, CF=0",
+      "ZF=1, CF=1"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the binary representation of 169CH?",
+    "options": [
+      "0001 0110 1001 1100",
+      "0001 1001 0110 1100",
+      "0110 0001 1100 1001",
+      "1001 0110 1100 0001"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "How many zero bits are in 169CH?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 15H × 45H?",
+    "options": [
+      "04F1H",
+      "05A1H",
+      "05F1H",
+      "06F1H"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is 451254E5H − 16C1F21BH?",
+    "options": [
+      "2E5062CAH",
+      "3E5062CAH",
+      "2F5062CAH",
+      "1E5062CAH"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which register is commonly used as a counter with LOOP?",
+    "options": [
+      "AX",
+      "BX",
+      "CX",
+      "DX"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which register is commonly used as a source index for indirect addressing?",
+    "options": [
+      "AX",
+      "SI",
+      "SP",
+      "IP"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which register contains the low byte of AX?",
+    "options": [
+      "AH",
+      "AL",
+      "BL",
+      "BH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which register contains the high byte of AX?",
+    "options": [
+      "AL",
+      "AH",
+      "BL",
+      "BH"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the size of AX in 8086?",
+    "options": [
+      "4 bits",
+      "8 bits",
+      "16 bits",
+      "32 bits"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What are AL and AH?",
+    "options": [
+      "Two 4-bit registers",
+      "Two 8-bit parts of AX",
+      "Two 16-bit registers",
+      "Two flags"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the size of AL?",
+    "options": [
+      "4 bits",
+      "8 bits",
+      "16 bits",
+      "32 bits"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is the size of AX?",
+    "options": [
+      "8 bits",
+      "16 bits",
+      "32 bits",
+      "64 bits"
+    ],
+    "answer": 1
+  }
+]

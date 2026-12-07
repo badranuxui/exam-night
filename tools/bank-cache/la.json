@@ -1,0 +1,466 @@
+{
+  "mcq": [
+    {
+      "num": 1,
+      "prompt": "A linear system with augmented matrix [A | b] has a pivot in every row of A. Which statement must be true?",
+      "options": [
+        "The system has no solution.",
+        "The system has infinitely many solutions.",
+        "The system is consistent for every vector b.",
+        "The homogenous system Ax = 0 has non-trivial solutions."
+      ],
+      "answer": 2,
+      "explanation": "A pivot in every row means there are no zero rows in the row-echelon form of A that could lead to a contradiction [0 0 ... 0 | b_i]. Thus, the system is consistent for every vector b. ○"
+    },
+    {
+      "num": 2,
+      "prompt": "What is the reduced row echelon form (RREF) of a non-singular 3 × 3 matrix?",
+      "options": [
+        "A matrix with all zeros except a 1 in the top left entry.",
+        "The 3 × 3 identity matrix I3.",
+        "A strictly upper triangular matrix with arbitrary non-zero values on the diagonal.",
+        "A matrix containing one row of all zeros."
+      ],
+      "answer": 1,
+      "explanation": "A non-singular 3 × 3 matrix has full rank (rank 3). Its reduced row echelon form (RREF) must be the 3 × 3 identity matrix I3. ○"
+    },
+    {
+      "num": 3,
+      "prompt": "Consider a system of 4 linear equations in 6 variables. What is the maximum possible number of basic variables?",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The number of basic variables equals the number of pivot columns. Since there are 4 rows, there can be at most 4 pivots, hence at most 4 basic variables. ○"
+    },
+    {
+      "num": 4,
+      "prompt": "If a homogenous system Ax = 0 has 5 variables and rank(A) = 3, how many free variables exist in the general solution?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "By the Rank-Nullity theorem / variable allocation: Number of free variables = Total variables - Rank = 5 - 3 = 2. ○"
+    },
+    {
+      "num": 5,
+      "prompt": "Under which condition does the set of vectors {v1, v2, v3} in R3 form a linearly dependent set?",
+      "options": [
+        "None of the vectors is a scalar multiple of another.",
+        "The determinant of the matrix formed by putting vectors in columns is non-zero.",
+        "At least one vector can be written as a linear combination of the others.",
+        "The equation c1v1 + c2v2 + c3v3 = 0 has only the trivial solution."
+      ],
+      "answer": 2,
+      "explanation": "Linear dependence definition states that at least one vector in the set can be expressed as a linear combination of the remaining vectors. ○"
+    },
+    {
+      "num": 6,
+      "prompt": "Let T: Rn → Rm be a linear transformation given by T(x) = Ax. If T is a one-to-one mapping, which statement is equivalent?",
+      "options": [
+        "The columns of A span Rm.",
+        "The columns of A are linearly independent.",
+        "m must be strictly less than n.",
+        "The matrix A has a row of zeros in its RREF."
+      ],
+      "answer": 1,
+      "explanation": "T is one-to-one if and only if T(x) = 0 has only the trivial solution x = 0, which requires the columns of A to be linearly independent. ○"
+    },
+    {
+      "num": 7,
+      "prompt": "Which of the following row operations alters the determinant of a square matrix?",
+      "options": [
+        "Adding a multiple of one row to another row.",
+        "Interchanging two rows.",
+        "Transposing the matrix rows to columns.",
+        "Subtracting row 2 from row 3."
+      ],
+      "answer": 1,
+      "explanation": "Interchanging two rows of a matrix multiplies its determinant by -1, thus changing its value. ○"
+    },
+    {
+      "num": 8,
+      "prompt": "If a linear system Ax = b is inconsistent, what does the RREF of the augmented matrix [A | b] contain?",
+      "options": [
+        "A row of the form [0 0 ... 0 | 1].",
+        "A column of all zeros.",
+        "More pivot columns than total columns.",
+        "At least two free variables."
+      ],
+      "answer": 0,
+      "explanation": "An inconsistent system produces an equation of the form 0 = 1, represented in the augmented matrix by a row [0 0 ... 0 | 1]. ○"
+    },
+    {
+      "num": 9,
+      "prompt": "Let T: R2 → R2 be a linear transformation that rotates vectors counterclockwise by 90°. What is the standard matrix for T?",
+      "options": [
+        "[0 -1; 1 0]",
+        "[0 1; -1 0]",
+        "[1 0; 0 -1]",
+        "[-1 0; 0 1]"
+      ],
+      "answer": 0,
+      "explanation": "Standard transformation matrix for counterclockwise rotation by θ is [cos θ -sin θ; sin θ cos θ]. For θ = 90°, cos(90°)=0 and sin(90°)=1, yielding [0 -1; 1 0]. ○"
+    },
+    {
+      "num": 10,
+      "prompt": "Which statement regarding homogeneous linear systems Ax = 0 is ALWAYS true?",
+      "options": [
+        "They have infinitely many solutions.",
+        "They are always consistent because x = 0 is a solution.",
+        "They have no solution if the matrix is non-square.",
+        "The solution set forms a line through the origin in all cases."
+      ],
+      "answer": 1,
+      "explanation": "Homogeneous systems Ax = 0 always admit at least the trivial solution x = 0, so they are never inconsistent. ○"
+    },
+    {
+      "num": 11,
+      "prompt": "Let A be an m × n matrix and B be a p × q matrix. Under what condition is the matrix product AB defined?",
+      "options": [
+        "m = q",
+        "n = p",
+        "m = p",
+        "n = q"
+      ],
+      "answer": 1,
+      "explanation": "Matrix product AB (size m × n times p × q) requires the inner dimensions to match: n = p. ○"
+    },
+    {
+      "num": 12,
+      "prompt": "If A and B are invertible matrices of the same size, what is the inverse of the product (AB)T?",
+      "options": [
+        "A−1 B−1",
+        "(AT)−1 (BT)−1",
+        "(BT)−1 (AT)−1",
+        "B−1 A−1"
+      ],
+      "answer": 2,
+      "explanation": "Applying transpose and inverse properties: ((AB)T)−1 = (BT AT)−1 = (AT)−1 (BT)−1. ○"
+    },
+    {
+      "num": 13,
+      "prompt": "Compute the inverse of the 2 × 2 matrix A = [4 2; 3 1].",
+      "options": [
+        "[-0.5 1; 1.5 -2]",
+        "[1 -2; -3 4]",
+        "[-0.5 -1; -1.5 -2]",
+        "[0.5 -1; -1.5 2]"
+      ],
+      "answer": 0,
+      "explanation": "det(A) = (4)(1) - (2)(3) = 4 - 6 = -2. Formula: A−1 = (1/-2) * [1 -2; -3 4] = [-0.5 1; 1.5 -2]. ○"
+    },
+    {
+      "num": 14,
+      "prompt": "Which of the following is NOT a required condition for a subset W of Rn to be a subspace?",
+      "options": [
+        "The zero vector 0 is in W.",
+        "W is closed under vector addition.",
+        "W is closed under scalar multiplication.",
+        "W contains a finite number of vectors."
+      ],
+      "answer": 3,
+      "explanation": "Subspaces do not need to contain a finite number of vectors; in fact, any non-zero subspace contains infinitely many vectors over R. ○"
+    },
+    {
+      "num": 15,
+      "prompt": "Let A be a 4 × 7 matrix. If the dimension of the null space Nul(A) is 3, what is the rank of A?",
+      "options": [
+        "4",
+        "7",
+        "1",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Rank-Nullity Theorem: Rank(A) + dim(Nul A) = n (number of columns). Rank(A) + 3 = 7 ⇒ Rank(A) = 4. ○"
+    },
+    {
+      "num": 16,
+      "prompt": "What is the definition of the Column Space Col(A) of an m × n matrix A?",
+      "options": [
+        "The set of all vectors x in Rn such that Ax = 0.",
+        "The set of all linear combinations of the columns of A.",
+        "The set of all row vectors orthogonal to the columns of A.",
+        "The set of all solutions to Ax = b for a fixed vector b."
+      ],
+      "answer": 1,
+      "explanation": "By definition, Col(A) is the set of all linear combinations of the column vectors of A. ○"
+    },
+    {
+      "num": 17,
+      "prompt": "If matrix A is symmetric, which of the following properties must hold?",
+      "options": [
+        "A = -A",
+        "A = AT",
+        "A = A−1",
+        "det(A) = 1"
+      ],
+      "answer": 1,
+      "explanation": "A matrix A is symmetric if and only if it equals its transpose, i.e., A = AT. ○"
+    },
+    {
+      "num": 18,
+      "prompt": "If A is an n × n matrix such that the homogeneous equation Ax = 0 has only the trivial solution, which of the following is FALSE?",
+      "options": [
+        "A is invertible.",
+        "The rank of A is equal to n.",
+        "det(A) = 0.",
+        "The columns of A form a basis for Rn."
+      ],
+      "answer": 2,
+      "explanation": "If Ax = 0 has only the trivial solution, A is invertible, meaning det(A) ≠ 0. Therefore, assertion C is FALSE. ○"
+    },
+    {
+      "num": 19,
+      "prompt": "Suppose A and B are square matrices of size n. Which identity is generally INCORRECT for matrix multiplication?",
+      "options": [
+        "A(B + C) = AB + AC",
+        "(AB)2 = A2B2",
+        "(A + B)T = AT + BT",
+        "A(BC) = (AB)C"
+      ],
+      "answer": 1,
+      "explanation": "Matrix multiplication is generally non-commutative (AB ≠ BA), so (AB)2 = ABAB ≠ A2B2. ○"
+    },
+    {
+      "num": 20,
+      "prompt": "A basis for a subspace W of Rn is defined as a set of vectors that:",
+      "options": [
+        "Spans W and is linearly independent.",
+        "Spans Rn and contains the zero vector.",
+        "Is linearly dependent and spans W.",
+        "Contains exactly n vectors regardless of the dimension of W."
+      ],
+      "answer": 0,
+      "explanation": "A basis for a subspace W must satisfy two conditions: it must be linearly independent and it must span W. ○"
+    },
+    {
+      "num": 21,
+      "prompt": "What is the determinant of the 3 × 3 identity matrix scaled by a factor of 3 (i.e., det(3I3))?",
+      "options": [
+        "3",
+        "9",
+        "27",
+        "81"
+      ],
+      "answer": 2,
+      "explanation": "For an n × n matrix, det(kA) = kn det(A). Here n = 3 and k = 3, so det(3I3) = 33 det(I3) = 27 × 1 = 27. ○"
+    },
+    {
+      "num": 22,
+      "prompt": "Given a 3 × 3 upper triangular matrix A with diagonal elements 2, -3, and 5, what is det(A)?",
+      "options": [
+        "4",
+        "-30",
+        "30",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The determinant of a triangular matrix is the product of its diagonal entries: (2)(-3)(5) = -30. ○"
+    },
+    {
+      "num": 23,
+      "prompt": "How does swapping two adjacent rows of a matrix affect its determinant?",
+      "options": [
+        "The determinant remains unchanged.",
+        "The determinant is multiplied by -1.",
+        "The determinant is squared.",
+        "The determinant becomes zero."
+      ],
+      "answer": 1,
+      "explanation": "Swapping any two rows of a determinant negates its value (multiplies it by -1). ○"
+    },
+    {
+      "num": 24,
+      "prompt": "If det(A) = 5 and det(B) = -2 for 3 × 3 matrices A and B, what is det(A−1 BT)?",
+      "options": [
+        "-10",
+        "-2.5",
+        "-0.4",
+        "2.5"
+      ],
+      "answer": 2,
+      "explanation": "det(A−1 BT) = det(A−1) * det(BT) = (1 / det(A)) * det(B) = (1 / 5) * (-2) = -0.4. ○"
+    },
+    {
+      "num": 25,
+      "prompt": "In calculating determinants via cofactor expansion, what is the sign pattern factor associated with the element in row i and column j?",
+      "options": [
+        "(-1)i+j",
+        "(-1)i−j",
+        "(-1)ij",
+        "(1)i+j"
+      ],
+      "answer": 0,
+      "explanation": "The sign factor for cofactor Cij is (-1)i+j. ○"
+    },
+    {
+      "num": 26,
+      "prompt": "If a square matrix A contains a row of all zeros, what can be concluded about det(A)?",
+      "options": [
+        "det(A) = 1",
+        "det(A) = -1",
+        "det(A) = 0",
+        "det(A) cannot be calculated."
+      ],
+      "answer": 2,
+      "explanation": "Expanding along a row of zeros yields a determinant of 0. ○"
+    },
+    {
+      "num": 27,
+      "prompt": "For a 2 × 2 matrix A = [a b; c d], what is the correct formula for det(A)?",
+      "options": [
+        "ac - bd",
+        "ad + bc",
+        "ad - bc",
+        "ab - cd"
+      ],
+      "answer": 2,
+      "explanation": "Standard 2 × 2 matrix determinant formula for [a b; c d] is ad - bc. ○"
+    },
+    {
+      "num": 28,
+      "prompt": "If A is an n × n matrix with det(A) = k ≠ 0, what is det(AT)?",
+      "options": [
+        "1/k",
+        "-k",
+        "k",
+        "kn"
+      ],
+      "answer": 2,
+      "explanation": "Determinant transpose property states that det(AT) = det(A) = k. ○"
+    },
+    {
+      "num": 29,
+      "prompt": "If det(A) = 0, which of the following assertions MUST be true?",
+      "options": [
+        "The system Ax = b has a unique solution for all b.",
+        "The columns of A are linearly independent.",
+        "Matrix A is non-invertible (singular).",
+        "The matrix A has no zero entries."
+      ],
+      "answer": 2,
+      "explanation": "A square matrix has determinant equal to zero if and only if it is non- invertible (singular). ○"
+    },
+    {
+      "num": 30,
+      "prompt": "Let A and B be 4 × 4 matrices. If det(A) = 3 and det(B) = 4, what is det(2AB)?",
+      "options": [
+        "24",
+        "96",
+        "192",
+        "384"
+      ],
+      "answer": 2,
+      "explanation": "For 4 × 4 matrices, det(2AB) = 24 * det(A) * det(B) = 16 * 3 * 4 = 192. ○"
+    }
+  ],
+  "tf": [
+    {
+      "num": 1,
+      "prompt": "A linear system with more variables than equations always has infinitely many solutions.",
+      "answer": 1
+    },
+    {
+      "num": 2,
+      "prompt": "The reduced row echelon form (RREF) of a matrix is unique.",
+      "answer": 0
+    },
+    {
+      "num": 3,
+      "prompt": "If vectors {v1, v2} are linearly independent, then {v1, v2, 0} is also linearly independent.",
+      "answer": 1
+    },
+    {
+      "num": 4,
+      "prompt": "Every elementary row operation is reversible.",
+      "answer": 0
+    },
+    {
+      "num": 5,
+      "prompt": "A transformation T: Rn → Rm is linear if and only if T(c u + d v) = c T(u) + d T(v) for all vectors u, v and scalars c, d.",
+      "answer": 0
+    },
+    {
+      "num": 6,
+      "prompt": "For any two square matrices A and B of the same size, (A + B)(A - B) = A2 - B2.",
+      "answer": 1
+    },
+    {
+      "num": 7,
+      "prompt": "If A and B are square matrices such that AB = I, then BA = I.",
+      "answer": 0
+    },
+    {
+      "num": 8,
+      "prompt": "The transpose of a product of matrices is the product of their transposes in reverse order: (ABC)T = CT BT AT.",
+      "answer": 0
+    },
+    {
+      "num": 9,
+      "prompt": "The null space of an m × n matrix A, Nul(A), is a subspace of Rm.",
+      "answer": 1
+    },
+    {
+      "num": 10,
+      "prompt": "The rank of a matrix plus its nullity (dimension of Nul(A)) equals the number of columns of the matrix.",
+      "answer": 0
+    },
+    {
+      "num": 11,
+      "prompt": "A set of 4 vectors in R3 can be linearly independent under certain conditions.",
+      "answer": 1
+    },
+    {
+      "num": 12,
+      "prompt": "If A is an invertible matrix, then det(A−1) = 1 / det(A).",
+      "answer": 0
+    },
+    {
+      "num": 13,
+      "prompt": "Adding a multiple of one row to another row changes the value of the determinant.",
+      "answer": 1
+    },
+    {
+      "num": 14,
+      "prompt": "If det(A) = 0, then the homogeneous system Ax = 0 has only the trivial solution.",
+      "answer": 1
+    },
+    {
+      "num": 15,
+      "prompt": "For any square matrix A and scalar k, det(kA) = k det(A).",
+      "answer": 1
+    },
+    {
+      "num": 16,
+      "prompt": "The determinant of a diagonal matrix is equal to the product of its main diagonal entries.",
+      "answer": 0
+    },
+    {
+      "num": 17,
+      "prompt": "If AT = A−1, then det(A) must be equal to 1 or -1.",
+      "answer": 0
+    },
+    {
+      "num": 18,
+      "prompt": "The column space Col(A) is unaffected by elementary row operations on A.",
+      "answer": 1
+    },
+    {
+      "num": 19,
+      "prompt": "A matrix containing two identical rows must have a determinant equal to zero.",
+      "answer": 0
+    },
+    {
+      "num": 20,
+      "prompt": "If A is a 3 × 3 matrix with rank 2, then the linear transformation T(x) = Ax maps R3 onto R3.",
+      "answer": 1
+    }
+  ]
+}

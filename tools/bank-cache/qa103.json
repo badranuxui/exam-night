@@ -1,0 +1,1069 @@
+[
+  {
+    "num": 1,
+    "prompt": "What is the primary focus of Total Quality Management (TQM?",
+    "options": [
+      "Reducing costs",
+      "Continuous improvement in all aspects of the organization",
+      "Increasing employee workload",
+      "Improving only customer service"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 2,
+    "prompt": "Which of the following is NOT a principle of TQM?",
+    "options": [
+      "Customer-focused approach",
+      "Continuous improvement",
+      "Hierarchical decision-making",
+      "Involvement of all employees"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 3,
+    "prompt": "What is the purpose of the Plan-Do-Check-Act (PDCA) cycle in TQM?",
+    "options": [
+      "To reduce production time only",
+      "To control employees",
+      "To create a framework for continuous improvement",
+      "To perform financial audits"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 4,
+    "prompt": "In TQM, who is considered responsible for quality?",
+    "options": [
+      "Quality control department",
+      "Top management only",
+      "All employees at every level",
+      "The engineering department"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 5,
+    "prompt": "What role does customer feedback play in Total Quality Management?",
+    "options": [
+      "It is ignored unless there are frequent complaints",
+      "It is used to continuously improve products and services",
+      "It is used to blame employees for defects",
+      "It is not relevant to internal processes"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 6,
+    "prompt": "Which of the following tools is commonly used in TQM to identify the root cause of a problem?",
+    "options": [
+      "Control chart",
+      "Fishbone diagram",
+      "Pareto chart",
+      "Scatter diagram"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 7,
+    "prompt": "Which of the following is a core element of TQM?",
+    "options": [
+      "Random inspections",
+      "Supplier relationship management",
+      "Increasing individual workload",
+      "Management by objectives only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 8,
+    "prompt": "In TQM, what does “Kaizen” refer to?",
+    "options": [
+      "A system for employee rewards",
+      "A one-time process improvement",
+      "Continuous improvement through small incremental changes",
+      "Reducing the number of employees in production"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 9,
+    "prompt": "Which of the following is an example of a TQM technique used to prioritize issues based on their frequency or impact?",
+    "options": [
+      "Scatter diagram",
+      "Control chart",
+      "Pareto analysis",
+      "Histogram"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 10,
+    "prompt": "What is the primary goal of benchmarking in TQM? TQM Benchmarking)(?",
+    "options": [
+      "To compare an organization’s performance with competitors",
+      "To increase employee efficiency only",
+      "To find the cheapest suppliers",
+      "To set lower quality standards"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 11,
+    "prompt": "Which of the following describes the concept of \"quality at the source\" in TQM? TQM Quality at the source)(?",
+    "options": [
+      "Inspecting products only at the final stage",
+      "Empowering employees to identify and correct defects at every stage",
+      "Relying on external suppliers for quality assurance",
+      "Focusing quality control on machine maintenance only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 12,
+    "prompt": "What is the role of top management in TQM? TQM)(?",
+    "options": [
+      "Directing every small task",
+      "Providing leadership vision and resources for quality improvement",
+      "Focusing exclusively on financial performance",
+      "Leaving quality decisions entirely to frontline workers"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 13,
+    "prompt": "Which of the following is considered an external customer in TQM? TQM External customer)(?",
+    "options": [
+      "The assembly line worker who receives parts from the fabrication unit",
+      "The end user who purchases the final product",
+      "The internal auditor checking safety procedures",
+      "The marketing department receiving data from sales"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 14,
+    "prompt": "In TQM, the 5S methodology is primarily used for what purpose? TQM?",
+    "options": [
+      "Workplace organization and standardization",
+      "Financial auditing",
+      "Customer satisfaction surveys",
+      "Software performance testing"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 15,
+    "prompt": "What does Poka-Yoke mean in quality management? Poka-Yoke)(?",
+    "options": [
+      "Mistake-proofing or error-proofing",
+      "Speeding up machine assembly",
+      "Annual financial budgeting",
+      "Evaluating supplier credit"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 16,
+    "prompt": "Which of the following is true about cross-functional quality teams in TQM? TQM Cross-functional teams)(?",
+    "options": [
+      "They include members from diverse departments to solve problems holistically",
+      "They consist exclusively of quality inspectors",
+      "They only meet when severe customer lawsuits happen",
+      "They operate independently without organizational goals"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 17,
+    "prompt": "What is the ultimate purpose of continuous training in TQM? TQM?",
+    "options": [
+      "To fill employee free time",
+      "To equip employees with problem-solving skills and quality tools",
+      "To replace automation with manual labor",
+      "To prepare employees for external audits only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 18,
+    "prompt": "How does TQM view suppliers? TQM)(?",
+    "options": [
+      "As adversaries to be pressured for the lowest price",
+      "As long-term partners in delivering quality",
+      "As disposable vendors that should be changed constantly",
+      "As having no impact on product excellence"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 1,
+    "prompt": "What is the primary goal of Six Sigma?",
+    "options": [
+      "Improve employee performance",
+      "Reduce process variation and improve quality",
+      "Increase product complexity",
+      "Minimize product cost only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 2,
+    "prompt": "Which of the following is NOT a phase in the DMAIC process?",
+    "options": [
+      "Define",
+      "Measure",
+      "Act",
+      "Control"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 3,
+    "prompt": "In Six Sigma, what does a ‘Black Belt’ refer to?",
+    "options": [
+      "A martial arts expert",
+      "A project leader with extensive Six Sigma training",
+      "A top executive in a company",
+      "A project sponsor"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 4,
+    "prompt": "Which of the following is an example of an input variable in Six Sigma?",
+    "options": [
+      "Defect rate",
+      "Machine temperature",
+      "Customer satisfaction",
+      "Total sales revenue"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 5,
+    "prompt": "What does a process capability index (Cpk) of 1.33 indicate? Cpk = 1.33)(?",
+    "options": [
+      "The process is under control only",
+      "The process is performing within acceptable limits",
+      "The process is producing defects",
+      "The process requires immediate intervention"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 7,
+    "prompt": "What does FMEA stand for in Six Sigma? FMEA?",
+    "options": [
+      "Failure Mode and Effects Analysis",
+      "Fast Management and Error Analysis",
+      "Financial Measurement and Error Allocation",
+      "Frequency Modulation and Error Assessment"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 8,
+    "prompt": "Which of the following is a primary role of a 'Champion' in Six Sigma?",
+    "options": [
+      "Conducting statistical data analysis daily",
+      "Selecting and sponsoring Six Sigma projects and providing resources",
+      "Inspecting raw materials from vendors",
+      "Operating manufacturing machines"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 9,
+    "prompt": "In Six Sigma, what is the primary purpose of the 'Define' phase in DMAIC?",
+    "options": [
+      "To identify the root cause of the problem",
+      "To clearly define the problem goals and customer deliverables",
+      "To test proposed statistical solutions",
+      "To implement long-term control plans"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 10,
+    "prompt": "What is the focus of the 'Control' phase in DMAIC?",
+    "options": [
+      "To generate creative solutions",
+      "To ensure that improvements are sustained over time",
+      "To calculate baseline process capability",
+      "To interview angry customers"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 11,
+    "prompt": "What is the main purpose of using a SIPOC diagram in Six Sigma?",
+    "options": [
+      "To map out detailed process steps",
+      "To identify customer feedback",
+      "To provide an overview of suppliers inputs process outputs and customers",
+      "To analyze cost reduction opportunities"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 12,
+    "prompt": "Which statistical tool is primarily used to determine if a process is in statistical control?",
+    "options": [
+      "Pareto chart",
+      "Control chart",
+      "Histogram",
+      "Check sheet"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 13,
+    "prompt": "In Six Sigma, what does the term “Y = f(X)” represent?",
+    "options": [
+      "A formula to calculate profit",
+      "A method to improve employee performance",
+      "The relationship between output Y and input factors X Y X",
+      "A way to define process defects"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 14,
+    "prompt": "Which of the following is considered a 'soft saving' in Six Sigma? Soft saving)(?",
+    "options": [
+      "Direct reduction in raw material waste",
+      "Elimination of scrap inventory costs",
+      "Improved customer satisfaction and brand loyalty",
+      "Reduced overtime labor expenses"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 15,
+    "prompt": "What is the primary role of a 'Green Belt' in Six Sigma? Green Belt)(?",
+    "options": [
+      "Leading high-impact enterprise projects full-time",
+      "Working on Six Sigma projects part-time while continuing everyday operational duties",
+      "Setting company financial policies",
+      "Managing company marketing campaigns"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 16,
+    "prompt": "In Six Sigma, what is meant by 'Critical to Quality' (CTQ)?",
+    "options": [
+      "The financial cost of equipment maintenance",
+      "Key measurable characteristics of a product or service that satisfy customer requirements",
+      "The total number of operational staff",
+      "The speed of internal corporate emails"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 17,
+    "prompt": "Which of the following distributions is most commonly assumed in baseline Six Sigma capability calculations?",
+    "options": [
+      "Normal distribution",
+      "Poisson distribution",
+      "Exponential distribution",
+      "Binomial distribution"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 19,
+    "prompt": "Which tool in the Analyze phase of DMAIC helps narrow down a large list of potential causes to the most vital few? Analyze)(?",
+    "options": [
+      "Cause and Effect Matrix Prioritization Matrix",
+      "Process flow map",
+      "Control plan",
+      "S audit sheet 5S"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 20,
+    "prompt": "What is the difference between DMAIC and DMADV in Six Sigma? DMADV DMAIC?",
+    "options": [
+      "DMAIC is for existing processes DMADV is for designing new processes or DMAIC products DMADV",
+      "DMAIC DMAIC is used by management DMADV by workers DMADV",
+      "DMAIC DMAIC reduces cost DMADV increases cost DMADV",
+      "There is no difference between them"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 1,
+    "prompt": "What is the primary goal of Six Sigma? Six Sigma)(?",
+    "options": [
+      "Improve employee performance",
+      "Reduce process variation and improve quality",
+      "Increase product complexity",
+      "Minimize product cost only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 2,
+    "prompt": "Which of the following is NOT a phase in the DMAIC process?",
+    "options": [
+      "Define",
+      "Measure",
+      "Act",
+      "Control"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 3,
+    "prompt": "In Six Sigma, what does a ‘Black Belt’ refer to?",
+    "options": [
+      "A martial arts expert",
+      "A project leader with extensive Six Sigma training",
+      "A top executive in a company",
+      "A project sponsor"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 4,
+    "prompt": "Which of the following is an example of an input variable in Six Sigma?",
+    "options": [
+      "Defect rate",
+      "Machine temperature",
+      "Customer satisfaction",
+      "Total sales revenue"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 5,
+    "prompt": "What does a process capability index (Cpk) of 1.33 indicate?",
+    "options": [
+      "The process is under control only",
+      "The process is performing within acceptable limits",
+      "The process is producing defects",
+      "The process requires immediate intervention"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 8,
+    "prompt": "Which of the following is a primary role of a 'Champion' in Six Sigma?",
+    "options": [
+      "Conducting statistical data analysis daily",
+      "Selecting and sponsoring Six Sigma projects and providing resources",
+      "Inspecting raw materials from vendors",
+      "Operating manufacturing machines"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 9,
+    "prompt": "In Six Sigma, what is the primary purpose of the 'Define' phase in DMAIC?",
+    "options": [
+      "To identify the root cause of the problem",
+      "To clearly define the problem goals and customer deliverables",
+      "To test proposed statistical solutions",
+      "To implement long-term control plans"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 10,
+    "prompt": "What is the focus of the 'Control' phase in DMAIC?",
+    "options": [
+      "To generate creative solutions",
+      "To ensure that improvements are sustained over time",
+      "To calculate baseline process capability",
+      "To interview angry customers"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 11,
+    "prompt": "What is the main purpose of using a SIPOC diagram in Six Sigma?",
+    "options": [
+      "To map out detailed process steps",
+      "To identify customer feedback",
+      "To provide an overview of suppliers inputs process outputs and customers",
+      "To analyze cost reduction opportunities"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 12,
+    "prompt": "Which statistical tool is primarily used to determine if a process is in statistical control?",
+    "options": [
+      "Pareto chart",
+      "Control chart",
+      "Histogram",
+      "Check sheet"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 13,
+    "prompt": "In Six Sigma, what does the term “Y = f(X)” represent?",
+    "options": [
+      "A formula to calculate profit",
+      "A method to improve employee performance",
+      "The relationship between output Y and input factors X Y X",
+      "A way to define process defects"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 14,
+    "prompt": "Which of the following is considered a 'soft saving' in Six Sigma?",
+    "options": [
+      "Direct reduction in raw material waste",
+      "Elimination of scrap inventory costs",
+      "Improved customer satisfaction and brand loyalty",
+      "Reduced overtime labor expenses"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 15,
+    "prompt": "What is the primary role of a 'Green Belt' in Six Sigma?",
+    "options": [
+      "Leading high-impact enterprise projects full-time",
+      "Working on Six Sigma projects part-time while continuing everyday operational duties",
+      "Setting company financial policies",
+      "Managing company marketing campaigns"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 16,
+    "prompt": "In Six Sigma, what is meant by 'Critical to Quality' (CTQ?",
+    "options": [
+      "The financial cost of equipment maintenance",
+      "Key measurable characteristics of a product or service that satisfy customer requirements",
+      "The total number of operational staff",
+      "The speed of internal corporate emails"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 17,
+    "prompt": "Which of the following distributions is most commonly assumed in baseline Six Sigma capability calculations?",
+    "options": [
+      "Normal distribution",
+      "Poisson distribution",
+      "Exponential distribution",
+      "Binomial distribution"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 19,
+    "prompt": "Which tool in the Analyze phase of DMAIC helps narrow down a large list of potential causes to the most vital few?",
+    "options": [
+      "Cause and Effect Matrix Prioritization Matrix",
+      "Process flow map",
+      "Control plan",
+      "S audit sheet 5S"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 20,
+    "prompt": "What is the difference between DMAIC and DMADV in Six Sigma? DMADV DMAIC?",
+    "options": [
+      "DMAIC is for existing processes DMADV is for designing new processes or DMAIC products DMADV",
+      "DMAIC DMAIC is used by management DMADV by workers DMADV",
+      "DMAIC DMAIC reduces cost DMADV increases cost DMADV",
+      "There is no difference between them"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 1,
+    "prompt": "What is the main focus of Quality Assurance (QA? Quality Assurance - QA)(?",
+    "options": [
+      "Identifying defects after production",
+      "Ensuring the product is defect-free",
+      "Improving and ensuring processes that produce quality products",
+      "Testing products after production"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 2,
+    "prompt": "Which of the following is a primary responsibility of Quality Control (QC? Quality Control - QC)(?",
+    "options": [
+      "Establishing quality policies",
+      "Monitoring and measuring product outputs to ensure conformity to standards",
+      "Auditing the production process",
+      "Developing new product designs"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 3,
+    "prompt": "What is the difference between Quality Assurance and Quality Control? QC)( QA)(?",
+    "options": [
+      "QA QA is product-focused QC is process-focused QC",
+      "QA is proactive QC is reactive",
+      "QA QA only applies to manufacturing QC applies to services QC",
+      "QA QA and QC are interchangeable terms QC"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 4,
+    "prompt": "Which of the following activities is typically considered a part of Quality Assurance? Quality Assurance)(?",
+    "options": [
+      "Visual inspection of finished goods",
+      "Process audits and documentation reviews",
+      "Sorting defective parts from good parts",
+      "Customer returns processing"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 6,
+    "prompt": "Which of the following is a primary objective of Quality Assurance? QA)(?",
+    "options": [
+      "To detect product errors before shipping",
+      "To prevent defects through process improvement and standardization",
+      "To increase production scrap rates",
+      "To inspect every finished component"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 7,
+    "prompt": "Which of the following is an example of a Quality Control tool? QC Tool)(?",
+    "options": [
+      "Quality manual",
+      "Inspection checklist",
+      "Standard Operating Procedure SOP",
+      "Organizational charter"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 8,
+    "prompt": "Which of the following represents a quality control method for preventing defects rather than detecting them?",
+    "options": [
+      "Final inspection",
+      "Process monitoring",
+      "Acceptance sampling",
+      "Statistical process control SPC"
+    ],
+    "answer": 3
+  },
+  {
+    "num": 9,
+    "prompt": "In Quality Assurance, what is the primary role of a 'Quality Audit?",
+    "options": [
+      "To test the strength of raw materials",
+      "To evaluate whether processes comply with established quality standards",
+      "To repair defective components",
+      "To punish employees who fail inspections"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 10,
+    "prompt": "Which of the following is typically a consequence of poor Quality Control?",
+    "options": [
+      "High customer satisfaction",
+      "Increased product recalls and customer returns",
+      "Reduced operational costs",
+      "Zero internal failure costs"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 11,
+    "prompt": "In a quality management system, what does the term “Nonconformance” refer to?",
+    "options": [
+      "An improvement in the quality of the product",
+      "A product or process not meeting specified standards or requirements",
+      "An increase in production output",
+      "A planned deviation from the process"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 12,
+    "prompt": "Which of the following is considered a proactive quality activity?",
+    "options": [
+      "Sorting bad parts from a finished lot",
+      "Conducting Failure Mode and Effects Analysis FMEA during design FMEA",
+      "Testing products after packaging",
+      "Investigating a customer complaint"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 13,
+    "prompt": "What is the primary role of calibration in Quality Control?",
+    "options": [
+      "To increase production speed",
+      "To ensure measuring instruments provide accurate and traceable readings",
+      "To evaluate supplier solvency",
+      "To train factory operators on safety"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 14,
+    "prompt": "Which of the following describes 'Acceptance Sampling'?",
+    "options": [
+      "Testing every single unit in the lot",
+      "Evaluating a random sample from a lot to decide whether to accept or reject the entire lot",
+      "Designing prototypes in a laboratory",
+      "Surveying retail customers"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 15,
+    "prompt": "What is the meaning of 'AQL' in acceptance sampling?",
+    "options": [
+      "Acceptable Quality Limit Level",
+      "Average Quantity Line",
+      "Annual Quality Loss",
+      "Automated Quality Laboratory"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 16,
+    "prompt": "Which of the following would trigger a Corrective and Preventive Action (CAPA)?",
+    "options": [
+      "A minor one-time typo corrected immediately in drafting",
+      "A recurring defect or systemic non-conformance affecting product safety",
+      "A scheduled holiday celebration",
+      "Normal random variation within control limits"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 17,
+    "prompt": "In Quality Assurance, what is the document that details the steps required to execute a specific task consistently?",
+    "options": [
+      "Standard Operating Procedure SOP",
+      "Invoice statement",
+      "Marketing pamphlet",
+      "Patent application"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 18,
+    "prompt": "Which of the following is true regarding 'Destructive Testing' in Quality Control?",
+    "options": [
+      "It preserves the tested item so it can be sold to customers",
+      "It damages or destroys the test specimen to determine its physical failure point",
+      "It is always conducted on of finished products",
+      "It requires no specialized equipment or safety precautions"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 19,
+    "prompt": "What does 'Traceability' in a Quality Management System allow an organization to do?",
+    "options": [
+      "Track the history application or location of a product or its components throughout the supply chain",
+      "Spy on competitors' trade secrets",
+      "Eliminate employee payroll records",
+      "Avoid complying with environmental safety laws"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 20,
+    "prompt": "Which of the following is a key component of 'Good Manufacturing Practice' (GMP)?",
+    "options": [
+      "Strict hygiene sanitation and validated manufacturing processes",
+      "Ignoring expiry dates on raw ingredients",
+      "Allowing unauthorized visitors into sterile cleanrooms",
+      "Storing food products with industrial toxic chemicals"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 21,
+    "prompt": "What is the difference between an Internal Quality Audit and an External Quality Audit?",
+    "options": [
+      "Internal audits are conducted by the organization's own trained personnel while external audits are conducted by independent third parties or registrars",
+      "Internal audits evaluate competitors external audits evaluate suppliers",
+      "Internal audits are illegal under ISO standards",
+      "There is no functional difference"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 22,
+    "prompt": "What is the primary function of a 'Go / No-Go' gauge in Quality Control?",
+    "options": [
+      "To provide an exact numeric reading of dimensions",
+      "To rapidly verify whether a part dimension falls within acceptable tolerance limits without reading numbers",
+      "To measure electrical current voltage",
+      "To analyze chemical purity"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 23,
+    "prompt": "What is meant by the 'Cost of Quality' (COQ)?",
+    "options": [
+      "The purchase price of quality control software",
+      "The total costs incurred to prevent evaluate and resolve quality-related issues and failures",
+      "The wages paid exclusively to quality inspectors",
+      "The fines paid to regulatory bodies only"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 24,
+    "prompt": "Which of the following is considered an 'Appraisal Cost'?",
+    "options": [
+      "Warranty claim payouts to customers",
+      "Calibration and routine inspection testing costs",
+      "Staff training on quality principles",
+      "Scrapping completely ruined assemblies"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 25,
+    "prompt": "Which of the following is a Quality Assurance tool used to document and track non-conformances and corrective actions?",
+    "options": [
+      "Control chart",
+      "Root cause analysis",
+      "Non-conformance report NCR",
+      "Fishbone diagram"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 26,
+    "prompt": "What is the primary role of incoming goods inspection in Quality Control?",
+    "options": [
+      "To renegotiate purchasing prices with vendors",
+      "To ensure raw materials and supplier parts conform to specifications before entering production",
+      "To assemble finished products",
+      "To issue customer invoices"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 27,
+    "prompt": "Which of the following actions demonstrates a 'Total Quality' culture in everyday operations?",
+    "options": [
+      "Hiding manufacturing defects to hit daily volume targets",
+      "Stopping the assembly line immediately upon spotting a severe defect to fix the root cause",
+      "Ignoring employee suggestions for improvement",
+      "Relying strictly on final inspection to catch errors"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 28,
+    "prompt": "What is the primary benefit of maintaining rigorous documentation in a Quality Assurance system?",
+    "options": [
+      "Increasing paper waste",
+      "Ensuring consistency auditability operational repeatability and regulatory compliance",
+      "Slowing down daily business activities",
+      "Eliminating the need for employee training"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 29,
+    "prompt": "Which of the following describes 'First Article Inspection' (FAI) in manufacturing QC?",
+    "options": [
+      "Inspecting the very last unit produced before shutting down the factory",
+      "A comprehensive verification of the initial manufactured part to validate that tooling and setup meet all engineering drawings",
+      "Testing products after years in storage",
+      "A quick visual glance at incoming scrap metal"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 30,
+    "prompt": "Why is customer satisfaction considered the ultimate metric in modern Quality Control and Assurance?",
+    "options": [
+      "Because customers pay only when quality standards are neglected",
+      "Because quality is ultimately defined by whether the product meets or exceeds customer requirements and expectations",
+      "Because external customers have no choice in competitive markets",
+      "Because marketing departments handle quality metrics exclusively"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 20,
+    "prompt": "Which of the following is considered an external failure cost in TQM?",
+    "options": [
+      "Cost of employee training",
+      "Cost of scrap in production",
+      "Warranty claims and product returns",
+      "Equipment maintenance costs"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 21,
+    "prompt": "What is the main objective of establishing 'Quality Circles' in an organization?",
+    "options": [
+      "To replace top management in decision making",
+      "To enable voluntary small groups of workers to identify analyze and solve work-related problems",
+      "To increase machine operational speed",
+      "To perform financial auditing"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 22,
+    "prompt": "Which of the following is true about Deming's 14 Points for Management?",
+    "options": [
+      "They advocate for managing solely by numerical quotas and slogans",
+      "They emphasize breaking down barriers between departments and driving out fear",
+      "They suggest awarding business based on the lowest price tag only",
+      "They recommend relying completely on mass inspection"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 23,
+    "prompt": "What does the Juran Trilogy consist of?",
+    "options": [
+      "Cost Schedule and Manpower",
+      "Quality Planning Quality Control and Quality Improvement",
+      "Define Measure and Analyze",
+      "Sorting Sweeping and Standardizing"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 24,
+    "prompt": "In TQM, what is the 'Voice of the Process' (VOP) compared against to assess capability?",
+    "options": [
+      "Competitor advertisement budgets",
+      "Voice of the Customer VOC",
+      "Internal payroll expenses",
+      "Legal tax audit thresholds"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 25,
+    "prompt": "Which of the following is considered an internal failure cost?",
+    "options": [
+      "Customer warranty reimbursements",
+      "Cost of reworking a defective subassembly before it leaves the plant",
+      "Designing mistake-proofing fixtures",
+      "Customer support call center expenses"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 26,
+    "prompt": "Which of the following is an example of prevention cost in the context of TQM?",
+    "options": [
+      "Cost of inspecting finished products",
+      "Cost of reworking defective products",
+      "Cost of quality training for employees",
+      "Cost of handling customer complaints"
+    ],
+    "answer": 2
+  },
+  {
+    "num": 27,
+    "prompt": "What is meant by the 'Cost of Poor Quality' (COPQ)?",
+    "options": [
+      "The cost of paying salaries to senior management",
+      "The costs that would disappear if every product and process were completely defect-free",
+      "The raw material purchase costs from certified suppliers",
+      "The expense of annual legal trademark registrations"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 28,
+    "prompt": "In TQM, what does 'Empowerment' of employees imply?",
+    "options": [
+      "Giving frontline staff the authority resources and confidence to make quality decisions and halt bad work",
+      "Firing workers when production machines malfunction",
+      "Restricting employees from speaking during team meetings",
+      "Increasing the daily working hours without pay"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 29,
+    "prompt": "Which of the following is NOT one of the traditional Seven Basic Quality Tools?",
+    "options": [
+      "Histogram",
+      "Cause-and-effect diagram",
+      "Pareto chart",
+      "Balanced Scorecard"
+    ],
+    "answer": 3
+  },
+  {
+    "num": 30,
+    "prompt": "What is the primary objective of a 'Quality Policy' in an organization?",
+    "options": [
+      "To outline formal corporate commitments goals and direction regarding quality excellence",
+      "To list the phone numbers of all employees",
+      "To hide financial debt from external auditors",
+      "To replace technical product design blueprints"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 31,
+    "prompt": "Which of the following describes the 'Taguchi Loss Function' in advanced TQM?",
+    "options": [
+      "Financial losses occur suddenly only when a product exceeds tolerance limits",
+      "Any deviation from the nominal target value causes an economic loss that increases quadratically",
+      "Quality loss has no connection to engineering variations",
+      "Products should never be redesigned"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 32,
+    "prompt": "What is the primary role of a 'Quality Manual' in an ISO 9001 based system?",
+    "options": [
+      "To detail the scope interactions and overarching architecture of the organization's Quality Management System",
+      "To record daily sales transactions",
+      "To promote political candidates",
+      "To schedule individual vacation days"
+    ],
+    "answer": 0
+  },
+  {
+    "num": 33,
+    "prompt": "Why is continual employee training considered a preventative measure rather than an appraisal activity?",
+    "options": [
+      "Because it is completely free of charge",
+      "Because it builds employee capability and awareness to prevent defects from occurring rather than inspecting them afterwards",
+      "Because training guarantees machine automation",
+      "Because appraisal activities cannot involve humans"
+    ],
+    "answer": 1
+  },
+  {
+    "num": 34,
+    "prompt": "What is the ultimate definition of Quality in Total Quality Management (TQM)?",
+    "options": [
+      "Lowest possible manufacturing cost regardless of specifications",
+      "Meeting and exceeding customer expectations through continuous improvement and total organizational involvement",
+      "Strict reliance on final product inspection",
+      "Maximizing employee working hours"
+    ],
+    "answer": 1
+  }
+]

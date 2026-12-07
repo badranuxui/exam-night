@@ -1,0 +1,2664 @@
+[
+  {
+    "chapter": 1,
+    "num": 1,
+    "prompt": "A data structure is:",
+    "options": [
+      "A single variable",
+      "A collection of data elements organized according to relationships among them",
+      "A function that returns data",
+      "A compiler instruction"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 2,
+    "prompt": "Data structures are characterized by operations used to:",
+    "options": [
+      "Store and retrieve data elements",
+      "Compile programs only",
+      "Declare functions only",
+      "Create variables only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 3,
+    "prompt": "Which of the following is a fixed-size data structure?",
+    "options": [
+      "Linked list",
+      "Array",
+      "Dynamic list",
+      "Dynamic stack"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 4,
+    "prompt": "A dynamic data structure can:",
+    "options": [
+      "Only increase in size",
+      "Only decrease in size",
+      "Grow and shrink during execution",
+      "Never change its size"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 5,
+    "prompt": "A data structure can contain:",
+    "options": [
+      "Integers only",
+      "Strings only",
+      "Booleans only",
+      "Different types of data"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 6,
+    "prompt": "Which of the following is a primitive data type?",
+    "options": [
+      "Tree",
+      "Linked list",
+      "Integer",
+      "Stack"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 7,
+    "prompt": "Primitive data types are:",
+    "options": [
+      "Built into the programming language",
+      "Always created by the programmer",
+      "Dynamic data structures",
+      "Classes only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 8,
+    "prompt": "Which of the following is NOT given as a primitive data type in the lecture?",
+    "options": [
+      "Integer",
+      "Character",
+      "Boolean",
+      "Linked list"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 9,
+    "prompt": "A function is:",
+    "options": [
+      "A memory address",
+      "A subprogram that can act on data and return a value",
+      "A data structure only",
+      "An array element"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 10,
+    "prompt": "Every C++ program has at least one function called:",
+    "options": [
+      "start()",
+      "run()",
+      "main()",
+      "begin()"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 11,
+    "prompt": "When a C++ program starts, which function is called automatically?",
+    "options": [
+      "main()",
+      "start()",
+      "first()",
+      "run()"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 12,
+    "prompt": "Functions are divided into:",
+    "options": [
+      "Static and dynamic functions",
+      "Built-in and user-defined functions",
+      "Linear and non-linear functions",
+      "Public and private functions"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 13,
+    "prompt": "Built-in functions are:",
+    "options": [
+      "Written only by the programmer",
+      "Supplied as part of the compiler package",
+      "Created during program execution",
+      "Stored in linked lists"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 14,
+    "prompt": "Using a user-defined function requires:",
+    "options": [
+      "A declaration only",
+      "A call only",
+      "A definition only",
+      "A declaration, call, and definition"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 15,
+    "prompt": "A function prototype consists of:",
+    "options": [
+      "Return type, function name, and parameter list",
+      "Function name only",
+      "Parameters only",
+      "Return value only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 16,
+    "prompt": "In pass by value:",
+    "options": [
+      "The original variables themselves are passed",
+      "Copies of the values are passed",
+      "No values are passed",
+      "Only memory addresses are passed"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 17,
+    "prompt": "A reference variable is:",
+    "options": [
+      "An alternative name for another variable",
+      "A completely independent variable",
+      "An array",
+      "A function"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 18,
+    "prompt": "A reference variable must be initialized to:",
+    "options": [
+      "Reference another variable",
+      "NULL only",
+      "Zero only",
+      "Reference a function"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 19,
+    "prompt": "Which symbol is used when declaring a reference variable?",
+    "options": [
+      "*",
+      "#",
+      "&",
+      "%"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 20,
+    "prompt": "The first element of a C++ array has index:",
+    "options": [
+      "1",
+      "-1",
+      "0",
+      "Depends on the array size"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 21,
+    "prompt": "If an array contains n elements, its last valid index is:",
+    "options": [
+      "n",
+      "n + 1",
+      "n - 1",
+      "0"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 22,
+    "prompt": "Accessing element number n in an array containing n elements is:",
+    "options": [
+      "Valid",
+      "An error",
+      "Required",
+      "The first element"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 23,
+    "prompt": "Array element numbers are called:",
+    "options": [
+      "Addresses",
+      "Subscripts",
+      "Nodes",
+      "Links"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 24,
+    "prompt": "An array subscript can be:",
+    "options": [
+      "Only a constant",
+      "Only a variable",
+      "Any integer expression",
+      "Only zero"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 25,
+    "prompt": "If fewer values are used to initialize an array than its declared size, the remaining elements are set to:",
+    "options": [
+      "-1",
+      "NULL addresses",
+      "0",
+      "Random characters"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 26,
+    "prompt": "Initializing more elements than the declared array size causes:",
+    "options": [
+      "The array to grow automatically",
+      "A compiler error",
+      "The extra elements to become zero",
+      "The array to become dynamic"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 27,
+    "prompt": "A two-dimensional array can be considered:",
+    "options": [
+      "An array of arrays",
+      "A linked list",
+      "A pointer only",
+      "A primitive data type"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 28,
+    "prompt": "A class definition consists mainly of:",
+    "options": [
+      "Header and body",
+      "Pointer and array",
+      "Node and link",
+      "Stack and queue"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 29,
+    "prompt": "The class header specifies:",
+    "options": [
+      "The class name",
+      "All object values",
+      "Memory addresses",
+      "Array indexes"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 30,
+    "prompt": "The class body defines:",
+    "options": [
+      "The class members",
+      "Only the class name",
+      "Only memory addresses",
+      "The compiler"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 31,
+    "prompt": "The two types of class members are:",
+    "options": [
+      "Static and dynamic",
+      "Linear and non-linear",
+      "Data members and member functions",
+      "Arrays and pointers"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 32,
+    "prompt": "Data members specify:",
+    "options": [
+      "The representation of class objects",
+      "The compiler version",
+      "Function calls only",
+      "The size of the program"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 33,
+    "prompt": "Member functions specify:",
+    "options": [
+      "Class operations",
+      "Only class names",
+      "Only data types",
+      "Memory allocation only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 34,
+    "prompt": "Public members are accessible by:",
+    "options": [
+      "Class members only",
+      "Derived classes only",
+      "All class users",
+      "Nobody outside the compiler"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 35,
+    "prompt": "Private members are accessible by:",
+    "options": [
+      "All class users",
+      "Class members only",
+      "Derived classes only",
+      "Any function"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 36,
+    "prompt": "Protected members are accessible by:",
+    "options": [
+      "Everyone",
+      "Class members and members of derived classes",
+      "Only users outside the class",
+      "Nobody"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 37,
+    "prompt": "Data structures are used to facilitate efficient:",
+    "options": [
+      "Storage, retrieval, and manipulation of data",
+      "Compilation only",
+      "Printing only",
+      "Variable declaration only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 38,
+    "prompt": "The main design challenge when using data structures is:",
+    "options": [
+      "Selecting the most appropriate data structure for the problem",
+      "Always selecting an array",
+      "Avoiding memory completely",
+      "Using only primitive data types"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 39,
+    "prompt": "Which is a physical data structure?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Array",
+      "Tree"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 40,
+    "prompt": "Which pair consists of physical data structures?",
+    "options": [
+      "Stack and queue",
+      "Array and linked list",
+      "Tree and graph",
+      "Queue and graph"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 41,
+    "prompt": "Which of the following is a logical data structure?",
+    "options": [
+      "Array",
+      "Linked list",
+      "Stack",
+      "Both A and B"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 42,
+    "prompt": "Logical data structures:",
+    "options": [
+      "Can always be created independently",
+      "Cannot be created independently",
+      "Must always be arrays",
+      "Are primitive data types"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 43,
+    "prompt": "Based on memory allocation, an array is classified as:",
+    "options": [
+      "Dynamic",
+      "Static",
+      "Non-linear",
+      "Logical only"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 44,
+    "prompt": "Based on memory allocation, a linked list is classified as:",
+    "options": [
+      "Static",
+      "Fixed-size",
+      "Dynamic",
+      "Primitive"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 45,
+    "prompt": "Which is a linear data structure?",
+    "options": [
+      "Tree",
+      "Graph",
+      "Stack",
+      "Both A and B"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 46,
+    "prompt": "Which is a non-linear data structure?",
+    "options": [
+      "Queue",
+      "Array",
+      "Tree",
+      "Linked list"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 47,
+    "prompt": "Which pair contains only non-linear data structures?",
+    "options": [
+      "Arrays and queues",
+      "Trees and graphs",
+      "Stacks and queues",
+      "Arrays and linked lists"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 48,
+    "prompt": "Default access specifier for members of a C++ class is:",
+    "options": [
+      "public",
+      "private",
+      "protected",
+      "global"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 49,
+    "prompt": "What are the advantages of arrays?",
+    "options": [
+      "Objects of mixed data types can be stored",
+      "Elements in an array cannot be sorted",
+      "Index of first element of an array is 1",
+      "Easier to store elements of same data type"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 50,
+    "prompt": "What are the disadvantages of arrays?",
+    "options": [
+      "Data structure like queue or stack cannot be implemented",
+      "There are chances of wastage of memory space if elements inserted in an array are lesser than the allocated size",
+      "Index value of an array can be negative",
+      "Elements are sequentially accessed"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 51,
+    "prompt": "How do you initialize an array in C?",
+    "options": [
+      "int arr[3] = (1,2,3);",
+      "int arr(3) = {1,2,3};",
+      "int arr[3] = {1,2,3};",
+      "int arr(3) = (1,2,3);"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 52,
+    "prompt": "What is a data structure?",
+    "options": [
+      "A programming language",
+      "A collection of algorithms",
+      "A way to store and organize data",
+      "A type of computer hardware"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 53,
+    "prompt": "Which of the following is advantage to the usage of array?",
+    "options": [
+      "Fixed size",
+      "Dynamic size",
+      "Accessing elements at specified positions",
+      "none"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 54,
+    "prompt": "An array is given the grades[34, 53, 87, 100, 98, 65]. The address of grades[4] if the base address is 3000, when the size of an integer is 2 bytes:",
+    "options": [
+      "3003",
+      "3004",
+      "3006",
+      "3005"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 55,
+    "prompt": "An array is given the grades[34, 53, 87, 100, 98, 65]. The address of grades[3] if the base address is 3000, when the size of an integer is 2 bytes:",
+    "options": [
+      "3003",
+      "3004",
+      "3006",
+      "3005"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 56,
+    "prompt": "Array [3] = 12 initializes the ____ element of the array with the value.",
+    "options": [
+      "4th",
+      "3th",
+      "2th",
+      "5th"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 57,
+    "prompt": "Array [4] = 19 initializes the ____ element of the array.",
+    "options": [
+      "4th",
+      "3th",
+      "2th",
+      "5th"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 58,
+    "prompt": "Array [5] = 19 initializes the ____ element of the array.",
+    "options": [
+      "5th",
+      "4th",
+      "6th",
+      "3th"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 59,
+    "prompt": "The elements of an array/list are always stored in ____ memory locations.",
+    "options": [
+      "Random",
+      "Sequential",
+      "Both",
+      "None"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 60,
+    "prompt": "In C++, what happens when you execute: int arr[5] = {10, 20}; ?",
+    "options": [
+      "Syntax Error",
+      "First 2 elements are set to 10,20 and the rest are 0",
+      "The rest of the elements contain garbage",
+      "Compiler Warning"
+    ]
+  },
+  {
+    "chapter": 1,
+    "num": 61,
+    "prompt": "Trying to declare int arr[5] = {1, 2, 3, 4, 5, 6}; results in:",
+    "options": [
+      "Runtime Warning",
+      "Compiler Error",
+      "Truncation of the last element",
+      "Dynamic expansion"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 62,
+    "prompt": "Pointer variables contain:",
+    "options": [
+      "Memory addresses",
+      "Characters only",
+      "Boolean values only",
+      "Function names"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 63,
+    "prompt": "A pointer to int:",
+    "options": [
+      "Is exactly the same type as an int",
+      "Is not of type int",
+      "Cannot hold an address",
+      "Holds only integer values directly"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 64,
+    "prompt": "A normal variable name directly references:",
+    "options": [
+      "An address only",
+      "A value",
+      "A function",
+      "Another pointer"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 65,
+    "prompt": "A pointer indirectly references:",
+    "options": [
+      "A value",
+      "A compiler",
+      "An operator only",
+      "A class name"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 66,
+    "prompt": "Referencing a value through a pointer is called:",
+    "options": [
+      "Recursion",
+      "Indirection",
+      "Traversing",
+      "Compilation"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 67,
+    "prompt": "The address operator & returns:",
+    "options": [
+      "The value of its operand",
+      "The memory address of its operand",
+      "The type of its operand",
+      "The size of its operand"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 68,
+    "prompt": "Comment on the following pointer declaration: int *ptr, p;",
+    "options": [
+      "ptr is a pointer to integer, p is not",
+      "ptr and p, both are pointers to integer",
+      "ptr is a pointer to integer, p may or may not be",
+      "ptr and p both are not pointers to integer"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 69,
+    "prompt": "Comment on the following pointer declaration: const int *ptr;",
+    "options": [
+      "You cannot change the value pointed by ptr",
+      "You cannot change the pointer ptr itself",
+      "You may or may not change the value pointed by ptr",
+      "You can change the pointer as well as the value pointed by it"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 70,
+    "prompt": "Which is an indirection operator used to declare the pointer?",
+    "options": [
+      "&",
+      "*",
+      "->",
+      "."
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 71,
+    "prompt": "Which one of the following is NOT a possible state for a pointer?",
+    "options": [
+      "Hold the address of the specific object",
+      "Point one past the end of an object",
+      "Zero",
+      "Point to a type"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 72,
+    "prompt": "Which of the following is illegal?",
+    "options": [
+      "int *ip;",
+      "string s, *sp = 0;",
+      "int i; double* dp = &i;",
+      "int *pi = 0;"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 73,
+    "prompt": "What will happen in the following C++ code snippet? int a = 100, b = 200; int *p = &a, *q = &b; p = q;",
+    "options": [
+      "b is assigned to a",
+      "p now points to b",
+      "a is assigned to b",
+      "q now points to a"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 74,
+    "prompt": "What will be the output? char *ptr; char Str[] = \"abcdefg\"; ptr = Str; ptr += 5; cout << ptr;",
+    "options": [
+      "fg",
+      "cdef",
+      "defg",
+      "abcd"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 75,
+    "prompt": "What will be the output? int firstvalue = 5, secondvalue = 15; int *p1, *p2; p1 = &firstvalue; p2 = &secondvalue; *p1 = 10; *p2 = *p1; p1 = p2; *p1 = 20; cout << firstvalue << \",\" << secondvalue;",
+    "options": [
+      "firstvalue is 10 , secondvalue is 10",
+      "firstvalue is 10 , secondvalue is 20",
+      "firstvalue is 20 , secondvalue is 10",
+      "firstvalue is 20 , secondvalue is 20"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 76,
+    "prompt": "The operators & and * in pointer expressions are:",
+    "options": [
+      "Independent",
+      "Inverses of each other",
+      "Identical",
+      "Bitwise operators"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 77,
+    "prompt": "Which parameter passing mechanism passes an alias / alternative name to the original variable?",
+    "options": [
+      "Call by Value",
+      "Call by Reference (&)",
+      "Call by Copy",
+      "Call by Pointer Value"
+    ]
+  },
+  {
+    "chapter": 2,
+    "num": 78,
+    "prompt": "A ____ is a variable whose value is the address of another variable.",
+    "options": [
+      "Queue",
+      "Pointer",
+      "Linked List",
+      "Stack"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 79,
+    "prompt": "A linked list is a collection of items called:",
+    "options": [
+      "Arrays",
+      "Nodes",
+      "Functions",
+      "Classes"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 80,
+    "prompt": "The order of nodes in a linked list is determined by:",
+    "options": [
+      "Their physical memory locations only",
+      "Addresses connected by pointer links",
+      "Their data types only",
+      "Array indexes"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 81,
+    "prompt": "A linked list is accessed through a pointer to:",
+    "options": [
+      "The final node",
+      "The middle node",
+      "The first node",
+      "Any random node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 82,
+    "prompt": "Each subsequent node is accessed using:",
+    "options": [
+      "An array index",
+      "The link pointer stored in the previous node",
+      "The compiler",
+      "A class name"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 83,
+    "prompt": "By convention, the link pointer of the last node is:",
+    "options": [
+      "1",
+      "Its own address",
+      "NULL",
+      "The address of the first node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 84,
+    "prompt": "NULL in the last node indicates:",
+    "options": [
+      "The beginning of the list",
+      "The end of the list",
+      "The middle of the list",
+      "An array error"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 85,
+    "prompt": "Data in a linked list is stored:",
+    "options": [
+      "Dynamically",
+      "Only at compile time",
+      "Statically only",
+      "Inside a fixed-size array"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 86,
+    "prompt": "A new linked-list node is created:",
+    "options": [
+      "Only when the program is compiled",
+      "As necessary",
+      "Only when the list is empty",
+      "Once for the whole program"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 87,
+    "prompt": "A node can contain:",
+    "options": [
+      "Integers only",
+      "Characters only",
+      "Data of different possible types, including objects",
+      "Addresses only"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 88,
+    "prompt": "Linked-list nodes are normally:",
+    "options": [
+      "Stored contiguously in memory",
+      "Not stored contiguously in memory",
+      "Stored in an array",
+      "Stored in the same memory location"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 89,
+    "prompt": "Every node except the last normally contains:",
+    "options": [
+      "The address of the next node",
+      "The address of the first node only",
+      "NULL only",
+      "No link"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 90,
+    "prompt": "The two basic components of a node are:",
+    "options": [
+      "Top and bottom",
+      "Data and Next(Link)",
+      "Push and Pop",
+      "Index and size"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 91,
+    "prompt": "The Data component of a node stores:",
+    "options": [
+      "The relevant information",
+      "The address of the next node only",
+      "The list size",
+      "The first node's address"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 92,
+    "prompt": "The Next(Link) component stores:",
+    "options": [
+      "Relevant information only",
+      "An address",
+      "An array index",
+      "The size of the node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 93,
+    "prompt": "Head represents:",
+    "options": [
+      "The address of the first node",
+      "The data in the final node",
+      "The address of the final node",
+      "The number of nodes"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 94,
+    "prompt": "A linked list is particularly appropriate when:",
+    "options": [
+      "The number of elements is unpredictable",
+      "The number of elements must always be fixed",
+      "Only direct access is required",
+      "Dynamic memory is forbidden"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 95,
+    "prompt": "The size of a normal array:",
+    "options": [
+      "Can always increase automatically",
+      "Is fixed at compile time according to the lecture",
+      "Is unpredictable",
+      "Changes after every insertion"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 96,
+    "prompt": "The length of a linked list can:",
+    "options": [
+      "Only increase",
+      "Only decrease",
+      "Increase or decrease as necessary",
+      "Never change"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 97,
+    "prompt": "Insertion into a linked list can be more efficient than insertion into an array because:",
+    "options": [
+      "Linked lists have no data",
+      "Array elements may need to be shifted",
+      "Arrays have no indexes",
+      "Linked lists always contain one node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 98,
+    "prompt": "Array elements are stored:",
+    "options": [
+      "Randomly in memory",
+      "Contiguously in memory",
+      "Using pointer links only",
+      "In separate programs"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 99,
+    "prompt": "Contiguous storage allows an array to provide:",
+    "options": [
+      "Immediate access to its elements",
+      "No access to its elements",
+      "LIFO access only",
+      "Dynamic resizing"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 100,
+    "prompt": "Linked lists do NOT provide:",
+    "options": [
+      "Dynamic size",
+      "Insertion",
+      "Direct access to individual elements",
+      "Nodes"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 101,
+    "prompt": "Accessing an individual element is generally more expensive in:",
+    "options": [
+      "A linked list",
+      "An array",
+      "Both are always identical",
+      "Neither"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 102,
+    "prompt": "Selecting between an array and a linked list should mainly depend on:",
+    "options": [
+      "The performance of the required operations and how data is maintained",
+      "Choosing the array every time",
+      "Choosing the linked list every time",
+      "The variable names"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 103,
+    "prompt": "Inserting an item into a sorted collection is typically more efficient with:",
+    "options": [
+      "A sorted linked list",
+      "A sorted array",
+      "A primitive variable",
+      "A two-dimensional array"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 104,
+    "prompt": "Which operation inserts a new value at the end of a linked list?",
+    "options": [
+      "Pop",
+      "Append",
+      "Peek",
+      "Initialize"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 105,
+    "prompt": "Which of the following is an operation discussed for linked lists?",
+    "options": [
+      "Insert at the beginning",
+      "Insert at a position",
+      "Delete from a position",
+      "All of the above"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 106,
+    "prompt": "Searching a linked list involves:",
+    "options": [
+      "Looking for a specified value in the list",
+      "Adding a node automatically",
+      "Deleting the first node",
+      "Converting it into an array"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 107,
+    "prompt": "Traversing a linked list means:",
+    "options": [
+      "Moving through its nodes using their links",
+      "Deleting the whole list",
+      "Reversing an array",
+      "Compiling the list"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 108,
+    "prompt": "During traversal, a temporary pointer is commonly used so that:",
+    "options": [
+      "The nodes can be visited without losing the original Head",
+      "Head is always deleted",
+      "The list becomes an array",
+      "All nodes become NULL"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 109,
+    "prompt": "To display all elements of a linked list, we generally need to:",
+    "options": [
+      "Traverse the list",
+      "Access only Head",
+      "Access only the last node",
+      "Delete each node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 110,
+    "prompt": "When inserting a new node at the beginning, the new node becomes:",
+    "options": [
+      "The last node",
+      "The Head of the list",
+      "NULL",
+      "The middle node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 111,
+    "prompt": "When deleting the first node, Head should move to:",
+    "options": [
+      "The previous node",
+      "The next node",
+      "NULL in every case",
+      "The last node in every case"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 112,
+    "prompt": "In linked list each node contains minimum of two fields. One field is data field to store the data, second field is?",
+    "options": [
+      "Pointer to character",
+      "Pointer to integer",
+      "Pointer to node",
+      "Node"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 113,
+    "prompt": "In linked list implementation of a queue, where does a new element be inserted?",
+    "options": [
+      "At the head of link list",
+      "At the center position in the link list",
+      "At the tail of the link list",
+      "At any position in the linked list"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 114,
+    "prompt": "Which of the following is NOT a disadvantage to the usage of array?",
+    "options": [
+      "Fixed size",
+      "There are chances of wastage of memory space if elements inserted are lesser than the allocated size",
+      "Insertion based on position",
+      "Accessing elements at specified positions"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 115,
+    "prompt": "Which is an advantage of Linked List over Array?",
+    "options": [
+      "Direct access",
+      "Fixed size",
+      "Efficient insertion",
+      "Contiguous memory"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 116,
+    "prompt": "Which operation adds a node at the beginning?",
+    "options": [
+      "deleteFirst",
+      "insertFirst",
+      "insertLast",
+      "search"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 117,
+    "prompt": "To insert a new node at the beginning of a Linked List, we set:",
+    "options": [
+      "newnode->next = head; head = newnode;",
+      "head = newnode; newnode->next = NULL;",
+      "newnode->next = NULL;",
+      "head->next = newnode;"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 118,
+    "prompt": "What condition checks if a Linked List is empty?",
+    "options": [
+      "head->next == NULL",
+      "head == NULL",
+      "tail == NULL",
+      "size == -1"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 119,
+    "prompt": "Time needed to access an element in a Linked List is:",
+    "options": [
+      "Constant",
+      "Proportional to its position (Sequential)",
+      "Instantaneous",
+      "O(1)"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 120,
+    "prompt": "To append a node at the end of a non-empty Linked List, the loop condition to find the last node is:",
+    "options": [
+      "while(temp != NULL)",
+      "while(temp->next != NULL)",
+      "while(head == NULL)",
+      "while(temp->data != 0)"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 121,
+    "prompt": "When deleting the first node of a Linked List, we use:",
+    "options": [
+      "head = head->next; delete temp;",
+      "delete head; head = NULL;",
+      "delete head->next;",
+      "head = NULL;"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 122,
+    "prompt": "Which of the following points is/are NOT true about Linked List data structure when it is compared with an array?",
+    "options": [
+      "Random access is not allowed in a typical implementation of Linked Lists",
+      "Access of elements in linked list takes less time than compared to arrays",
+      "Arrays have better cache locality that can make them better in terms of performance",
+      "It is easy to insert and delete elements in Linked List"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 123,
+    "prompt": "Elements in an array are accessed:",
+    "options": [
+      "Directly",
+      "Sequentially",
+      "Exponentially",
+      "Logarithmically"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 124,
+    "prompt": "The pointer to the next node in a linked list is referred to as a ____.",
+    "options": [
+      "list",
+      "stack",
+      "Primitive list",
+      "Link"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 125,
+    "prompt": "A linear collection of data elements where the linear node is given by means of pointer is called?",
+    "options": [
+      "Linked list",
+      "Node list",
+      "Primitive list",
+      "Unordered list"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 126,
+    "prompt": "Which data structures uses dynamic memory allocation?",
+    "options": [
+      "Graphs",
+      "Linked Lists",
+      "Trees",
+      "All of these"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 127,
+    "prompt": "The operation of processing each element in the list is called:",
+    "options": [
+      "Traversal",
+      "Sorting",
+      "Inserting",
+      "Merging"
+    ]
+  },
+  {
+    "chapter": 3,
+    "num": 128,
+    "prompt": "The first node in the linked list is called:",
+    "options": [
+      "End",
+      "Middle",
+      "Start",
+      "Begin"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 129,
+    "prompt": "A stack is an ordered group of:",
+    "options": [
+      "Heterogeneous items only",
+      "Homogeneous items",
+      "Functions only",
+      "Arrays only"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 130,
+    "prompt": "Elements can be added to and removed from a stack only at:",
+    "options": [
+      "The bottom",
+      "The middle",
+      "The top",
+      "Any position"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 131,
+    "prompt": "A stack follows the:",
+    "options": [
+      "FIFO principle",
+      "LIFO principle",
+      "Random principle",
+      "Direct-access principle"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 132,
+    "prompt": "LIFO stands for:",
+    "options": [
+      "Last-In, First-Out",
+      "Last-In, Final-Out",
+      "Least-In, First-Out",
+      "Last-Input, First-Operation"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 133,
+    "prompt": "initializeStack is used to:",
+    "options": [
+      "Fill the stack",
+      "Initialize the stack to an empty state",
+      "Delete the program",
+      "Sort the stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 134,
+    "prompt": "isEmpty determines whether:",
+    "options": [
+      "The stack is full",
+      "The stack is empty",
+      "The top value is zero",
+      "The stack is an array"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 135,
+    "prompt": "If the stack is empty, isEmpty returns:",
+    "options": [
+      "True",
+      "False",
+      "-1 only",
+      "NULL only"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 136,
+    "prompt": "isFull determines whether:",
+    "options": [
+      "The stack is empty",
+      "The stack is full",
+      "The first node is NULL",
+      "The stack is sorted"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 137,
+    "prompt": "The push operation:",
+    "options": [
+      "Removes the top element",
+      "Adds a new element to the top",
+      "Displays the stack",
+      "Counts the stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 138,
+    "prompt": "The pop operation:",
+    "options": [
+      "Adds an element",
+      "Removes the top element",
+      "Displays every element",
+      "Initializes the stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 139,
+    "prompt": "Which are the two primary stack operations?",
+    "options": [
+      "Search and Append",
+      "Push and Pop",
+      "Insert and DeletePosition",
+      "Head and Next"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 140,
+    "prompt": "The peek/peak operation returns:",
+    "options": [
+      "The bottom element",
+      "The top element",
+      "All elements",
+      "The stack size only"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 141,
+    "prompt": "PrintStack or Display is used to:",
+    "options": [
+      "Print all data in the stack",
+      "Remove the stack",
+      "Add one element",
+      "Check whether the stack is full"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 142,
+    "prompt": "Which can be used to implement a stack?",
+    "options": [
+      "Arrays only",
+      "Linked lists only",
+      "Both arrays and linked lists",
+      "Neither arrays nor linked lists"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 143,
+    "prompt": "An array-based stack is considered:",
+    "options": [
+      "Dynamic",
+      "Static",
+      "Non-linear",
+      "Recursive"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 144,
+    "prompt": "In an array-based stack, the size is:",
+    "options": [
+      "Given initially",
+      "Always unlimited",
+      "Determined by the final element",
+      "Changed after every Push"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 145,
+    "prompt": "A linked-list-based stack is considered:",
+    "options": [
+      "Static",
+      "Fixed-size",
+      "Dynamic",
+      "Primitive"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 146,
+    "prompt": "According to the lecture, a linked-list implementation of a stack:",
+    "options": [
+      "Never becomes full",
+      "Is always limited to five elements",
+      "Cannot use Push",
+      "Cannot use Pop"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 147,
+    "prompt": "In an empty array-based stack, top is initially:",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "NULL"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 148,
+    "prompt": "If an array stack of size n is full, top is:",
+    "options": [
+      "-1",
+      "0",
+      "n - 1",
+      "n + 1"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 149,
+    "prompt": "In a linked-list stack, the top pointer refers to:",
+    "options": [
+      "The top element of the stack",
+      "The final array index only",
+      "The bottom element only",
+      "The stack size"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 150,
+    "prompt": "If C is the last element pushed onto a stack, which element should be at the top?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "It cannot be determined"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 151,
+    "prompt": "The Count operation is used to determine:",
+    "options": [
+      "The number of elements in the stack",
+      "The value of the bottom element only",
+      "Whether the stack is an array",
+      "The memory address of the compiler"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 152,
+    "prompt": "When a function call is made, its return address is:",
+    "options": [
+      "Deleted",
+      "Pushed onto a stack",
+      "Stored only in an array",
+      "Ignored"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 153,
+    "prompt": "When several function calls occur, return information follows:",
+    "options": [
+      "FIFO order",
+      "LIFO order",
+      "Random order",
+      "Alphabetical order"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 154,
+    "prompt": "The use of LIFO for function calls allows:",
+    "options": [
+      "Each function to return to its caller",
+      "All functions to execute simultaneously",
+      "Arrays to become dynamic",
+      "Functions to avoid returning"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 155,
+    "prompt": "A stack provides memory for:",
+    "options": [
+      "Automatic variables for function invocations",
+      "Only global variables",
+      "Only arrays",
+      "Compiler instructions only"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 156,
+    "prompt": "When a function returns, the space for its automatic variables is:",
+    "options": [
+      "Pushed onto the stack",
+      "Popped off the stack",
+      "Converted into an array",
+      "Permanently retained"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 157,
+    "prompt": "In infix notation, an operator appears:",
+    "options": [
+      "Before its operands",
+      "After its operands",
+      "Between its operands",
+      "Without operands"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 158,
+    "prompt": "Which is the most popular notation for expressions according to the lecture?",
+    "options": [
+      "Prefix",
+      "Postfix",
+      "Infix",
+      "None"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 159,
+    "prompt": "In an infix expression, the order of evaluation is determined by:",
+    "options": [
+      "Operator precedence",
+      "Memory addresses",
+      "Variable names",
+      "Array size"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 160,
+    "prompt": "Sub-expressions inside parentheses are given:",
+    "options": [
+      "The lowest precedence",
+      "The highest precedence",
+      "No precedence",
+      "Random precedence"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 162,
+    "prompt": "Operators at the same precedence level are evaluated:",
+    "options": [
+      "Right to left",
+      "Left to right",
+      "Randomly",
+      "From the middle outward"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 163,
+    "prompt": "A stack can be used to convert:",
+    "options": [
+      "Infix expressions to postfix notation",
+      "Arrays to primitive data types",
+      "Integers to classes",
+      "Linked lists to characters"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 164,
+    "prompt": "During postfix evaluation, when an operand is encountered, its value is:",
+    "options": [
+      "Deleted",
+      "Pushed onto the stack",
+      "Ignored",
+      "Used immediately as an operator"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 165,
+    "prompt": "During postfix evaluation, when an operator is encountered:",
+    "options": [
+      "Values are popped from the stack and the operator is applied",
+      "The operator is ignored",
+      "The stack is immediately deleted",
+      "A linked list is created"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 166,
+    "prompt": "When applying an operator during postfix evaluation, the result is:",
+    "options": [
+      "Discarded",
+      "Pushed back onto the stack",
+      "Stored outside the stack permanently",
+      "Converted into an operator"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 167,
+    "prompt": "After a postfix expression has been completely evaluated, the final result is:",
+    "options": [
+      "At the top of the stack",
+      "Always at the bottom of the stack",
+      "Always zero",
+      "Stored in Head"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 168,
+    "prompt": "In a stack, if a user tries to remove an element from empty stack it is:",
+    "options": [
+      "Underflow",
+      "Empty collection",
+      "Overflow",
+      "Garbage Collection"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 169,
+    "prompt": "Pushing an element into stack already having five elements and stack size of 5, then stack becomes:",
+    "options": [
+      "Underflow",
+      "Crash",
+      "Overflow",
+      "User flow"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 170,
+    "prompt": "Which of the following NOT applications may use a stack?",
+    "options": [
+      "A parentheses balancing program",
+      "Tracking of local variables at run time",
+      "Compiler Syntax Analyzer",
+      "Data Transfer between two asynchronous process"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 171,
+    "prompt": "The postfix form of the expression (A+B)*(C*D-E)*F/G is?",
+    "options": [
+      "AB+ CD*E - FG /**",
+      "AB + CD* E - F **G /",
+      "AB + CD* E - *F *G /",
+      "AB + CDE * - * F *G /"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 172,
+    "prompt": "The data structure required to check whether an expression contains balanced parenthesis is?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Array",
+      "Tree"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 173,
+    "prompt": "What data structure would you mostly likely see in a non-recursive implementation of a recursive algorithm?",
+    "options": [
+      "Linked List",
+      "Queue",
+      "Stack",
+      "Tree"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 174,
+    "prompt": "Which data structure is used for implementing recursion?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "List"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 175,
+    "prompt": "Which data structure is needed to convert infix notation to postfix notation?",
+    "options": [
+      "Branch",
+      "Tree",
+      "Queue",
+      "Stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 176,
+    "prompt": "What is the result of the following operation? Top (Push (S, X))",
+    "options": [
+      "X",
+      "X+S",
+      "S",
+      "XS"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 177,
+    "prompt": "The prefix form of an infix expression (p + q) - (r * t) is?",
+    "options": [
+      "+ p q - * r t",
+      "- + p q r * t",
+      "- + p q * r t",
+      "- + * p q r t"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 178,
+    "prompt": "Convert the following infix expression into its equivalent postfix expression: (A+B^D)/(E-F) +G",
+    "options": [
+      "A B D ^ + E F - / G +",
+      "ABD +^ E F - / G +",
+      "A B D ^ + E F / - G +",
+      "A B D E F + ^ / - G +"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 179,
+    "prompt": "Which of the following statement(s) about stack data structure is/are NOT correct?",
+    "options": [
+      "Linked List are used for implementing Stacks",
+      "Top of the Stack always contain the new node",
+      "Stack is the FIFO data structure",
+      "Null link is present in the last node at the bottom of the stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 180,
+    "prompt": "If the elements \"A\", \"B\", \"C\" and \"D\" are placed in a stack and are deleted one at a time, what is the order of removal?",
+    "options": [
+      "ABCD",
+      "DCBA",
+      "DCAB",
+      "ABDC"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 181,
+    "prompt": "What is the value of the postfix expression 6 3 2 4 + - *?",
+    "options": [
+      "1",
+      "40",
+      "74",
+      "-18"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 182,
+    "prompt": "The postfix form of A*B+C/D is?",
+    "options": [
+      "*AB/CD+",
+      "AB*CD/+",
+      "A*BC+/D",
+      "ABCD+/*"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 183,
+    "prompt": "The prefix form of A - B / (C * D ^ E) is?",
+    "options": [
+      "-/*^ACBDE",
+      "-ABCD*^DE",
+      "-A/B*C^DE",
+      "-A/BC*^DE"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 185,
+    "prompt": "Which of the following statement is incorrect with respect to evaluation of infix expression algorithm?",
+    "options": [
+      "Operand is pushed on to the stack",
+      "If the precedence of operator is higher, pop two operands and evaluate",
+      "If the precedence of operator is lower, pop two operands and evaluate",
+      "The result is pushed on to the operand stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 186,
+    "prompt": "Evaluate the following statement using infix evaluation algorithm: 1+2*3-2",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "4"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 187,
+    "prompt": "Evaluate the following statement using infix evaluation algorithm: 4*2+3-5/5",
+    "options": [
+      "10",
+      "11",
+      "16",
+      "12"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 188,
+    "prompt": "Which of the following is an example for a postfix expression?",
+    "options": [
+      "a * b (c + d)",
+      "a b c * + d e - +",
+      "+ a b",
+      "a + b - c"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 189,
+    "prompt": "Which of the following is not an application of stack?",
+    "options": [
+      "Evaluation of postfix expression",
+      "Conversion of infix to postfix expression",
+      "Balancing of symbols",
+      "Line at ticket counter"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 190,
+    "prompt": "What would be the Prefix notation for the given equation? (A * B) + (C * D)",
+    "options": [
+      "+ * A B * C D",
+      "* + A B * C D",
+      "* * A B + C D",
+      "+ * B A * C D"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 191,
+    "prompt": "When an operand is read (in infix to postfix conversion), which of the following is done?",
+    "options": [
+      "It is placed on to the output",
+      "It is placed in operator stack",
+      "It is ignored",
+      "Operator stack is emptied"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 192,
+    "prompt": "Which of the following is an infix expression?",
+    "options": [
+      "(a + b) * (c + d)",
+      "a b + c *",
+      "+ a b",
+      "a b c + *"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 193,
+    "prompt": "What is the postfix expression for the corresponding infix expression? A + b * c + (d * e)",
+    "options": [
+      "a b c * + d e * +",
+      "a b c + * d e * +",
+      "a + b c * d e + *",
+      "a b c * + (d e) * +"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 194,
+    "prompt": "What is the corresponding postfix expression for the given infix expression? a * (b + c) / d",
+    "options": [
+      "a b * + c d /",
+      "a b + * c d /",
+      "a b c * + / d",
+      "a b c + * d /"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 195,
+    "prompt": "Which notation places the operator before its operands?",
+    "options": [
+      "Infix",
+      "Postfix",
+      "Prefix",
+      "Midfix"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 196,
+    "prompt": "Convert infix expression A + B to Postfix:",
+    "options": [
+      "+ AB",
+      "A B +",
+      "+ BA",
+      "A + B"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 198,
+    "prompt": "Prefix and Postfix notations eliminate the need for:",
+    "options": [
+      "Operands",
+      "Operators",
+      "Parentheses",
+      "Compilers"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 199,
+    "prompt": "To reverse a sequence of characters, we push them onto a stack and then:",
+    "options": [
+      "Clear the stack",
+      "Pop and display until empty",
+      "Peak elements",
+      "Sort the stack"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 200,
+    "prompt": "If elements 10, 20, 30 are Pushed into a Stack in order, the first element Popped will be:",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "NULL"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 201,
+    "prompt": "What is the result of the following operation? Top (Push (X, S))",
+    "options": [
+      "X",
+      "X+S",
+      "S",
+      "none"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 202,
+    "prompt": "Process of inserting an element in stack is called ____.",
+    "options": [
+      "Create",
+      "Push",
+      "Evaluation",
+      "Pop"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 203,
+    "prompt": "Process of removing an element from stack is called ____.",
+    "options": [
+      "Create",
+      "Push",
+      "Evaluation",
+      "Pop"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 204,
+    "prompt": "Which data structure is based on the Last In First Out (LIFO) principle?",
+    "options": [
+      "Tree",
+      "Linked List",
+      "Stack",
+      "Queue"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 205,
+    "prompt": "A stack is referred to as ____ data structure, because the last node inserted is the first node removed.",
+    "options": [
+      "Last in First out",
+      "First In First Out",
+      "Last In Last Out",
+      "Last In Last In"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 206,
+    "prompt": "Which of the following properties is associated with a Stack?",
+    "options": [
+      "First In Last Out",
+      "First In First Out",
+      "Last In First Out",
+      "Last In Last In"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 209,
+    "prompt": "In a stack, insertion and deletion takes place from the:",
+    "options": [
+      "Top",
+      "Bottom",
+      "Middle",
+      "None"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 210,
+    "prompt": "Which one is beneficial when data is stored and has to be retrieved in reverse order?",
+    "options": [
+      "Queues",
+      "Linked List",
+      "Stacks",
+      "All"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 211,
+    "prompt": "Disks piled up one above the other represent a:",
+    "options": [
+      "Queue",
+      "Stack",
+      "Tree",
+      "Linked List"
+    ]
+  },
+  {
+    "chapter": 4,
+    "num": 212,
+    "prompt": "If the numbers 10, 45, 13, 50, and 32 are pushed onto a stack, what does pop return?",
+    "options": [
+      "10",
+      "45",
+      "50",
+      "32"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 213,
+    "prompt": "A queue is a:",
+    "options": [
+      "Non-linear data structure",
+      "Linear data structure",
+      "Primitive data type",
+      "Tree structure"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 214,
+    "prompt": "A queue is open at:",
+    "options": [
+      "One end only",
+      "Neither end",
+      "Both ends",
+      "The middle only"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 215,
+    "prompt": "A queue follows which principle?",
+    "options": [
+      "LIFO",
+      "FIFO",
+      "Random order",
+      "FILO only"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 216,
+    "prompt": "Enqueue is used to:",
+    "options": [
+      "Remove an element from the front",
+      "Insert an element at the end",
+      "Display all elements",
+      "Clear the queue"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 217,
+    "prompt": "Dequeue is used to:",
+    "options": [
+      "Insert at the rear",
+      "Remove an element from the front",
+      "Return the rear without removal",
+      "Count elements"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 218,
+    "prompt": "The Peak operation returns:",
+    "options": [
+      "The rear element and removes it",
+      "The front element without removing it",
+      "All queue elements",
+      "The queue size"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 219,
+    "prompt": "isEmpty returns true when:",
+    "options": [
+      "The queue is full",
+      "The queue is empty",
+      "Rear is not NULL",
+      "An item is found"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 220,
+    "prompt": "isFull returns true when:",
+    "options": [
+      "The queue is full",
+      "The queue is empty",
+      "Front equals Rear",
+      "The queue is cleared"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 221,
+    "prompt": "Clear() is used to:",
+    "options": [
+      "Remove the front element only",
+      "Remove all elements from the queue",
+      "Insert all elements",
+      "Return the rear element"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 222,
+    "prompt": "Display() is used to:",
+    "options": [
+      "Print all elements of the queue",
+      "Delete all elements",
+      "Insert one element",
+      "Search for one element"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 223,
+    "prompt": "Which implementations can be used for a queue?",
+    "options": [
+      "Arrays only",
+      "Linked lists only",
+      "Both arrays and linked lists",
+      "Trees only"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 224,
+    "prompt": "An array implementation of a queue is:",
+    "options": [
+      "Dynamic",
+      "Static",
+      "Non-linear",
+      "Unlimited"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 225,
+    "prompt": "A linked-list implementation of a queue is:",
+    "options": [
+      "Static",
+      "Fixed-size",
+      "Dynamic",
+      "Primitive"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 226,
+    "prompt": "In a linked-list queue, the Front pointer indicates:",
+    "options": [
+      "Where new elements are inserted",
+      "Where elements are deleted",
+      "The middle node",
+      "The number of items"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 227,
+    "prompt": "In a linked-list queue, the Rear pointer indicates:",
+    "options": [
+      "Where new elements are inserted",
+      "Where elements are deleted",
+      "The first deleted item",
+      "The queue size"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 228,
+    "prompt": "In an empty linked-list queue, Front and Rear are:",
+    "options": [
+      "Both NULL",
+      "Both pointing to a node",
+      "Front only is NULL",
+      "Rear only is NULL"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 229,
+    "prompt": "When the first element is enqueued into an empty linked-list queue:",
+    "options": [
+      "Only Front points to it",
+      "Only Rear points to it",
+      "Both Front and Rear point to it",
+      "Neither pointer changes"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 230,
+    "prompt": "If a queue contains only one element and it is dequeued:",
+    "options": [
+      "Front and Rear become NULL",
+      "Only Front becomes NULL",
+      "Rear stays on the deleted node",
+      "A new node is inserted"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 231,
+    "prompt": "The Count operation determines:",
+    "options": [
+      "The rear value",
+      "The number of elements in the queue",
+      "Whether the queue is full",
+      "The first element only"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 232,
+    "prompt": "The Search/isFound operation determines whether:",
+    "options": [
+      "A specified item exists in the queue",
+      "The queue is static",
+      "Front equals Rear",
+      "The queue is full only"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 233,
+    "prompt": "A linear list of elements in which deletion can be done from one end (front) and insertion can take place only at the other end (rear) is known as a?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Tree",
+      "Linked list"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 234,
+    "prompt": "Which of the following statement(s) about queue data structure is/are NOT correct?",
+    "options": [
+      "Queue is the FIFO data structure",
+      "Queue is the LIFO data structure",
+      "Arrays are used for implementing Queue",
+      "Linked List are used for implementing Queue"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 235,
+    "prompt": "If the elements \"A\", \"B\", \"C\" and \"D\" are placed in a queue and are deleted one at a time, in what order will they be removed?",
+    "options": [
+      "ABCD",
+      "DCBA",
+      "DCAB",
+      "ABDC"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 236,
+    "prompt": "A queue data structure function in which elements can be deleted from the front:",
+    "options": [
+      "Queue",
+      "Circular queue",
+      "Dequeue",
+      "Priority queue"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 237,
+    "prompt": "The operation clear() in a Queue class can be implemented by:",
+    "options": [
+      "Calling Dequeue() inside a loop while (!isEmpty())",
+      "Setting rear = 0",
+      "Deleting all nodes directly without loop",
+      "Calling peak()"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 238,
+    "prompt": "Searching for an item in a linked list implementation of queue requires traversing from:",
+    "options": [
+      "Rear to Front",
+      "Front to NULL",
+      "Top to Bottom",
+      "Random nodes"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 239,
+    "prompt": "The function getRear() returns:",
+    "options": [
+      "front->data",
+      "rear->data",
+      "rear->next",
+      "count"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 240,
+    "prompt": "If elements 10, 20, 30 are Enqueued in order, the first element Dequeued will be:",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "Garbage"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 241,
+    "prompt": "Which data structure is best suited when elements are processed in strict arrival order?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Tree",
+      "Priority Stack"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 242,
+    "prompt": "Process of inserting an element at the end of the queue:",
+    "options": [
+      "enqueue",
+      "dequeue",
+      "Evaluation",
+      "Pop"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 243,
+    "prompt": "Process of removing an element from the front of the queue:",
+    "options": [
+      "enqueue",
+      "dequeue",
+      "Evaluation",
+      "Pop"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 244,
+    "prompt": "A queue follows ____.",
+    "options": [
+      "FIFO (First In First Out) principle",
+      "LIFO (Last In First Out) principle",
+      "Ordered array",
+      "Linear tree"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 245,
+    "prompt": "Which of the following properties is associated with a queue?",
+    "options": [
+      "First In Last Out",
+      "First In First Out",
+      "Last In First Out",
+      "Last In Last In"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 246,
+    "prompt": "In a queue, deletion is always done from the:",
+    "options": [
+      "Front end",
+      "Rear end",
+      "Middle",
+      "None"
+    ]
+  },
+  {
+    "chapter": 5,
+    "num": 247,
+    "prompt": "Which of the following data structures is a linear type?",
+    "options": [
+      "Trees",
+      "Queues",
+      "Graphs",
+      "None"
+    ]
+  }
+]

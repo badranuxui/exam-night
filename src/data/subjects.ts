@@ -7,14 +7,18 @@ import { microprocessor } from './microprocessor'
 import { qaAc } from './qa-ac'
 import { web } from './web'
 import { extraQuestions } from './extra-questions'
+import { bankQuestions } from './bank-questions'
 
 /** Append questions that were scanned from the extra lecture banks. */
 function withExtras(subject: Subject): Subject {
   return {
     ...subject,
     chapters: subject.chapters.map((chapter) => {
-      const extra = extraQuestions[`${subject.id}/${chapter.id}`]
-      return extra ? { ...chapter, questions: [...chapter.questions, ...extra] } : chapter
+      const key = `${subject.id}/${chapter.id}`
+      const extra = extraQuestions[key]
+      const bank = bankQuestions[key]
+      const added = [...(extra ?? []), ...(bank ?? [])]
+      return added.length ? { ...chapter, questions: [...chapter.questions, ...added] } : chapter
     }),
   }
 }

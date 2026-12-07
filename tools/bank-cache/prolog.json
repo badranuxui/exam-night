@@ -1,0 +1,3656 @@
+{
+  "mcq": [
+    {
+      "chapter": 1,
+      "prompt": "Which programming paradigm focuses on describing what a program should accomplish rather than how to accomplish it?",
+      "options": [
+        "Imperative",
+        "Declarative",
+        "Procedural",
+        "Object-oriented"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The imperative paradigm most directly mirrors which computer architecture?",
+      "options": [
+        "Harvard architecture",
+        "Von Neumann architecture",
+        "Turing machine",
+        "RISC pipeline"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of the following is NOT a characteristic of the functional paradigm?",
+      "options": [
+        "First-class functions",
+        "Immutability",
+        "Mutable state manipulation",
+        "Recursion"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the declarative paradigm, the programmer relies on the language's runtime to determine the:",
+      "options": [
+        "Syntax errors",
+        "Most efficient \"how\"",
+        "Memory allocation size",
+        "Compiler version"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which language is cited as an example of a declarative query language for databases?",
+      "options": [
+        "C",
+        "Java",
+        "SQL",
+        "Python"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming is distinguished from imperative programming because it:",
+      "options": [
+        "Uses loops and conditionals",
+        "Declares what is true and uses logical deduction",
+        "Requires manual memory management",
+        "Avoids recursion entirely"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The theoretical foundation of logic programming rests on which branch of mathematics?",
+      "options": [
+        "Linear algebra",
+        "First-order predicate logic",
+        "Calculus",
+        "Probability theory"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In logic programming, a fact such as parent(sarah, emma). is best described as:",
+      "options": [
+        "A conditional truth",
+        "An unconditional truth",
+        "A query",
+        "A variable binding"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "A rule in Prolog has the form Head :- Body. which is read as:",
+      "options": [
+        "Head is false if Body is true",
+        "Head is true if Body is true",
+        "Body implies Head is false",
+        "Head and Body are unrelated"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The structure grandparent(X, Z) :- parent(X, Y), parent(Y, Z). is an example of a:",
+      "options": [
+        "Fact",
+        "Query",
+        "Horn clause",
+        "Goal"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "In a Prolog rule, the comma (,) between goals in the body represents:",
+      "options": [
+        "Logical OR",
+        "Logical AND",
+        "Logical NOT",
+        "Logical implication"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Resolution Principle was developed by:",
+      "options": [
+        "Alain Colmerauer",
+        "Alan Robinson",
+        "David Warren",
+        "Robert Kowalski"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The specific form of resolution used in logic programming is called:",
+      "options": [
+        "SLD Resolution",
+        "WAM Resolution",
+        "Horn Resolution",
+        "Predicate Resolution"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "SLD Resolution stands for:",
+      "options": [
+        "Selective Linear Definite clause resolution",
+        "Standard Logical Deduction resolution",
+        "Sequential Linear Dynamic resolution",
+        "Symbolic Logic Determination resolution"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "Unification is best described as:",
+      "options": [
+        "A simple variable assignment",
+        "A pattern-matching process making two terms identical",
+        "A search algorithm",
+        "A syntax checker"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Unifying parent(sarah, X) with parent(sarah, emma) succeeds by binding:",
+      "options": [
+        "X = sarah",
+        "X = emma",
+        "X = parent",
+        "X remains unbound"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "When Prolog encounters a sub-goal it cannot satisfy, it performs:",
+      "options": [
+        "Compilation",
+        "Backtracking",
+        "Unification only",
+        "Garbage collection"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog's search strategy through the knowledge base is best described as:",
+      "options": [
+        "Breadth-first search",
+        "Depth-first search with backtracking",
+        "Random search",
+        "Binary search"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog is an acronym for:",
+      "options": [
+        "Programming in Logic",
+        "Procedural Logic",
+        "Process Logic",
+        "Program Logic"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog was developed in the early 1970s primarily in which city?",
+      "options": [
+        "Edinburgh",
+        "Marseille",
+        "Tokyo",
+        "London"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The seminal idea \"Algorithm = Logic + Control\" is attributed to:",
+      "options": [
+        "Alain Colmerauer",
+        "Robert Kowalski",
+        "Philippe Roussel",
+        "David Warren"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Who is often credited with choosing the name \"Prolog\" and implementing its first effective interpreter?",
+      "options": [
+        "Alain Colmerauer",
+        "Robert Kowalski",
+        "Philippe Roussel",
+        "David Warren"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Warren Abstract Machine (WAM) was developed in:",
+      "options": [
+        "1972",
+        "1977",
+        "1981",
+        "1985"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The primary purpose of the WAM was to:",
+      "options": [
+        "Provide a physical Prolog computer",
+        "Serve as a compilation target for efficient Prolog execution",
+        "Replace unification",
+        "Create a new logic language"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Japanese Fifth Generation Computer Systems project selected Prolog as its core language in:",
+      "options": [
+        "1977",
+        "1981",
+        "1985",
+        "1990"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The FGCS project chose Prolog because it embodied a shift from:",
+      "options": [
+        "Data processing to knowledge processing",
+        "Knowledge processing to data processing",
+        "Imperative to functional programming",
+        "Hardware to software"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which language was directly inspired by Prolog's syntax and pattern matching?",
+      "options": [
+        "Haskell",
+        "Erlang",
+        "Java",
+        "C++"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Datalog is best described as:",
+      "options": [
+        "A descendant of logic programming for database querying",
+        "An imperative database language",
+        "A functional language",
+        "A hardware description language"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "In AI, logic programming excels at building:",
+      "options": [
+        "Graphics engines",
+        "Knowledge-based systems",
+        "Operating systems",
+        "Device drivers"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In NLP, parsing a sentence with logic programming is framed as:",
+      "options": [
+        "A sorting problem",
+        "A theorem-proving exercise",
+        "A memory allocation task",
+        "A compilation step"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In SQL, the SELECT...FROM...WHERE statement is a quintessential example of:",
+      "options": [
+        "Procedural programming",
+        "Declarative, logic-based querying",
+        "Functional programming",
+        "Object-oriented design"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of the following is a fundamental component of a Prolog program?",
+      "options": [
+        "Classes",
+        "Facts",
+        "Interfaces",
+        "Threads"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "A fact in Prolog is terminated by:",
+      "options": [
+        "A semicolon",
+        "A comma",
+        "A period",
+        "A colon"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "The predicate name in loves(mary, john). is:",
+      "options": [
+        "mary",
+        "john",
+        "loves",
+        "the comma"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the rule cat(X) :- animal(X), fur(X), meows(X)., the variable X is:",
+      "options": [
+        "A constant",
+        "An atom",
+        "A placeholder unified during execution",
+        "A functor"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "Queries in Prolog are entered at the prompt:",
+      "options": [
+        ">",
+        "?-",
+        "$",
+        "#"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The query ?- cat(tom). is an example of a:",
+      "options": [
+        "Yes/no query",
+        "Open-ended query",
+        "Rule definition",
+        "Fact declaration"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "The query ?- cat(X). asks Prolog to:",
+      "options": [
+        "Check if any cat exists",
+        "Find all X such that X is a cat",
+        "Define a new cat",
+        "Delete all cats"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "When Prolog satisfies a query with a rule, it attempts to satisfy the body's sub-goals:",
+      "options": [
+        "Right to left",
+        "Left to right",
+        "In random order",
+        "Simultaneously"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "A major advantage of logic programming is:",
+      "options": [
+        "Explicit control over execution flow",
+        "Declarative readability and concise programs",
+        "Fast number-crunching",
+        "Built-in GUI support"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "A major limitation of logic programming is:",
+      "options": [
+        "Lack of unification",
+        "Difficulty predicting efficiency due to surrendered control flow",
+        "Inability to represent facts",
+        "No support for recursion"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"semantic gap\" in logic programming refers to divergence between:",
+      "options": [
+        "Syntax and compilation",
+        "Logical meaning and operational behavior",
+        "Facts and queries",
+        "Atoms and variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming is notoriously weak at tasks requiring:",
+      "options": [
+        "Symbolic reasoning",
+        "Stateful computation and side effects",
+        "Pattern matching",
+        "Knowledge representation"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The procedural approach to problem-solving focuses on:",
+      "options": [
+        "The \"what\"",
+        "The \"how\"",
+        "Declarations only",
+        "Constraints only"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative approach shifts focus from \"how\" to:",
+      "options": [
+        "\"When\"",
+        "\"What\"",
+        "\"Who\"",
+        "\"Why\""
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In SQL, SELECT name FROM customers WHERE balance > 1000 is:",
+      "options": [
+        "Procedural",
+        "Declarative",
+        "Object-oriented",
+        "Functional"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Procedural approaches excel in scenarios requiring:",
+      "options": [
+        "High abstraction",
+        "Precise control over performance",
+        "Declarative constraints",
+        "Logical deduction"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Declarative approaches shine in domains where problems are expressed as:",
+      "options": [
+        "Sequential steps",
+        "Sets of constraints and relationships",
+        "Memory addresses",
+        "Hardware interrupts"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the family example, parent(sarah, emma). declares:",
+      "options": [
+        "Emma is a parent of Sarah",
+        "Sarah is a parent of Emma",
+        "Sarah and Emma are siblings",
+        "Emma is a grandparent"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The rule mother(M, C) :- parent(M, C), female(M). defines:",
+      "options": [
+        "A father relationship",
+        "A mother relationship",
+        "A sibling relationship",
+        "A grandparent relationship"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In grandparent(GP, GC) :- parent(GP, P), parent(P, GC)., the variable P represents:",
+      "options": [
+        "The grandparent",
+        "The grandchild",
+        "An intermediate parent",
+        "A constant"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 1,
+      "prompt": "When querying ?- parent(emma, X). and pressing ;, Prolog:",
+      "options": [
+        "Stops execution",
+        "Backtracks for more solutions",
+        "Deletes the fact",
+        "Compiles the program"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the query ?- grandparent(X, liam)., Prolog returns:",
+      "options": [
+        "Only one answer",
+        "Multiple answers via backtracking",
+        "An error",
+        "A syntax warning"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative reading of grandparent(X, Z) :- parent(X, Y), parent(Y, Z). is:",
+      "options": [
+        "A grandparent is a parent of a parent",
+        "A grandparent is unrelated to the grandchild",
+        "A parent is a grandparent",
+        "Only one parent exists"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of these is a real-world area where logic programming ideas appear?",
+      "options": [
+        "Type inference in compilers",
+        "Spreadsheet formatting",
+        "Image compression",
+        "Audio encoding"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the imperative vs. declarative table, \"State\" in the declarative (Prolog) column is described as:",
+      "options": [
+        "Explicit variables",
+        "Implicit via bindings",
+        "Managed by loops",
+        "Stored in registers"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative paradigm allows programs to be \"closer to a natural specification,\" which can:",
+      "options": [
+        "Increase development time",
+        "Reduce development time for suitable problems",
+        "Eliminate all errors",
+        "Remove the need for logic"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The clear separation between knowledge base and inference engine makes Prolog programs:",
+      "options": [
+        "Brittle and hard to extend",
+        "Highly modular and easy to extend",
+        "Non-deterministic",
+        "Impossible to debug"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The closed-world assumption in Prolog means:",
+      "options": [
+        "Anything not known to be true is false",
+        "Everything is true",
+        "Nothing is true",
+        "Only negated facts are true"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"Prolog boom\" was triggered by:",
+      "options": [
+        "The WAM development",
+        "The FGCS project announcement",
+        "The AI winter",
+        "The invention of SQL"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of the following best describes an atom in logic programming?",
+      "options": [
+        "A variable placeholder",
+        "A symbolic constant like tom or cat",
+        "A compound structure",
+        "A logical operator"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In owns(john, book(prolog, clocksin)), the term book is:",
+      "options": [
+        "An atom serving as a functor",
+        "A variable",
+        "A number",
+        "A query"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "A compound term consists of:",
+      "options": [
+        "Only variables",
+        "A functor and arguments",
+        "Only numbers",
+        "A head and a body"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which best characterizes the relationship between Prolog and formal logic?",
+      "options": [
+        "Prolog is unrelated to logic",
+        "Prolog implements a subset of first-order logic",
+        "Prolog is a superset of all logic",
+        "Prolog replaces logic entirely"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"Algorithm = Logic + Control\" principle separates:",
+      "options": [
+        "Syntax from semantics",
+        "Declarative knowledge from procedural solving",
+        "Facts from queries",
+        "Atoms from variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Warren Abstract Machine improved Prolog performance by:",
+      "options": [
+        "Adding garbage collection",
+        "Providing a compilation target for efficient execution",
+        "Removing backtracking",
+        "Eliminating unification"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Erlang's design was inspired by Prolog's:",
+      "options": [
+        "Syntax and pattern matching",
+        "Garbage collector",
+        "GUI toolkit",
+        "Networking stack"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the family tree example, facts like male(john). and female(sarah). represent:",
+      "options": [
+        "Rules",
+        "Basic knowledge",
+        "Queries",
+        "Goals"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of the following is a limitation concerning negation in Prolog?",
+      "options": [
+        "It is logical negation in the classical sense",
+        "It is negation as failure",
+        "It always creates bindings",
+        "It is monotonic"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative semantics of Prolog treats a program as:",
+      "options": [
+        "A sequence of commands",
+        "A set of axioms in first-order logic",
+        "A memory map",
+        "A compiler directive"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "From a purely declarative perspective, the order of clauses in the knowledge base is:",
+      "options": [
+        "Critical",
+        "Irrelevant",
+        "Random",
+        "Undefined"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Multi-paradigm languages like JavaScript, Scala, and Python blend:",
+      "options": [
+        "Only imperative styles",
+        "Imperative, declarative, and functional techniques",
+        "Only declarative styles",
+        "Only functional styles"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Side effects in imperative code are described as:",
+      "options": [
+        "Hidden changes of state that can cause bugs",
+        "Always beneficial",
+        "The core of functional programming",
+        "A type of unification"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which Prolog query would find all children of Emma?",
+      "options": [
+        "?- parent(emma, X).",
+        "?- parent(X, emma).",
+        "?- parent(emma, emma).",
+        "?- parent(X, Y)."
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 1,
+      "prompt": "The statement connected(london, paris). is an example of a:",
+      "options": [
+        "Rule",
+        "Fact",
+        "Query",
+        "Goal"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The main trade-off between procedural and declarative approaches is between:",
+      "options": [
+        "Speed and memory",
+        "Abstraction and control",
+        "Syntax and semantics",
+        "Facts and rules"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog remains the primary and most successful embodiment of:",
+      "options": [
+        "The object-oriented paradigm",
+        "The logic programming paradigm",
+        "The functional paradigm",
+        "The imperative paradigm"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Constraint logic programming is exceptionally powerful for:",
+      "options": [
+        "Graphics rendering",
+        "Combinatorial problems like scheduling and planning",
+        "Text editing",
+        "File compression"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the my_member(X, [X|_]). rule, the underscore _ represents:",
+      "options": [
+        "A named variable",
+        "An anonymous variable",
+        "A constant",
+        "A functor"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The imperative version of member describes:",
+      "options": [
+        "What membership means",
+        "How to scan the list",
+        "Only the result",
+        "A logical constraint"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming teaches students to model problems as:",
+      "options": [
+        "Loops and conditionals",
+        "Knowledge (facts + rules)",
+        "Memory layouts",
+        "Class hierarchies"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Early versions of which commercial grammar checker were written in Prolog?",
+      "options": [
+        "MS Word spell check",
+        "Grammarly",
+        "Google Docs",
+        "Hemingway"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "The FGCS project ultimately:",
+      "options": [
+        "Achieved all its goals",
+        "Fell short of its grandest goals but left an immense legacy",
+        "Was never launched",
+        "Replaced all Western computers"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "In ?- likes(john, X)., Prolog will enumerate solutions by:",
+      "options": [
+        "Compiling the query",
+        "Unification and backtracking",
+        "Sorting the knowledge base",
+        "Using arithmetic"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 1,
+      "prompt": "Which of the following best summarizes logic programming's philosophical significance?",
+      "options": [
+        "It proves imperative programming is useless",
+        "It shows stating problems logically can be more powerful than prescribing steps",
+        "It eliminates the need for algorithms",
+        "It only works for databases"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In Prolog, atoms typically start with:",
+      "options": [
+        "An uppercase letter",
+        "A lowercase letter",
+        "A digit",
+        "An underscore"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which of the following is a valid Prolog atom?",
+      "options": [
+        "John",
+        "_Name",
+        "john",
+        "X"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "Variables in Prolog are distinguished by starting with:",
+      "options": [
+        "A lowercase letter",
+        "An uppercase letter or underscore",
+        "A digit",
+        "A quote"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The atom 'CS 312' must be quoted because:",
+      "options": [
+        "It contains a space",
+        "It is a variable",
+        "It is a number",
+        "It is a compound term"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which of the following is a valid Prolog variable?",
+      "options": [
+        "john",
+        "_Temp",
+        "5",
+        "'hello'"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The numeric constant 3.14 in Prolog is a:",
+      "options": [
+        "Atom",
+        "Number",
+        "Variable",
+        "Compound term"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In parent(ali, omar), the arity of the predicate is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "A compound term book(prolog, 2026) has the functor:",
+      "options": [
+        "prolog",
+        "2026",
+        "book",
+        ","
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "The term owns(john, book(prolog, clocksin)) demonstrates:",
+      "options": [
+        "Flat data only",
+        "Hierarchical, tree-like structure",
+        "A syntax error",
+        "A variable binding"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Facts are accepted as true:",
+      "options": [
+        "Only after proof",
+        "Without requiring proof or justification",
+        "Only if queried",
+        "Only if negated"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The fact cat(tom). declares that:",
+      "options": [
+        "Tom is a variable",
+        "Tom is a cat",
+        "Cat is a tom",
+        "Tom is a compound term"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Rules express:",
+      "options": [
+        "Unconditional truths",
+        "Conditional truths in the form of logical implications",
+        "Only queries",
+        "Only variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In the rule Head :- Body., the :- operator is read as:",
+      "options": [
+        "\"and\"",
+        "\"or\"",
+        "\"if\"",
+        "\"not\""
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "In the body of a rule, goals separated by commas must:",
+      "options": [
+        "All be true for the head to be true",
+        "Any one be true",
+        "None be true",
+        "Be evaluated randomly"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The rule grandparent(X, Z) :- parent(X, Y), parent(Y, Z). allows Prolog to:",
+      "options": [
+        "State a fact only",
+        "Infer new knowledge through chaining",
+        "Delete facts",
+        "Compile code"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The inference mechanism in Prolog is based on:",
+      "options": [
+        "Loops and conditionals",
+        "Resolution and backtracking",
+        "Sorting and searching",
+        "Compilation and linking"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Rules provide a powerful means of abstraction because:",
+      "options": [
+        "They must encode every fact explicitly",
+        "They define general relationships instead of every possible fact",
+        "They remove the need for facts",
+        "They eliminate variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "A query in Prolog resembles:",
+      "options": [
+        "A fact or the head of a rule",
+        "A compiler directive",
+        "A memory address",
+        "A loop construct"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The query ?- likes(john, X). initiates:",
+      "options": [
+        "A data retrieval only",
+        "A theorem-proving process",
+        "A compilation",
+        "A file write"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "When a query unifies with the head of a rule, the body's sub-goals become:",
+      "options": [
+        "Deleted",
+        "New queries that must be satisfied",
+        "Constants",
+        "Irrelevant"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "A query like ?- ancestor(X, mary). is described as:",
+      "options": [
+        "A yes/no query",
+        "A generative question finding all X",
+        "A syntax error",
+        "A rule definition"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The process of goal-directed search where a query spawns sub-queries creates:",
+      "options": [
+        "A linked list",
+        "A tree of potential proof paths",
+        "A hash table",
+        "A stack overflow"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Declarative semantics concerns:",
+      "options": [
+        "How a program executes step by step",
+        "The logical meaning of a program",
+        "Memory allocation",
+        "Compiler optimization"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In declarative semantics, a fact like parent(john, mary). is:",
+      "options": [
+        "An atomic proposition asserting a truth",
+        "A procedural command",
+        "A variable",
+        "A loop"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The rule ancestor(X, Y) :- parent(X, Y). is read declaratively as:",
+      "options": [
+        "For all X and Y, if X is a parent of Y, then X is an ancestor of Y",
+        "X and Y are unrelated",
+        "Only one parent exists",
+        "Ancestors are always parents"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "From a declarative perspective, the order of goals within a rule body is:",
+      "options": [
+        "Critical for correctness",
+        "Irrelevant",
+        "Always left-to-right",
+        "Undefined"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Procedural semantics define:",
+      "options": [
+        "The abstract logical meaning",
+        "The step-by-step algorithm for answering queries",
+        "The syntax of atoms",
+        "The memory layout"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "SLD-resolution combines:",
+      "options": [
+        "Sorting and searching",
+        "Unification and resolution",
+        "Compilation and linking",
+        "Loops and recursion"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "When a goal unifies with a fact, the goal is:",
+      "options": [
+        "Deferred",
+        "Satisfied",
+        "Negated",
+        "Backtracked"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "When a goal unifies with a rule head, the body becomes:",
+      "options": [
+        "A new list of sub-goals to satisfy in sequence",
+        "Irrelevant",
+        "A constant",
+        "A fact"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "If Prolog fails to satisfy a goal, it:",
+      "options": [
+        "Halts permanently",
+        "Backtracks, undoing recent bindings",
+        "Compiles the program",
+        "Deletes the goal"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Conjunction (logical AND) in Prolog is represented by:",
+      "options": [
+        "A semicolon",
+        "A comma",
+        "A period",
+        "A colon"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Disjunction (logical OR) can be represented by:",
+      "options": [
+        "A comma",
+        "A semicolon or multiple clauses",
+        "A period",
+        "An underscore"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Prolog operates under the Closed-World Assumption, which asserts:",
+      "options": [
+        "Everything is true",
+        "Anything not known to be true is false",
+        "Only negated facts are true",
+        "Variables are constants"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure is written in Prolog as:",
+      "options": [
+        "\\+ Goal",
+        "! Goal",
+        "?- Goal",
+        ":- Goal"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "\\+ Goal succeeds if and only if:",
+      "options": [
+        "Goal can be proven",
+        "Goal cannot be proven from available facts and rules",
+        "Goal is a variable",
+        "Goal is a fact"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure is a metalevel test of:",
+      "options": [
+        "Syntax",
+        "Provability",
+        "Memory",
+        "Efficiency"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation in Prolog is inherently nonmonotonic because:",
+      "options": [
+        "Adding new facts can change the outcome of a negated goal",
+        "It is always false",
+        "It never backtracks",
+        "It creates bindings"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "\\+ Goal cannot create constructive bindings for variables because:",
+      "options": [
+        "It only tests provability",
+        "It deletes variables",
+        "It converts variables to constants",
+        "It compiles the goal"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The predicate female(M) in mother(M, C) :- parent(M, C), female(M). acts as:",
+      "options": [
+        "A sub-goal condition",
+        "The head",
+        "A query",
+        "A cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "In father(F, C) :- parent(F, C), male(F)., the variable F unifies with:",
+      "options": [
+        "The child",
+        "The father",
+        "The mother",
+        "A constant"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The arity of the predicate grandparent(GP, GC) is:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which of the following is NOT a type of term in Prolog?",
+      "options": [
+        "Atom",
+        "Variable",
+        "Compound term",
+        "Class"
+      ],
+      "answer": 3
+    },
+    {
+      "chapter": 2,
+      "prompt": "An atom that starts with an uppercase letter must be:",
+      "options": [
+        "Quoted",
+        "Converted to a variable",
+        "Deleted",
+        "Used as a number"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The anonymous variable in Prolog is:",
+      "options": [
+        "X",
+        "_",
+        "Name",
+        "_Temp"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "A fact with zero arguments is written as:",
+      "options": [
+        "cat().",
+        "cat.",
+        "cat(tom).",
+        "cat(X)."
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In ?- parent(sarah, X)., pressing ; after the first answer triggers:",
+      "options": [
+        "Program termination",
+        "Backtracking to find the next solution",
+        "A syntax error",
+        "A new compilation"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The declarative reading of a program is independent of:",
+      "options": [
+        "Its logical meaning",
+        "How a computer executes it",
+        "Its axioms",
+        "Its truth conditions"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Prolog's procedural semantics are fundamentally about:",
+      "options": [
+        "Control flow: unification attempts, goal expansion, backtracking",
+        "Memory allocation",
+        "Syntax highlighting",
+        "File I/O"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which of the following correctly describes the \"what happened internally\" for a yes/no query?",
+      "options": [
+        "Prolog performs a database lookup and confirms truth",
+        "Prolog compiles the query",
+        "Prolog rewrites the knowledge base",
+        "Prolog deletes the fact"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "In ?- parent(emma, X)., the first solution is X = olivia; pressing ; yields:",
+      "options": [
+        "X = liam",
+        "X = emma",
+        "No more solutions",
+        "An error"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The term book(prolog, clocksin) is:",
+      "options": [
+        "An atom",
+        "A variable",
+        "A compound term",
+        "A number"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "Facts in Prolog form the:",
+      "options": [
+        "Dynamic component",
+        "Static knowledge base",
+        "Query interface",
+        "Compiler"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Queries bring a Prolog program to life because they are:",
+      "options": [
+        "Static",
+        "Dynamic and initiate computation",
+        "Compiled only",
+        "Always true"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The syntax of Prolog is \"deceptively simple\" because:",
+      "options": [
+        "It is built primarily from terms, yet semantics are resolution-based",
+        "It has no syntax",
+        "It requires assembly",
+        "It only uses numbers"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "A Prolog program's meaning is described as \"procedural\" in the sense that it:",
+      "options": [
+        "Answers queries by systematically searching and unifying",
+        "Uses only procedures",
+        "Has no logic",
+        "Ignores facts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The distinction in Prolog is that the programmer declares ______ while the engine proves ______.",
+      "options": [
+        "steps; loops",
+        "logical relationships (syntax); theorems by searching (semantics)",
+        "variables; atoms",
+        "queries; facts"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The fact owns(mary, book(prolog_guide)). expresses:",
+      "options": [
+        "A simple property only",
+        "A complex relationship with a nested structure",
+        "A variable",
+        "A rule"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which statement about facts is TRUE?",
+      "options": [
+        "They require proof before use",
+        "They are axiomatic statements accepted without proof",
+        "They are always conditional",
+        "They cannot have arguments"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In logic programming, the programmer's primary task is to describe:",
+      "options": [
+        "How to deduce answers",
+        "What is true",
+        "Memory layout",
+        "Control flow"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "A rule allows Prolog to:",
+      "options": [
+        "Store only constants",
+        "Derive new knowledge from existing information",
+        "Delete the knowledge base",
+        "Avoid unification"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which is a correct declarative reading of cat(X) :- animal(X), fur(X), meows(X).?",
+      "options": [
+        "X is a cat if X is an animal and has fur and meows",
+        "X is a cat only if it meows",
+        "Cats never have fur",
+        "X is an animal if it is a cat"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The comma between parent(X, Y) and parent(Y, Z) in a grandparent rule means:",
+      "options": [
+        "Either relationship suffices",
+        "Both must hold",
+        "Neither must hold",
+        "It is a syntax error"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "The :- in a rule separates the:",
+      "options": [
+        "Facts from queries",
+        "Head from the body",
+        "Variables from atoms",
+        "Comments from code"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In ?- grandparent(sarah, olivia)., Prolog first unifies the goal with:",
+      "options": [
+        "A fact directly",
+        "The head of the rule grandparent(X, Z)",
+        "A variable",
+        "A number"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "After binding X=sarah and Z=olivia in the grandparent rule, Prolog must satisfy:",
+      "options": [
+        "parent(sarah, Y), parent(Y, olivia)",
+        "parent(X, Z) only",
+        "Nothing",
+        "female(sarah)"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which correctly orders the internal steps for ?- grandparent(sarah, olivia).?",
+      "options": [
+        "Unify head → satisfy parent(sarah,Y) → satisfy parent(Y,olivia) → return yes",
+        "Return yes → unify → backtrack",
+        "Satisfy body → unify head",
+        "Compile → run → halt"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The combination of unification and backtracking gives operational meaning to:",
+      "options": [
+        "The declarative reading of rules",
+        "The syntax errors",
+        "Memory addresses",
+        "File systems"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "The closed-world assumption and negation as failure are important because:",
+      "options": [
+        "They make Prolog purely monotonic",
+        "They require careful use to avoid unexpected results",
+        "They eliminate backtracking",
+        "They remove variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 2,
+      "prompt": "In the quiz scenario \"a student is busy in a semester if enrolled in at least one course,\" the predicate name and arity would likely be:",
+      "options": [
+        "busy/2",
+        "busy/1",
+        "student/2",
+        "course/3"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "For the busy-student rule, the body must check:",
+      "options": [
+        "At least one enrollment",
+        "No enrollments",
+        "Only grades",
+        "Only the semester name"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "In enrolled(Student, Course, Semester), the arity is:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "The variable _Result in Prolog is:",
+      "options": [
+        "A named variable (starts with underscore but has a name)",
+        "An anonymous variable",
+        "A constant",
+        "An atom"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 2,
+      "prompt": "Which of the following is a valid compound term?",
+      "options": [
+        "5",
+        "X",
+        "parent(ali, omar)",
+        "'CS 312'"
+      ],
+      "answer": 2
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure \\+ rich(john). succeeds when:",
+      "options": [
+        "John is definitively poor",
+        "The program cannot find evidence that John is rich",
+        "John is rich",
+        "John is a variable"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "The Prolog interpreter is best described as:",
+      "options": [
+        "A conventional program executor",
+        "A sophisticated theorem prover",
+        "A text editor",
+        "A compiler only"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "When you consult a Prolog program, the interpreter:",
+      "options": [
+        "Deletes the facts",
+        "Loads facts and rules into its internal database",
+        "Compiles to machine code",
+        "Creates a GUI"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "The core operation at the heart of Prolog's computation model is:",
+      "options": [
+        "Sorting",
+        "Unification",
+        "Arithmetic",
+        "File I/O"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "Prolog's search through the knowledge base is:",
+      "options": [
+        "Breadth-first, right-to-left",
+        "Depth-first, left-to-right",
+        "Random",
+        "Binary"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "When a goal unifies with a fact, the proof is:",
+      "options": [
+        "Deferred",
+        "Immediate, returning variable bindings",
+        "Impossible",
+        "Negated"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "When Prolog backtracks, it:",
+      "options": [
+        "Permanently discards bindings",
+        "Systematically releases recent bindings and explores alternatives",
+        "Compiles the program",
+        "Deletes clauses"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "The result of satisfying all goals in a query is:",
+      "options": [
+        "Failure",
+        "Success with bindings or true",
+        "An error",
+        "A syntax warning"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "In SLD-resolution, the \"S\" stands for:",
+      "options": [
+        "Selective",
+        "Sequential",
+        "Standard",
+        "Symbolic"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Consider the rule sibling(A, B) :- parent(P, A), parent(P, B), A \\= B. — the goal A \\= B ensures:",
+      "options": [
+        "A and B are the same person",
+        "A and B are different persons",
+        "A is a parent",
+        "B is a parent"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "In evaluating ?- sibling(john, X)., Prolog unifies the goal with the rule head by binding:",
+      "options": [
+        "A = john, B = X",
+        "A = X, B = john",
+        "P = john",
+        "X = parent"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The sub-goals for sibling(john, X) are evaluated in the order:",
+      "options": [
+        "Right to left",
+        "parent(P, john), parent(P, X), john \\= X",
+        "john \\= X first",
+        "Randomly"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "If parent(mary, X) first binds X = john and john \\= john fails, Prolog:",
+      "options": [
+        "Halts",
+        "Backtracks to find another child of Mary",
+        "Deletes the fact",
+        "Returns true"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "When parent(mary, X) rebinds X = anne and john \\= anne succeeds, the result is:",
+      "options": [
+        "X = john",
+        "X = anne",
+        "false",
+        "Error"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "Which of the following is NOT a key characteristic of Prolog evaluation?",
+      "options": [
+        "Depth-first search",
+        "Left-to-right execution",
+        "Non-determinism via backtracking",
+        "Breadth-first search"
+      ],
+      "answer": 3
+    },
+    {
+      "chapter": 3,
+      "prompt": "A choice point in Prolog is:",
+      "options": [
+        "A point where more than one clause or answer is possible",
+        "A syntax error",
+        "A memory address",
+        "A type of fact"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Why it matters\" for a Goal is:",
+      "options": [
+        "Every computation starts from a goal",
+        "Goals are optional",
+        "Goals are only for output",
+        "Goals are facts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unification is different from simple equality checking because it:",
+      "options": [
+        "Only compares strings",
+        "Makes two terms identical by binding variables",
+        "Ignores structure",
+        "Always fails"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unifying likes(john, X) with likes(john, pizza) succeeds by binding:",
+      "options": [
+        "X = john",
+        "X = pizza",
+        "X = likes",
+        "X = likes(john, pizza)"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "For two compound terms to unify, their functors and arity must:",
+      "options": [
+        "Differ",
+        "Match, and arguments must recursively unify",
+        "Be ignored",
+        "Be variables"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "If at any point the structures being unified are incompatible, unification:",
+      "options": [
+        "Succeeds",
+        "Fails, and Prolog backtracks",
+        "Creates a new clause",
+        "Halts the system"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unification allows Prolog to propagate bindings throughout a query and:",
+      "options": [
+        "Infer new knowledge",
+        "Delete facts",
+        "Compile code",
+        "Sort data"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Without unification, Prolog would lose its:",
+      "options": [
+        "Syntax",
+        "Declarative power",
+        "Memory",
+        "File system"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking allows Prolog to:",
+      "options": [
+        "Explore multiple possible solutions to a query",
+        "Only return one answer",
+        "Compile faster",
+        "Avoid recursion"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Given facts likes(john, pizza). likes(john, pasta). likes(john, salad)., the query ?- likes(john, X). will first yield:",
+      "options": [
+        "X = pizza",
+        "X = pasta",
+        "X = salad",
+        "false"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "After the first solution in the above query, pressing ; yields:",
+      "options": [
+        "X = pasta",
+        "X = pizza",
+        "X = salad",
+        "No more solutions"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking enables non-determinism in Prolog, meaning:",
+      "options": [
+        "A single query can lead to multiple valid answers",
+        "Programs are random",
+        "Only one answer exists",
+        "Variables are undefined"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "A tool used to control or prune backtracking is:",
+      "options": [
+        "The cut operator !",
+        "The comma",
+        "The period",
+        "The semicolon"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The cut operator ! affects the search tree by:",
+      "options": [
+        "Pruning choice points",
+        "Adding more choice points",
+        "Deleting facts",
+        "Creating variables"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "When Prolog encounters a cut, it commits to:",
+      "options": [
+        "All choices made since the parent goal was called",
+        "Only the last choice",
+        "No choices",
+        "All future choices"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The primary use of cuts is to:",
+      "options": [
+        "Improve efficiency by preventing exploration of fruitless branches",
+        "Slow down execution",
+        "Create infinite loops",
+        "Delete variables"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In max(X, Y, X) :- X >= Y, !., the cut ensures:",
+      "options": [
+        "Once the special case is satisfied, the general case is not attempted",
+        "Both cases are tried",
+        "The rule never succeeds",
+        "X and Y are equal"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "A \"green cut\" is one whose removal:",
+      "options": [
+        "Changes the logical meaning",
+        "Does not change the logical meaning (only improves efficiency)",
+        "Causes a syntax error",
+        "Deletes facts"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "A \"red cut\" is one that:",
+      "options": [
+        "Changes the program's logical meaning",
+        "Only improves efficiency",
+        "Is always harmless",
+        "Is a syntax error"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Overuse of red cuts can:",
+      "options": [
+        "Destroy the declarative reading of a program",
+        "Always improve performance",
+        "Remove all bugs",
+        "Simplify logic"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Success in Prolog occurs when:",
+      "options": [
+        "A goal is satisfied through unification with a fact or successful rule body",
+        "A goal fails",
+        "The program halts",
+        "A variable is unbound"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Failure in Prolog occurs when:",
+      "options": [
+        "A goal cannot be proven true",
+        "A goal succeeds",
+        "A cut is used",
+        "A fact is added"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Failure in Prolog is:",
+      "options": [
+        "An error condition",
+        "A core part of the logical process, not an error",
+        "Always fatal",
+        "A syntax problem"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "The built-in predicate fail/0 is an explicit goal that:",
+      "options": [
+        "Always succeeds",
+        "Always fails",
+        "Sometimes fails",
+        "Is a variable"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "fail/0 is often used to:",
+      "options": [
+        "Force generation of multiple solutions (failure-driven loop)",
+        "Halt the program",
+        "Compile code",
+        "Create facts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The entire Prolog computation succeeds if:",
+      "options": [
+        "There exists at least one path where all goals succeed",
+        "Every path fails",
+        "No goals are evaluated",
+        "A cut is used"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The standard Prolog 4-port debugger models execution through which events?",
+      "options": [
+        "Call, Exit, Redo, Fail",
+        "Start, Run, Stop, End",
+        "Read, Write, Execute, Close",
+        "Load, Compile, Link, Run"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the 4-port debugger, \"Call\" occurs when:",
+      "options": [
+        "A goal is first invoked",
+        "A goal succeeds",
+        "A goal fails",
+        "Backtracking occurs"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the 4-port debugger, \"Exit\" occurs when:",
+      "options": [
+        "The goal succeeds",
+        "The goal is first invoked",
+        "Backtracking occurs",
+        "The goal fails"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the 4-port debugger, \"Redo\" occurs when:",
+      "options": [
+        "Backtracking forces the goal to be re-satisfied",
+        "The goal is first invoked",
+        "The goal succeeds",
+        "The program ends"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the 4-port debugger, \"Fail\" occurs when:",
+      "options": [
+        "The goal cannot be satisfied with current choices",
+        "The goal succeeds",
+        "The goal is first invoked",
+        "Backtracking succeeds"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Execution traces are valuable for diagnosing:",
+      "options": [
+        "Unexpected failure, infinite recursion, and unexpected success",
+        "Memory leaks only",
+        "Syntax errors only",
+        "File permissions"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Infinite recursion in Prolog often occurs when:",
+      "options": [
+        "A recursive rule lacks a proper base case",
+        "The program is too short",
+        "Facts are missing periods",
+        "Variables are uppercase"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The trace sequence Call: sibling(john, X) → Call: parent(P, john) → Exit: P = mary → Call: parent(mary, X) → Exit: X = john → then john \\= john fails → Redo: parent(mary, X) → Exit: X = anne demonstrates:",
+      "options": [
+        "Backtracking within the 4-port model",
+        "A syntax error",
+        "A compilation step",
+        "Memory allocation"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Placing write/1 before a cut or in a branch later backtracked over can cause:",
+      "options": [
+        "Output or state inconsistent with the final logical result",
+        "Faster execution",
+        "Automatic cleanup",
+        "No effect"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Predicates like assert/1 alter the database and:",
+      "options": [
+        "Are not undone on backtracking",
+        "Are fully undone on backtracking",
+        "Are syntax errors",
+        "Cannot be used"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "If Goal contains uninstantiated variables, \\+ Goal can:",
+      "options": [
+        "Produce misleading results due to the closed-world assumption",
+        "Always be correct",
+        "Create bindings",
+        "Never fail"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Writing X = 2 + 3 in Prolog binds X to:",
+      "options": [
+        "The number 5",
+        "The term +(2, 3)",
+        "A syntax error",
+        "A variable"
+      ],
+      "answer": 1
+    },
+    {
+      "chapter": 3,
+      "prompt": "For arithmetic evaluation in Prolog, you must use:",
+      "options": [
+        "The is/2 operator",
+        "The = operator",
+        "The comma",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "X is 2 + 3 results in:",
+      "options": [
+        "X = 5",
+        "X = +(2,3)",
+        "X unbound",
+        "An error"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "A common error is mistaking:",
+      "options": [
+        "Unification (=/2) for arithmetic evaluation",
+        "Facts for rules",
+        "Atoms for variables",
+        "Queries for facts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Infinite recursion can occur when the recursive call is made with an argument that:",
+      "options": [
+        "Never gets closer to the base case",
+        "Always decreases",
+        "Is a constant",
+        "Is a number"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Call\" port indicates:",
+      "options": [
+        "A new goal is being attempted",
+        "A solution has been found",
+        "No more alternatives exist",
+        "Backtracking is occurring"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Exit\" port indicates:",
+      "options": [
+        "A solution (or partial solution) has been found",
+        "A goal is invoked",
+        "A goal fails",
+        "Backtracking occurs"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Redo\" port indicates:",
+      "options": [
+        "Prolog revisits a goal after backtracking, looking for another solution",
+        "A goal is first invoked",
+        "A goal succeeds",
+        "A goal fails permanently"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Fail\" port indicates:",
+      "options": [
+        "No more alternatives; backtrack further",
+        "A solution was found",
+        "A goal was invoked",
+        "A cut was used"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Modern IDEs offer visual debuggers, but the conceptual model of the:",
+      "options": [
+        "4-port tracer remains essential",
+        "2-port tracer is sufficient",
+        "Compiler is enough",
+        "Syntax checker replaces tracing"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In ?- sibling(john, X). with rule sibling(A,B) :- parent(P,A), parent(P,B), A \\= B., the first sub-goal parent(P, john) might bind:",
+      "options": [
+        "P = mary (if parent(mary, john) exists)",
+        "P = john",
+        "P = X",
+        "P = sibling"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "If the goal john \\= john fails, this is because:",
+      "options": [
+        "john and john are not different",
+        "The \\= operator is broken",
+        "Prolog has no negation",
+        "The variables are unbound"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "When all paths through the search tree are exhausted without success, Prolog returns:",
+      "options": [
+        "false",
+        "true",
+        "An error",
+        "An infinite loop"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "findall/3 is often used in conjunction with:",
+      "options": [
+        "Backtracking to collect multiple solutions",
+        "The cut operator",
+        "Arithmetic",
+        "File I/O"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "A choice point in the search tree is a:",
+      "options": [
+        "Source of alternative solutions",
+        "Syntax error",
+        "Constant",
+        "Functor"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The statement \"Resolution replaces a goal with the body of a matching rule\" describes:",
+      "options": [
+        "Resolution",
+        "Unification",
+        "Backtracking",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The statement \"Making two terms identical by binding variables\" describes:",
+      "options": [
+        "Unification",
+        "Resolution",
+        "Backtracking",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The statement \"Returning to a previous choice point to try alternatives\" describes:",
+      "options": [
+        "Backtracking",
+        "Unification",
+        "Resolution",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The statement \"All goals in a query are satisfied\" describes:",
+      "options": [
+        "Success",
+        "Failure",
+        "Resolution",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The statement \"No clause can satisfy a goal\" describes:",
+      "options": [
+        "Failure",
+        "Success",
+        "Unification",
+        "The cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the sibling example, john \\= X is used to:",
+      "options": [
+        "Ensure John and X are different individuals",
+        "Bind X to john",
+        "Delete John",
+        "Create a parent"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Prolog evaluates sub-goals \"left-to-right\" and \"top-to-bottom\" which means:",
+      "options": [
+        "Depth-first, left-to-right search",
+        "Breadth-first search",
+        "Random search",
+        "Binary search"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "When Prolog unifies a goal with a rule, it creates:",
+      "options": [
+        "New sub-goals to satisfy",
+        "New facts",
+        "New variables only",
+        "A compilation unit"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The outcome of a Prolog computation is determined by:",
+      "options": [
+        "Whether there exists a path where all goals succeed",
+        "The number of facts",
+        "The number of rules",
+        "The file size"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking \"undoes the most recent variable bindings\" and:",
+      "options": [
+        "Continues the search for an alternative solution",
+        "Halts the program",
+        "Deletes the clause",
+        "Creates a cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "A cut in max(X, Y, X) :- X >= Y, !. is an example of:",
+      "options": [
+        "A green cut (efficiency improvement)",
+        "A syntax error",
+        "A red cut that changes meaning",
+        "A query"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The danger of red cuts is that they make code:",
+      "options": [
+        "More fragile and dependent on clause order",
+        "More robust",
+        "Faster and cleaner",
+        "Declarative"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Side effects not undone on backtracking include:",
+      "options": [
+        "Output from write/1 and database changes from assert/1",
+        "Variable bindings",
+        "Unification",
+        "Facts in the file"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The correct way to write arithmetic in Prolog is:",
+      "options": [
+        "X is 2 + 3",
+        "X = 2 + 3",
+        "X == 2 + 3",
+        "X \\+ 2 + 3"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "\\+ Goal is a metalevel test of:",
+      "options": [
+        "Provability",
+        "Syntax",
+        "Memory",
+        "Speed"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Adding new facts can change the outcome of a negated goal, making negation:",
+      "options": [
+        "Nonmonotonic",
+        "Monotonic",
+        "Irrelevant",
+        "Impossible"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "In the trace idea, after Call: sibling(john, X) and Call: parent(P, john) → Exit: P = mary, the next call is:",
+      "options": [
+        "Call: parent(mary, X)",
+        "Call: sibling(mary, X)",
+        "Call: john \\= X",
+        "Call: fail"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "When parent(mary, X) gives X = john and john \\= john fails, the trace shows:",
+      "options": [
+        "Redo: parent(mary, X)",
+        "Exit: X = john",
+        "Call: fail",
+        "Cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "When parent(mary, X) rebinds X = anne and john \\= anne succeeds, this demonstrates:",
+      "options": [
+        "Backtracking found an alternative solution",
+        "A syntax error",
+        "An infinite loop",
+        "A red cut"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The 4-port debugger's \"Call\" port is entered when:",
+      "options": [
+        "Prolog starts trying to satisfy a goal",
+        "The goal succeeds",
+        "The goal fails",
+        "The program halts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Which of the following is a common pitfall related to unification?",
+      "options": [
+        "Confusing = with arithmetic is",
+        "Using too many facts",
+        "Using lowercase atoms",
+        "Terminating facts with periods"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Prolog's closed-world assumption means \\+ rich(john). succeeds when:",
+      "options": [
+        "There is no evidence John is rich",
+        "John is definitively poor",
+        "John is a variable",
+        "The program halts"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "Which best explains why the Prolog interpreter is described as \"not a conventional program executor\"?",
+      "options": [
+        "It proves theorems via resolution and unification rather than executing commands",
+        "It does not run programs",
+        "It is only a text editor",
+        "It compiles to C"
+      ],
+      "answer": 0
+    },
+    {
+      "chapter": 3,
+      "prompt": "The overall execution model of Prolog blends:",
+      "options": [
+        "Mathematical rigor (logic) with practical computation (search)",
+        "Only arithmetic",
+        "Only file I/O",
+        "Only syntax checking"
+      ],
+      "answer": 0
+    }
+  ],
+  "tf": [
+    {
+      "chapter": 1,
+      "prompt": "The imperative paradigm focuses on describing \"what\" to accomplish rather than \"how.\"",
+      "answer": 1,
+      "explanation": "It focuses on \"how.\""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative paradigm focuses on \"what\" the program should accomplish.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Functional programming is a subset of declarative programming that avoids mutable state.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming declares what is true and uses logical deduction to find solutions.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In logic programming, a fact is a conditional truth.",
+      "answer": 1,
+      "explanation": "Facts are unconditional truths."
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Resolution Principle was developed by Alan Robinson in 1965.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "SLD Resolution stands for Selective Linear Definite clause resolution.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Unification is a simple variable assignment process.",
+      "answer": 1,
+      "explanation": "It is a general-purpose pattern-matching process more powerful than simple assignment."
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog's search strategy is breadth-first.",
+      "answer": 1,
+      "explanation": "It is depth-first with backtracking."
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog was developed in the early 1970s in Marseille, France.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The WAM was developed by David H. D. Warren in 1977.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The Japanese FGCS project selected Prolog as its core language in 1981.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Erlang was directly inspired by Prolog's syntax and pattern matching.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Datalog is an imperative database language.",
+      "answer": 1,
+      "explanation": "It is a logic programming language for databases."
+    },
+    {
+      "chapter": 1,
+      "prompt": "SQL's SELECT...FROM...WHERE is a declarative, logic-based construct.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "A Prolog program consists primarily of commands to be executed sequentially.",
+      "answer": 1,
+      "explanation": "It is a knowledge base of logical statements."
+    },
+    {
+      "chapter": 1,
+      "prompt": "Facts in Prolog are terminated by a period.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In cat(tom)., the predicate is tom.",
+      "answer": 1,
+      "explanation": "The predicate is cat."
+    },
+    {
+      "chapter": 1,
+      "prompt": "A rule in Prolog has a head and a body connected by :-.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The comma in a rule body represents logical OR.",
+      "answer": 1,
+      "explanation": "It represents logical AND."
+    },
+    {
+      "chapter": 1,
+      "prompt": "The query ?- cat(tom). is a yes/no query.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The query ?- cat(X). asks Prolog to find all X that are cats.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog always satisfies sub-goals from right to left.",
+      "answer": 1,
+      "explanation": "Left to right."
+    },
+    {
+      "chapter": 1,
+      "prompt": "A major advantage of logic programming is its declarative readability.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming gives the programmer explicit control over execution flow.",
+      "answer": 1,
+      "explanation": "It surrenders control to the resolution/backtracking algorithm."
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"semantic gap\" refers to divergence between logical meaning and operational behavior.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming is well-suited for number-crunching tasks.",
+      "answer": 1,
+      "explanation": "It is ill-suited for such tasks."
+    },
+    {
+      "chapter": 1,
+      "prompt": "The procedural approach focuses on the \"how.\"",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In SQL, SELECT name FROM customers WHERE balance > 1000 is declarative.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Procedural approaches excel where precise control over performance is needed.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the family example, parent(sarah, emma). means Emma is a parent of Sarah.",
+      "answer": 1,
+      "explanation": "Sarah is a parent of Emma."
+    },
+    {
+      "chapter": 1,
+      "prompt": "The rule mother(M, C) :- parent(M, C), female(M). defines a mother relationship.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "When querying ?- parent(emma, X)., pressing ; triggers backtracking for more solutions.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In grandparent(GP, GC) :- parent(GP, P), parent(P, GC)., P represents an intermediate parent.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The declarative reading of a grandparent rule is \"a grandparent is a parent of a parent.\"",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Logic programming ideas appear in type inference in compilers.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "In the imperative vs. declarative table, \"State\" for Prolog is explicit variables.",
+      "answer": 1,
+      "explanation": "It is implicit via bindings."
+    },
+    {
+      "chapter": 1,
+      "prompt": "Separating the knowledge base from the inference engine makes Prolog programs modular.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The closed-world assumption states that anything not known to be true is false.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"Prolog boom\" was triggered by the FGCS project announcement.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "An atom is a variable placeholder.",
+      "answer": 1,
+      "explanation": "An atom is a symbolic constant."
+    },
+    {
+      "chapter": 1,
+      "prompt": "In owns(john, book(prolog, clocksin)), book is a functor.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "A compound term consists of a functor and arguments.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Prolog implements a subset of first-order logic.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The \"Algorithm = Logic + Control\" principle separates declarative knowledge from procedural solving.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "The WAM improved Prolog performance by providing a compilation target.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Negation in Prolog is logical negation in the classical sense.",
+      "answer": 1,
+      "explanation": "It is negation as failure."
+    },
+    {
+      "chapter": 1,
+      "prompt": "From a purely declarative perspective, the order of clauses is irrelevant.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Multi-paradigm languages like Python blend imperative, declarative, and functional techniques.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 1,
+      "prompt": "Early versions of Grammarly's core were written in Prolog.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Atoms in Prolog typically start with a lowercase letter.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Variables in Prolog start with an uppercase letter or underscore.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The atom 'CS 312' must be quoted because it contains a space.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "_Temp is an anonymous variable.",
+      "answer": 1,
+      "explanation": "It is a named variable; only _ is anonymous."
+    },
+    {
+      "chapter": 2,
+      "prompt": "The numeric constant 3.14 is a number term in Prolog.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "In parent(ali, omar), the arity of the predicate is 3.",
+      "answer": 1,
+      "explanation": "It is 2."
+    },
+    {
+      "chapter": 2,
+      "prompt": "In book(prolog, 2026), the functor is book.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Facts are accepted as true without requiring proof.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The fact cat(tom). declares that tom is a cat.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Rules express unconditional truths.",
+      "answer": 1,
+      "explanation": "They express conditional truths."
+    },
+    {
+      "chapter": 2,
+      "prompt": "The :- operator is read as \"if.\"",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Goals in a rule body separated by commas must all be true for the head to be true.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Rules allow Prolog to infer new knowledge by chaining facts and relationships.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The inference mechanism in Prolog is based on resolution and backtracking.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Rules require encoding every possible fact explicitly.",
+      "answer": 1,
+      "explanation": "They provide abstraction and generalization."
+    },
+    {
+      "chapter": 2,
+      "prompt": "A query resembles a fact or the head of a rule.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The query ?- likes(john, X). initiates a theorem-proving process.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "When a query unifies with a rule head, the body's sub-goals become new queries.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "A query like ?- ancestor(X, mary). is a yes/no query.",
+      "answer": 1,
+      "explanation": "It is a generative query finding all X."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Declarative semantics concern the logical meaning of a program.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "In declarative semantics, parent(john, mary). is an atomic proposition.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "From a declarative perspective, the order of goals within a rule body is critical.",
+      "answer": 1,
+      "explanation": "It is irrelevant declaratively."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Procedural semantics define the step-by-step algorithm for answering queries.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "SLD-resolution combines unification and resolution.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "When a goal unifies with a fact, the goal is satisfied.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "If Prolog fails to satisfy a goal, it halts permanently.",
+      "answer": 1,
+      "explanation": "It backtracks."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Conjunction (AND) in Prolog is represented by a comma.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Disjunction (OR) can be represented by a semicolon.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Prolog operates under the Open-World Assumption.",
+      "answer": 1,
+      "explanation": "Closed-World Assumption."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure is written \\+ Goal.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "\\+ Goal succeeds if Goal can be proven.",
+      "answer": 1,
+      "explanation": "It succeeds if Goal cannot be proven."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure is a metalevel test of provability.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation in Prolog is monotonic.",
+      "answer": 1,
+      "explanation": "It is nonmonotonic."
+    },
+    {
+      "chapter": 2,
+      "prompt": "\\+ Goal can create constructive bindings for variables.",
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The arity of grandparent(GP, GC) is 2.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "A class is a type of term in Prolog.",
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "An atom starting with an uppercase letter must be quoted.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The anonymous variable in Prolog is _.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "A fact with zero arguments is written cat().",
+      "answer": 1,
+      "explanation": "It is written cat."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Pressing ; after a solution triggers backtracking.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Declarative reading of a program is independent of how a computer executes it.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Prolog's procedural semantics are fundamentally about control flow.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "In ?- parent(emma, X)., the first solution is X = liam.",
+      "answer": 1,
+      "explanation": "It is X = olivia."
+    },
+    {
+      "chapter": 2,
+      "prompt": "Facts form the static knowledge base in Prolog.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Queries are the dynamic component that initiates computation.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "The programmer declares logical relationships while the Prolog engine proves theorems by searching.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "cat(X) :- animal(X), fur(X), meows(X). means X is a cat only if it meows.",
+      "answer": 1,
+      "explanation": "It requires animal, fur, AND meows."
+    },
+    {
+      "chapter": 2,
+      "prompt": "The :- separates the head from the body in a rule.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "In ?- grandparent(sarah, olivia)., Prolog first unifies the goal with the head of the grandparent rule.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 2,
+      "prompt": "Negation as failure requires careful use to avoid unexpected results.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The Prolog interpreter is a conventional program executor.",
+      "answer": 1,
+      "explanation": "It is a theorem prover."
+    },
+    {
+      "chapter": 3,
+      "prompt": "Consulting a Prolog program loads facts and rules into the internal database.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unification is the core operation in Prolog's computation model.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Prolog's search is depth-first and left-to-right.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "When a goal unifies with a fact, the proof is immediate.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking permanently discards bindings.",
+      "answer": 1,
+      "explanation": "It releases recent bindings and explores alternatives."
+    },
+    {
+      "chapter": 3,
+      "prompt": "In SLD-resolution, the \"S\" stands for \"Selective.\"",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "In sibling(A, B) :- parent(P, A), parent(P, B), A \\= B., the A \\= B ensures A and B are different persons.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "In ?- sibling(john, X)., Prolog binds A = john and B = X.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "If parent(mary, X) first binds X = john and john \\= john fails, Prolog halts.",
+      "answer": 1,
+      "explanation": "It backtracks."
+    },
+    {
+      "chapter": 3,
+      "prompt": "When parent(mary, X) rebinds X = anne and john \\= anne succeeds, the result is X = anne.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Breadth-first search is a key characteristic of Prolog evaluation.",
+      "answer": 1,
+      "explanation": "It is depth-first."
+    },
+    {
+      "chapter": 3,
+      "prompt": "A choice point is a point where more than one clause or answer is possible.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Every Prolog computation starts from a goal.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unification is the same as simple equality checking.",
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unifying likes(john, X) with likes(john, pizza) binds X = pizza.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "For two compound terms to unify, their functors and arity must match.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "If structures being unified are incompatible, unification succeeds.",
+      "answer": 1,
+      "explanation": "It fails."
+    },
+    {
+      "chapter": 3,
+      "prompt": "Unification allows Prolog to propagate bindings throughout a query.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Without unification, Prolog would lose its declarative power.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking allows Prolog to explore multiple possible solutions.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Given three likes(john, ...) facts, the query ?- likes(john, X). first yields X = pizza.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Backtracking enables non-determinism in Prolog.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The cut operator ! adds more choice points to the search tree.",
+      "answer": 1,
+      "explanation": "It prunes them."
+    },
+    {
+      "chapter": 3,
+      "prompt": "When Prolog encounters a cut, it commits to all choices made since the parent goal was called.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The primary use of cuts is to improve efficiency by pruning fruitless branches.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "A green cut changes the program's logical meaning.",
+      "answer": 1,
+      "explanation": "It does not; only improves efficiency."
+    },
+    {
+      "chapter": 3,
+      "prompt": "A red cut changes the program's logical meaning.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Overuse of red cuts can destroy the declarative reading of a program.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Success occurs when a goal is satisfied through unification with a fact or successful rule body.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Failure in Prolog is always an error condition.",
+      "answer": 1,
+      "explanation": "It is a core part of the logical process."
+    },
+    {
+      "chapter": 3,
+      "prompt": "The built-in predicate fail/0 always succeeds.",
+      "answer": 1,
+      "explanation": "It always fails."
+    },
+    {
+      "chapter": 3,
+      "prompt": "fail/0 is often used to force generation of multiple solutions.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The entire Prolog computation succeeds if there exists at least one path where all goals succeed.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The 4-port debugger models execution through Call, Exit, Redo, and Fail.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Call\" port occurs when a goal succeeds.",
+      "answer": 1,
+      "explanation": "It occurs when a goal is first invoked."
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Exit\" port indicates a solution has been found.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Redo\" port occurs when backtracking forces a goal to be re-satisfied.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "The \"Fail\" port indicates no more alternatives; backtrack further.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Execution traces help diagnose infinite recursion.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Infinite recursion occurs when a recursive rule lacks a proper base case.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Placing write/1 before a cut can cause output inconsistent with the final logical result.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "assert/1 changes are fully undone on backtracking.",
+      "answer": 1,
+      "explanation": "They are not undone."
+    },
+    {
+      "chapter": 3,
+      "prompt": "If Goal contains uninstantiated variables, \\+ Goal can produce misleading results.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Writing X = 2 + 3 binds X to the number 5.",
+      "answer": 1,
+      "explanation": "It binds X to the term +(2,3"
+    },
+    {
+      "chapter": 3,
+      "prompt": "The is/2 operator must be used for arithmetic evaluation.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "X is 2 + 3 results in X = 5.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Confusing =/2 with arithmetic evaluation is a common Prolog pitfall.",
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "chapter": 3,
+      "prompt": "Modern IDEs' visual debuggers replace the need to understand the 4-port tracer model.",
+      "answer": 1,
+      "explanation": "The conceptual model remains essential."
+    },
+    {
+      "chapter": 3,
+      "prompt": "Prolog's execution model blends mathematical rigor with practical computation.",
+      "answer": 0,
+      "explanation": ""
+    }
+  ]
+}

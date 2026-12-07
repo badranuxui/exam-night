@@ -20,7 +20,7 @@ async function go(path) {
 
 await go('/')
 const home = await page.evaluate(() => document.body.innerText)
-console.log('home has 684:', home.includes('684'))
+console.log('home has 1313:', home.includes('1313'))
 
 await go('/subject/data-structure')
 const h1 = await page.$eval('h1', (el) => el.textContent?.trim())
@@ -60,4 +60,4 @@ console.log('DS quiz answer + feedback:', picked && checked && feedback)
 
 console.log('ERRORS:', errors.length ? errors : 'none')
 await browser.close()
-process.exit(errors.length === 0 && home.includes('684') && chapters === 8 ? 0 : 1)
+process.exit(errors.length === 0 && home.includes('1313') && chapters === 8 ? 0 : 1)
