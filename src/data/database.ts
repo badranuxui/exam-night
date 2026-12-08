@@ -107,6 +107,67 @@ A **DBA** is responsible for the **maintenance, performance, integrity and secur
 - Develop, manage and test backup and recovery plans.
 - Plan capacity and work with IT project managers, database programmers and web developers.
 
+## 8. Who uses the database?
+
+| Role | Responsibility |
+|---|---|
+| **End user** | Runs applications and queries; does not write schemas |
+| **Application programmer** | Builds programs that connect to the DBMS through SQL or an API |
+| **Database designer** | Identifies the data, chooses entities and relationships, and produces the schemas |
+| **DBA** | Operates the system: security, tuning, backup, recovery, capacity |
+| **DBMS itself** | Enforces constraints, controls concurrency and performs recovery |
+
+A single person may play several roles in a small organisation, but the exam usually asks you to match the role to the duty. "Who decides the indexes?" → the DBA during physical design. "Who writes the conceptual schema?" → the designer.
+
+## 9. The four families of DBMS languages
+
+| Language | Purpose | Typical statements | Changes what? |
+|---|---|---|---|
+| **DDL** (Data Definition Language) | Define and modify the schema | \`CREATE\`, \`ALTER\`, \`DROP\`, \`TRUNCATE\` | The structure stored in the data dictionary |
+| **DML** (Data Manipulation Language) | Read and change the data | \`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\` | The rows, not the schema |
+| **DCL** (Data Control Language) | Control privileges | \`GRANT\`, \`REVOKE\` | Who may do what |
+| **TCL** (Transaction Control Language) | Control transaction boundaries | \`COMMIT\`, \`ROLLBACK\`, \`SAVEPOINT\` | Whether changes become permanent |
+
+**Procedural vs non-procedural DML.** A **procedural** DML says *how* to get the data (navigate record by record). A **non-procedural (declarative)** DML says *what* data is wanted and lets the DBMS find it. SQL's \`SELECT\` is declarative: you describe the result, and the optimizer chooses the access path.
+
+DDL statements change the schema and are usually **auto-committed** — in most DBMSs they cannot be rolled back like ordinary DML. That is a favourite True/False trap.
+
+## 10. The three-schema architecture and data independence
+
+A DBMS separates three levels of description:
+
+| Level | Also called | Describes | Example |
+|---|---|---|---|
+| **External** | View level | What each user group is allowed to see | A clerk's view of \`StudentName, Course, Grade\` |
+| **Conceptual** | Logical level | The whole database structure: tables, attributes, constraints | \`Student(Id, Name, Phone, DeptId)\` |
+| **Internal** | Physical level | How data is stored: files, pages, indexes, compression | A B+ tree index on \`Student.Id\` |
+
+Mappings connect the levels: external↔conceptual and conceptual↔internal. They enable the two kinds of independence:
+
+- **Logical data independence** — change the conceptual schema (add a column, split a table) without changing existing external views or applications.
+- **Physical data independence** — change the internal schema (add an index, move a file) without changing the conceptual schema.
+
+Logical independence is **harder** to achieve than physical independence, because adding or splitting attributes can genuinely change what a view must return. An exam question that says "physical independence means changing the conceptual schema" is wrong.
+
+## 11. What happens when a query runs
+
+1. **Parser and validator** — checks syntax and that the named tables and columns exist in the data dictionary.
+2. **Optimizer** — rewrites the query and chooses among access plans (which index, which join order, which join algorithm), using **statistics** kept in the catalog.
+3. **Execution engine** — runs the chosen plan.
+4. **Storage manager** — reads pages through the **buffer pool**, using the operating system and disk.
+
+This pipeline explains two exam facts: an index can turn a full table scan into a direct lookup, and the same SQL text can run at very different speeds depending on statistics and plan choice. The optimizer, not the programmer, decides the physical access path in a declarative language.
+
+## 12. Exam traps
+
+- **Database ≠ DBMS.** The database is the organised data; the DBMS is the software.
+- A DBMS **does not automatically remove redundancy**; good design and normalization do. It does help control it.
+- **Data independence ≠ data integrity.** Independence is about schema changes; integrity is about correctness of values.
+- **DDL changes the schema; DML changes rows.** \`DELETE\` removes rows; \`DROP\` removes the table itself.
+- A **view** is a stored query at the external level, not a second copy of the data.
+- File-based systems lock whole files; a DBMS can lock at row level, which is why concurrency improves.
+- The **data dictionary stores metadata**, not the user's business data.
+
 ## Exam focus
 
 - Be able to **distinguish data, information, database and DBMS** in one sentence each.
@@ -460,6 +521,84 @@ Order.CustID is a foreign key referencing Customer.CustID. A value in Order.Cust
 | **Conceptual ERD** | Highest abstraction, least detail; entities and relationships only | Large projects, business analysts |
 | **Logical ERD** | More detail; adds operational and transactional entities | Design refinement |
 | **Physical ERD** | Actual blueprint: columns, data types, cardinality, PK and FK | Implementation |
+
+## 9. Mapping an ERD to relation schemas
+
+The mapping is mechanical. Apply these rules in order:
+
+| ER construct | Mapping rule | Result |
+|---|---|---|
+| **Strong entity** | One table; simple attributes become columns | \`Student(Id, Name, Phone)\` |
+| **Composite attribute** | Flatten it into its simple parts | \`Name\` → \`FirstName, LastName\` |
+| **Multivalued attribute** | Separate table with the owner's PK plus the value | \`StudentPhone(StudentId, Phone)\` |
+| **Derived attribute** | Omit it; compute when needed | \`Age\` is not stored |
+| **Weak entity** | Table with the owner's PK + partial key as a composite PK | \`Dependent(EmpId, Name)\` |
+| **1:1 relationship** | Put the FK on the side with total participation (or either side) | \`Employee(EmpId, …, ParkingId)\` |
+| **1:M relationship** | Put the FK on the **many** side | \`Order(OrderId, CustId, …)\` |
+| **M:N relationship** | Create a **junction (associative) table** with both PKs | \`Enroll(StudentId, CourseId, Grade)\` |
+| **Ternary relationship** | Junction table with the three PKs | \`Supply(SupplierId, PartId, ProjectId, Qty)\` |
+
+**Why 1:M puts the FK on the many side.** One customer has many orders; each order has exactly one customer. Storing \`CustId\` in \`Order\` repeats one value per order, which is correct. Storing order IDs inside \`Customer\` would need a repeating group, which is not allowed in the relational model.
+
+**Why M:N needs a junction table.** Neither side can hold a single FK, because each row would need many values. The junction table holds one row per pairing, and its composite key is usually the pair of FKs.
+
+## 10. Participation and cardinality notation
+
+**Cardinality** answers "how many?"; **participation** answers "must every instance take part?".
+
+- **Total participation** (double line) — every instance of the entity must participate. Every order must belong to a customer.
+- **Partial participation** (single line) — participation is optional. Not every employee manages a department.
+
+Min-max notation makes it precise: \`(min, max)\` on each side.
+
+| Notation | Meaning |
+|---|---|
+| \`(0, N)\` | Optional, many |
+| \`(1, 1)\` | Exactly one, mandatory |
+| \`(1, N)\` | At least one, many |
+| \`(0, 1)\` | Optional, at most one |
+
+Crow's-foot notation encodes the same facts with symbols: a circle means zero (optional), a bar means one (mandatory), and three prongs mean many. Read the symbol **next to the entity** as "how many of that entity participate".
+
+## 11. Worked mapping: shop database
+
+Given:
+
+~~~text
+Customer(CustId, Name)
+Order(OrderId, Date, CustId)          -- 1:M from Customer
+Product(ProdId, Title, Price)
+OrderLine(OrderId, ProdId, Qty)       -- M:N between Order and Product
+~~~
+
+- \`Order.CustId\` is a **foreign key** to \`Customer.CustId\`: one customer, many orders.
+- \`OrderLine\` is the **junction table** for the M:N relationship: one order contains many products, one product appears in many orders.
+- \`OrderLine\`'s primary key is the **composite** \`(OrderId, ProdId)\`; \`Qty\` is a non-key attribute describing that pairing.
+- A derived attribute \`LineTotal = Qty × Price\` is **not stored** in \`OrderLine\`; it is computed in a query.
+
+Check the result against the integrity rules: every PK is non-null (entity integrity), every FK value exists in its parent table (referential integrity), and \`Qty > 0\` is a domain rule.
+
+## 12. Choosing a primary key
+
+A good primary key is:
+
+- **Unique** — no two rows share it.
+- **Not null** — it must always exist.
+- **Stable** — it should not change after insertion (a phone number or an address is a bad key).
+- **Minimal** — as few attributes as possible.
+- **Simple** — preferably one numeric column.
+
+A **natural key** comes from the business data (ISBN, national ID). A **surrogate key** is generated by the system (\`AUTO_INCREMENT\`, sequence, UUID). Surrogates are stable and compact, but they carry no business meaning; natural keys are meaningful but can change. Many designs keep a surrogate PK plus a \`UNIQUE\` constraint on the natural key — best of both.
+
+## 13. Exam traps
+
+- A **weak entity** needs the owner's PK; its own partial key is not enough.
+- A **multivalued attribute becomes its own table**, never a repeating group inside a column.
+- A **derived attribute is not stored** in the mapped schema.
+- **1:M** puts the FK on the many side; **M:N** always needs a junction table.
+- **Cardinality ≠ participation.** Cardinality is the maximum; participation is whether the minimum is 0 or 1.
+- A **foreign key may be null** only when the relationship is optional; a **primary key can never be null**.
+- A **candidate key** is any minimal unique key; the **primary key** is the one chosen from them.
 
 ## Exam focus
 
@@ -839,6 +978,79 @@ Enrollment(StudentID, CourseID, Grade)  -- composite PK
 - The associative relation has a **foreign key to each participating entity**.
 - Its primary key is usually the combination of those foreign keys.
 
+## 9. A complete mapping walk-through
+
+Map this ERD: \`Department\` (strong), \`Employee\` (strong, works for one department, may manage at most one department), \`Project\` (strong), \`WorksOn\` (M:N between Employee and Project with \`Hours\`), \`Dependent\` (weak on Employee, partial key \`Name\`).
+
+| Step | Rule applied | Schema produced |
+|---|---|---|
+| 1 | Strong entity → table | \`Department(DeptId, Name)\` |
+| 2 | Strong entity + 1:M FK on the many side | \`Employee(EmpId, Name, Salary, DeptId)\` |
+| 3 | Strong entity + recursive 1:1 (manages) | \`Employee(…, ManagerOfDeptId)\` with \`UNIQUE\` |
+| 4 | Strong entity → table | \`Project(ProjId, Title, Budget)\` |
+| 5 | M:N → junction table | \`WorksOn(EmpId, ProjId, Hours)\` |
+| 6 | Weak entity → owner PK + partial key | \`Dependent(EmpId, DepName, Relation)\` |
+
+Final schema:
+
+~~~text
+Department(DeptId PK, Name)
+Employee(EmpId PK, Name, Salary, DeptId FK→Department,
+         ManagerOfDeptId FK→Department UNIQUE)
+Project(ProjId PK, Title, Budget)
+WorksOn(EmpId PK FK→Employee, ProjId PK FK→Project, Hours)
+Dependent(EmpId PK FK→Employee, DepName PK, Relation)
+~~~
+
+Three details decide the marks:
+
+- The **1:M** from Department to Employee puts \`DeptId\` in \`Employee\`, not a list of employees in \`Department\`.
+- The **1:1** "manages" relationship needs a \`UNIQUE\` foreign key; without \`UNIQUE\`, many employees could manage the same department.
+- \`Dependent\`'s primary key is **\`(EmpId, DepName)\`**; two different employees may each have a dependent called "Ali", so \`DepName\` alone is not unique.
+
+## 10. Turning participation and cardinality into SQL constraints
+
+The ERD's optional/mandatory information survives the mapping:
+
+| ER fact | SQL translation |
+|---|---|
+| Attribute is mandatory | \`NOT NULL\` |
+| Attribute is optional | no \`NOT NULL\` |
+| 1:1 relationship | \`FOREIGN KEY … UNIQUE\` (plus \`NOT NULL\` if total) |
+| 1:M relationship | \`FOREIGN KEY\` on the many side |
+| M:N relationship | separate table with a composite \`PRIMARY KEY\` |
+| Total participation on the many side | \`NOT NULL\` on the FK column |
+| Domain value list | \`CHECK (col IN (…))\` or a lookup table |
+| Derived attribute | not mapped; computed in a view or query |
+
+Referential actions decide what happens when the parent row is deleted or its key changes:
+
+- **RESTRICT / NO ACTION** — reject the delete while children exist (safest default).
+- **CASCADE** — delete or update the children automatically.
+- **SET NULL** — set the child FK to null (the column must allow null).
+- **SET DEFAULT** — set the child FK to its default value.
+
+CASCADE is convenient but dangerous: deleting one department could silently delete every employee in it.
+
+## 11. Common mapping mistakes
+
+| Mistake | Why it is wrong | Fix |
+|---|---|---|
+| Putting both PKs of an M:N into one entity table | A column cannot hold a list | Create the junction table |
+| Forgetting \`UNIQUE\` on a 1:1 FK | Turns the relationship into 1:M | Add \`UNIQUE\` |
+| Using only the partial key for a weak entity | \`Name\` is not unique across owners | Composite PK with owner PK |
+| Mapping a derived attribute | It duplicates data and can go stale | Compute it |
+| Forgetting the FK on the many side | Relationship is lost | Add FK + constraint |
+| Making every FK \`NOT NULL\` | Optional relationships would reject valid rows | Add \`NOT NULL\` only for total participation |
+
+## 12. Exam traps
+
+- The number of tables after mapping is **not** the number of entities: every M:N, multivalued attribute and weak entity can add a table.
+- **1:1** does **not** mean "one table"; it means one row on each side, enforced by \`UNIQUE\`.
+- A **composite primary key** is not the same as a **composite attribute**. The first is a key made of several columns; the second is an attribute made of several parts.
+- An **associative entity** with its own identifier may use that identifier as PK, but the two FKs must still be present and usually \`UNIQUE\` together.
+- **Recursive M:N** needs an associative table whose two FKs both reference the same table.
+
 ## Exam focus
 
 - The rules are mechanical — memorise the **side** on which the foreign key lands.
@@ -1155,6 +1367,116 @@ DROP DATABASE myDB;
 - **COUNT(*)** returns the number of rows.
 - **IN** compares a value to a specified list of values.
 - **BETWEEN** checks a range.
+
+## 8. Data types and their trade-offs
+
+| Type family | Stores | Typical use | Watch out |
+|---|---|---|---|
+| \`INT\`, \`SMALLINT\`, \`BIGINT\` | Whole numbers | IDs, counts, quantities | Range differs by size; overflow is an error |
+| \`DECIMAL(p, s)\` / \`NUMERIC\` | Exact fixed-point | Money, marks, measurements | Slower than binary floats but exact |
+| \`FLOAT\` / \`REAL\` / \`DOUBLE\` | Approximate binary floating point | Scientific values | \`0.1 + 0.2\` is not exactly \`0.3\` |
+| \`CHAR(n)\` | Fixed-length text, space-padded | Codes of constant length (\`'M'\`, \`'EG'\`) | Wastes space when values are shorter |
+| \`VARCHAR(n)\` | Variable-length text | Names, addresses, emails | Stores only what is used plus a length |
+| \`DATE\`, \`TIME\`, \`TIMESTAMP\` | Calendar and clock values | Birth dates, order times | Formats differ between DBMSs |
+| \`BOOLEAN\` | TRUE / FALSE / NULL | Flags | Some DBMSs use a 1-character \`CHAR(1)\` |
+| \`BLOB\` / \`CLOB\` | Binary / character large objects | Images, documents | Slow to scan; usually stored outside the row |
+
+**The money rule:** never store currency in \`FLOAT\`. Binary floating point cannot represent most decimal fractions exactly, so totals drift by cents. Use \`DECIMAL(10,2)\`.
+
+**The sizing rule:** pick the smallest type that safely fits the domain, then enforce the range with \`CHECK\`. A \`SMALLINT\` salary may overflow; a \`VARCHAR(4000)\` email wastes memory in some engines.
+
+## 9. Constraints in depth
+
+A constraint can be written **inline** (after the column) or as a **table constraint** (at the end, named):
+
+~~~sql
+CREATE TABLE Orders (
+  OrderId   INT PRIMARY KEY,
+  CustId    INT NOT NULL,
+  OrderDate DATE DEFAULT CURRENT_DATE,
+  Total     DECIMAL(10,2) CHECK (Total >= 0),
+  CONSTRAINT fk_orders_customer FOREIGN KEY (CustId)
+    REFERENCES Customer(CustId) ON DELETE RESTRICT
+);
+~~~
+
+| Constraint | Key facts |
+|---|---|
+| **PRIMARY KEY** | One per table; implies \`UNIQUE\` **and** \`NOT NULL\`; creates an index |
+| **UNIQUE** | Many per table; allows nulls (how many depends on the DBMS) |
+| **FOREIGN KEY** | Columns must match the referenced key in type/domain; may be self-referencing |
+| **CHECK** | Evaluated per row; cannot look at other rows or run a subquery in standard SQL |
+| **NOT NULL** | Column-level only; cannot be written as a table constraint |
+| **DEFAULT** | Applied only when the column is **omitted**, not when you explicitly write \`NULL\` |
+
+**Named constraints matter.** \`CONSTRAINT fk_orders_customer\` lets you drop or disable the constraint later by name. Without a name, the DBMS invents one that differs between systems.
+
+**Deferred constraints.** Some DBMSs allow a constraint to be checked at the end of the transaction (\`DEFERRABLE INITIALLY DEFERRED\`) instead of after every statement. That helps when a transaction must temporarily break a rule, for example renumbering keys.
+
+## 10. Worked DDL script
+
+Create the parent first, then the child, because the foreign key needs its target to exist:
+
+~~~sql
+CREATE DATABASE Shop;
+USE Shop;
+
+CREATE TABLE Customer (
+  CustId   INT PRIMARY KEY,
+  Name     VARCHAR(60) NOT NULL,
+  Email    VARCHAR(120) UNIQUE,
+  City     VARCHAR(40) DEFAULT 'Cairo'
+);
+
+CREATE TABLE Orders (
+  OrderId   INT PRIMARY KEY,
+  CustId    INT NOT NULL,
+  OrderDate DATE NOT NULL,
+  Total     DECIMAL(10,2) CHECK (Total >= 0),
+  CONSTRAINT fk_orders_customer
+    FOREIGN KEY (CustId) REFERENCES Customer(CustId)
+);
+~~~
+
+Now add a column, then a constraint, then remove them:
+
+~~~sql
+ALTER TABLE Customer ADD Phone VARCHAR(20);
+ALTER TABLE Customer ADD CONSTRAINT uq_customer_phone UNIQUE (Phone);
+ALTER TABLE Customer DROP CONSTRAINT uq_customer_phone;
+ALTER TABLE Customer DROP COLUMN Phone;
+~~~
+
+Dropping must follow the **reverse dependency order**: delete \`Orders\` before \`Customer\`, otherwise the foreign key blocks the drop.
+
+~~~sql
+DROP TABLE Orders;
+DROP TABLE Customer;
+DROP DATABASE Shop;
+~~~
+
+\`ALTER TABLE\` changes the schema **in place** and keeps existing rows (new columns are null or take their default). \`DROP\` removes the object; \`TRUNCATE\` removes every row but keeps the object.
+
+## 11. DELETE vs TRUNCATE vs DROP
+
+| Command | Removes | Keeps table structure? | Can use WHERE? | Rollback? | Speed |
+|---|---|---|---|---|---|
+| \`DELETE FROM t\` | Some or all rows | Yes | **Yes** | Usually yes (logged) | Slow on large tables |
+| \`TRUNCATE TABLE t\` | **All** rows | Yes | No | Varies; often minimal logging | Fast |
+| \`DROP TABLE t\` | Rows **and** structure | **No** | No | Varies | Fast |
+
+\`DELETE\` fires row triggers and checks each row; \`TRUNCATE\` deallocates pages and resets identity counters in many systems. \`DROP\` also removes indexes, constraints and privileges attached to the table.
+
+## 12. Exam traps
+
+- **DDL is not DML.** \`CREATE\`, \`ALTER\`, \`DROP\`, \`TRUNCATE\` are DDL; \`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\` are DML.
+- **PRIMARY KEY = UNIQUE + NOT NULL**, but \`UNIQUE\` alone allows nulls.
+- A table can have **only one primary key**, but several \`UNIQUE\` constraints.
+- **\`DELETE\` can have a \`WHERE\`; \`TRUNCATE\` cannot.**
+- The **parent table must exist before** the child's foreign key is created.
+- **\`DROP\` removes the structure; \`DELETE\` does not.**
+- A \`CHECK\` constraint cannot enforce a rule that needs another row (use a trigger or a foreign key).
+- \`DEFAULT\` does not replace an explicit \`NULL\`.
 
 ## Exam focus
 

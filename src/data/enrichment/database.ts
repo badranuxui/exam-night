@@ -85,6 +85,67 @@ export const databaseExtras: Record<string, ChapterExtra> = {
 - تطوير وإدارة واختبار خطط الـ backup والـ recovery.
 - التخطيط للسعة والعمل مع IT project managers وdatabase programmers وweb developers.
 
+## 8. مين اللي بيستخدم قاعدة البيانات؟
+
+| الدور | المسؤولية |
+|---|---|
+| **End user** | بيشغّل التطبيقات والاستعلامات؛ مش بيكتب schemas |
+| **Application programmer** | بيبني برامج بتتصل بالـ DBMS عن طريق SQL أو API |
+| **Database designer** | بيحدد البيانات ويختار الـ entities والعلاقات ويطلع الـ schemas |
+| **DBA** | بيشغّل النظام: security وtuning وbackup وrecovery وcapacity |
+| **DBMS نفسه** | بيفرض القيود ويضبط الـ concurrency ويعمل recovery |
+
+في منظمة صغيرة شخص واحد ممكن يلعب كذا دور، لكن الامتحان غالبًا بيطلب منك تربط الدور بالمهمة. "مين اللي بيقرر الـ indexes؟" → الـ DBA في الـ physical design. "مين اللي بيكتب الـ conceptual schema؟" → الـ designer.
+
+## 9. عائلات لغات الـ DBMS الأربعة
+
+| اللغة | الغرض | أوامر نموذجية | بتغيّر إيه؟ |
+|---|---|---|---|
+| **DDL** (Data Definition Language) | تعريف الـ schema وتعديله | \`CREATE\`, \`ALTER\`, \`DROP\`, \`TRUNCATE\` | الهيكل المتخزن في الـ data dictionary |
+| **DML** (Data Manipulation Language) | قراءة البيانات وتغييرها | \`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\` | الصفوف، مش الـ schema |
+| **DCL** (Data Control Language) | التحكم في الصلاحيات | \`GRANT\`, \`REVOKE\` | مين يقدر يعمل إيه |
+| **TCL** (Transaction Control Language) | التحكم في حدود الـ transaction | \`COMMIT\`, \`ROLLBACK\`, \`SAVEPOINT\` | هل التغييرات بتبقى دائمة |
+
+**Procedural مقابل non-procedural DML.** الـ **procedural** DML بيقول *إزاي* تجيب البيانات (تنقّل record بـ record). والـ **non-procedural (declarative)** بيقول *إيه* البيانات المطلوبة ويسيب الـ DBMS يلاقيها. الـ \`SELECT\` في SQL declarative: أنت بتوصف النتيجة، والـ optimizer بيختار مسار الوصول.
+
+أوامر الـ DDL بتغيّر الـ schema وعادةً بتتعمل لها **auto-commit** — في معظم أنظمة الـ DBMS مش ممكن تعمل لها rollback زي الـ DML العادي. ده فخ True/False محبوب.
+
+## 10. معمارية الـ Three-Schema والـ Data Independence
+
+الـ DBMS بيفصل تلات مستويات للوصف:
+
+| المستوى | اسمه التاني | بيوصف إيه | مثال |
+|---|---|---|---|
+| **External** | View level | كل مجموعة مستخدمين مسموح لها تشوف إيه | view بتاع الموظف: \`StudentName, Course, Grade\` |
+| **Conceptual** | Logical level | هيكل قاعدة البيانات كلها: جداول وخصائص وقيود | \`Student(Id, Name, Phone, DeptId)\` |
+| **Internal** | Physical level | طريقة تخزين البيانات: ملفات وصفحات وindexes وcompression | B+ tree index على \`Student.Id\` |
+
+الـ mappings بتربط المستويات: external↔conceptual وconceptual↔internal. وعن طريقها بييجي نوعا الاستقلال:
+
+- **Logical data independence** — تغيير الـ conceptual schema (تضيف عمود، تقسّم جدول) من غير ما تغيّر الـ external views أو التطبيقات الموجودة.
+- **Physical data independence** — تغيير الـ internal schema (تضيف index، تنقل ملف) من غير ما تغيّر الـ conceptual schema.
+
+الـ logical independence **أصعب** من الـ physical، لأن إضافة أو تقسيم attributes ممكن فعلاً تغيّر اللي الـ view لازم ترجعه. أي سؤال بيقول "physical independence معناها تغيير الـ conceptual schema" يبقى غلط.
+
+## 11. بيحصل إيه لما الاستعلام يشتغل؟
+
+1. **Parser and validator** — بيتأكد من الـ syntax ومن إن الجداول والأعمدة المذكورة موجودة في الـ data dictionary.
+2. **Optimizer** — بيعيد كتابة الاستعلام ويختار خطة وصول (أنهي index، أنهي join order، أنهي join algorithm) باستخدام **statistics** متخزنة في الـ catalog.
+3. **Execution engine** — بينفّذ الخطة المختارة.
+4. **Storage manager** — بيقرأ الصفحات من خلال الـ **buffer pool** بالتعاون مع نظام التشغيل والقرص.
+
+السلسلة دي بتفسّر حقيقتين في الامتحان: الـ index ممكن يحوّل full table scan لـ direct lookup، ونفس نص الـ SQL ممكن يشتغل بسرعات مختلفة جدًا حسب الـ statistics واختيار الخطة. الـ optimizer — مش المبرمج — هو اللي بيقرر مسار الوصول الفيزيائي في لغة declarative.
+
+## 12. فخاخ الامتحان
+
+- **Database ≠ DBMS.** الـ database هي البيانات المنظمة؛ والـ DBMS هو البرنامج.
+- الـ DBMS **مش بيشيل التكرار تلقائيًا**؛ التصميم الجيد والـ normalization هما اللي بيعملوا كده. هو بيساعد في التحكم فيه.
+- **Data independence ≠ data integrity.** الاستقلال عن تغييرات الـ schema؛ والـ integrity عن صحة القيم.
+- **DDL بتغيّر الـ schema؛ DML بتغيّر الصفوف.** \`DELETE\` بتشيل صفوف؛ \`DROP\` بتشيل الجدول نفسه.
+- الـ **view** استعلام متخزن على الـ external level، مش نسخة تانية من البيانات.
+- أنظمة الملفات بتقفل الملف كله؛ والـ DBMS يقدر يقفل على مستوى الصف، وعشان كده الـ concurrency بيتحسن.
+- الـ **data dictionary بيخزن metadata**، مش بيانات المستخدم التجارية.
+
 ## Exam focus
 
 - اقدر **تفرّق بين data وinformation وdatabase وDBMS** كل واحد في جملة.
@@ -228,6 +289,84 @@ Order(OrderID, CustID, OrderDate)
 | **Logical ERD** | تفاصيل أكتر؛ بيضيف operational وtransactional entities | تحسين التصميم |
 | **Physical ERD** | المخطط الفعلي: columns وأنواع البيانات والـ cardinality والـ PK والـ FK | التنفيذ |
 
+## 9. تحويل الـ ERD إلى relation schemas
+
+التحويل ميكانيكي. طبّق القواعد دي بالترتيب:
+
+| عنصر الـ ER | قاعدة التحويل | الناتج |
+|---|---|---|
+| **Strong entity** | جدول واحد؛ الـ simple attributes تبقى columns | \`Student(Id, Name, Phone)\` |
+| **Composite attribute** | فكّكه لأجزائه البسيطة | \`Name\` → \`FirstName, LastName\` |
+| **Multivalued attribute** | جدول منفصل فيه PK بتاع الـ owner + القيمة | \`StudentPhone(StudentId, Phone)\` |
+| **Derived attribute** | اتركه؛ احسبه وقت الحاجة | \`Age\` مش بيتخزن |
+| **Weak entity** | جدول فيه PK بتاع الـ owner + partial key كـ composite PK | \`Dependent(EmpId, Name)\` |
+| **1:1 relationship** | حط الـ FK في الجانب اللي عنده total participation (أو أي جانب) | \`Employee(EmpId, …, ParkingId)\` |
+| **1:M relationship** | حط الـ FK في جانب الـ **many** | \`Order(OrderId, CustId, …)\` |
+| **M:N relationship** | اعمل **junction (associative) table** فيه الـ PKs الاتنين | \`Enroll(StudentId, CourseId, Grade)\` |
+| **Ternary relationship** | junction table فيه الـ PKs التلاتة | \`Supply(SupplierId, PartId, ProjectId, Qty)\` |
+
+**ليه الـ 1:M بيحط الـ FK في جانب الـ many؟** عميل واحد له أوردرات كتير؛ وكل أوردر له عميل واحد بالظبط. تخزين \`CustId\` في \`Order\` بيكرر قيمة واحدة لكل أوردر، وده صح. أما تخزين IDs الأوردرات جوه \`Customer\` فهيحتاج repeating group، وده مرفوض في النموذج العلاقي.
+
+**ليه الـ M:N محتاج junction table؟** مفيش جانب يقدر يشيل FK واحد، لأن كل صف محتاج قيم كتير. الـ junction table بتخزن صف لكل اقتران، ومفتاحها المركب عادةً هو الـ pair من الـ FKs.
+
+## 10. Participation والـ Cardinality notation
+
+**Cardinality** بتجاوب "كام؟"؛ و**participation** بتجاوب "هل كل instance لازم تشارك؟".
+
+- **Total participation** (خطين) — كل instance من الـ entity لازم تشارك. كل أوردر لازم يتبع عميل.
+- **Partial participation** (خط واحد) — المشاركة اختيارية. مش كل موظف بيدير قسم.
+
+صيغة min-max بتدّي دقة: \`(min, max)\` على كل جانب.
+
+| الصيغة | المعنى |
+|---|---|
+| \`(0, N)\` | اختياري ومتعدد |
+| \`(1, 1)\` | واحد بالظبط وإجباري |
+| \`(1, N)\` | واحد على الأقل ومتعدد |
+| \`(0, 1)\` | اختياري وعلى الأكثر واحد |
+
+صيغة الـ Crow's-foot بتشفر نفس الحقائق برموز: دايرة معناها صفر (اختياري)، وشرطة معناها واحد (إجباري)، وتلات شعب معناها متعدد. اقرأ الرمز **اللي جنب الـ entity** على أنه "كام من الـ entity دي بيشارك".
+
+## 11. تحويل محلول: قاعدة بيانات متجر
+
+المعطى:
+
+~~~text
+Customer(CustId, Name)
+Order(OrderId, Date, CustId)          -- 1:M from Customer
+Product(ProdId, Title, Price)
+OrderLine(OrderId, ProdId, Qty)       -- M:N between Order and Product
+~~~
+
+- \`Order.CustId\` هو **foreign key** للـ \`Customer.CustId\`: عميل واحد وأوردرات كتير.
+- \`OrderLine\` هي الـ **junction table** لعلاقة الـ M:N: أوردر واحد فيه منتجات كتير، ومنتج واحد بيظهر في أوردرات كتير.
+- الـ primary key بتاع \`OrderLine\` هو الـ **composite** \`(OrderId, ProdId)\`؛ و\`Qty\` attribute غير مفتاحي بيوصف الاقتران ده.
+- الـ derived attribute \`LineTotal = Qty × Price\` **مش بيتخزن** في \`OrderLine\`؛ بيتحسب في الاستعلام.
+
+راجع الناتج على قواعد التكامل: كل PK مش null (entity integrity)، وكل FK موجود في الجدول الأب (referential integrity)، و\`Qty > 0\` قاعدة domain.
+
+## 12. اختيار الـ Primary Key
+
+الـ primary key الجيد يكون:
+
+- **Unique** — مفيش صفين بيتشاركوه.
+- **Not null** — لازم يكون موجود دايمًا.
+- **Stable** — مايتغيرش بعد الإدخال (رقم تليفون أو عنوان مفتاح سيئ).
+- **Minimal** — أقل عدد attributes ممكن.
+- **Simple** — يفضل عمود رقمي واحد.
+
+الـ **natural key** بييجي من بيانات العمل (ISBN، الرقم القومي). والـ **surrogate key** بيتولد من النظام (\`AUTO_INCREMENT\` أو sequence أو UUID). الـ surrogate مستقر ومختصر لكن ملهوش معنى تجاري؛ والـ natural له معنى لكن ممكن يتغير. تصميمات كتير بتحتفظ بـ surrogate PK مع \`UNIQUE\` constraint على الـ natural key — أحسن الاتنين.
+
+## 13. فخاخ الامتحان
+
+- الـ **weak entity** محتاج PK بتاع الـ owner؛ الـ partial key بتاعه لوحده مش كفاية.
+- الـ **multivalued attribute بيبقى جدول لوحده**، مش repeating group جوه عمود.
+- الـ **derived attribute مش بيتخزن** في الـ schema المحوّل.
+- **1:M** بيحط الـ FK في جانب الـ many؛ و**M:N** دايمًا محتاج junction table.
+- **Cardinality ≠ participation.** الـ cardinality هي الحد الأقصى؛ والـ participation بتحدد هل الحد الأدنى 0 ولا 1.
+- الـ **foreign key ممكن يكون null** بس لما العلاقة اختيارية؛ والـ **primary key عمره ما يكون null**.
+- الـ **candidate key** هو أي مفتاح فريد minimal؛ والـ **primary key** هو اللي بيتم اختياره منهم.
+
 ## Exam focus
 
 - احفظ **مراحل التصميم الأربعة بترتيبها** وإيه اللي بتنتجه كل مرحلة.
@@ -363,6 +502,79 @@ Enrollment(StudentID, CourseID, Grade)  -- composite PK
 - relation واحد للـ **associative entity**.
 - الـ associative relation فيه **foreign key لكل entity مشاركة**.
 - الـ primary key بتاعه عادةً دمج الـ foreign keys دي.
+
+## 9. تحويل كامل خطوة بخطوة
+
+حوّل الـ ERD ده: \`Department\` (strong)، \`Employee\` (strong، بيشتغل في قسم واحد، وممكن يدير قسم واحد على الأكثر)، \`Project\` (strong)، \`WorksOn\` (M:N بين Employee وProject وفيه \`Hours\`)، \`Dependent\` (weak على Employee، والـ partial key بتاعه \`Name\`).
+
+| الخطوة | القاعدة المطبقة | الـ Schema الناتج |
+|---|---|---|
+| 1 | Strong entity → table | \`Department(DeptId, Name)\` |
+| 2 | Strong entity + 1:M والـ FK على جانب الـ many | \`Employee(EmpId, Name, Salary, DeptId)\` |
+| 3 | Strong entity + recursive 1:1 (manages) | \`Employee(…, ManagerOfDeptId)\` مع \`UNIQUE\` |
+| 4 | Strong entity → table | \`Project(ProjId, Title, Budget)\` |
+| 5 | M:N → junction table | \`WorksOn(EmpId, ProjId, Hours)\` |
+| 6 | Weak entity → owner PK + partial key | \`Dependent(EmpId, DepName, Relation)\` |
+
+الـ schema النهائي:
+
+~~~text
+Department(DeptId PK, Name)
+Employee(EmpId PK, Name, Salary, DeptId FK→Department,
+         ManagerOfDeptId FK→Department UNIQUE)
+Project(ProjId PK, Title, Budget)
+WorksOn(EmpId PK FK→Employee, ProjId PK FK→Project, Hours)
+Dependent(EmpId PK FK→Employee, DepName PK, Relation)
+~~~
+
+تلات تفاصيل هي اللي بتقرر الدرجة:
+
+- علاقة الـ **1:M** بين Department وEmployee بتحط \`DeptId\` في \`Employee\`، مش لستة موظفين في \`Department\`.
+- علاقة الـ **1:1** "manages" محتاجة \`UNIQUE\` على الـ foreign key؛ من غير \`UNIQUE\` ممكن كذا موظف يديروا نفس القسم.
+- الـ primary key بتاع \`Dependent\` هو **\`(EmpId, DepName)\`**؛ ممكن موظفين مختلفين لكل واحد منهم dependent اسمه "Ali"، فـ \`DepName\` لوحده مش فريد.
+
+## 10. تحويل participation وcardinality إلى قيود SQL
+
+معلومات الـ optional/mandatory في الـ ERD بتفضل موجودة بعد التحويل:
+
+| حقيقة الـ ER | الترجمة لـ SQL |
+|---|---|
+| Attribute إجباري | \`NOT NULL\` |
+| Attribute اختياري | بدون \`NOT NULL\` |
+| علاقة 1:1 | \`FOREIGN KEY … UNIQUE\` (و\`NOT NULL\` لو total) |
+| علاقة 1:M | \`FOREIGN KEY\` على جانب الـ many |
+| علاقة M:N | جدول منفصل فيه \`PRIMARY KEY\` مركب |
+| Total participation على جانب الـ many | \`NOT NULL\` على عمود الـ FK |
+| قائمة قيم domain | \`CHECK (col IN (…))\` أو lookup table |
+| Derived attribute | مش بيتحول؛ بيتحسب في view أو query |
+
+الـ referential actions بتقرر هيحصل إيه لما صف الأب يتحذف أو مفتاحه يتغير:
+
+- **RESTRICT / NO ACTION** — ارفض الحذف طالما فيه أطفال (الافتراضي الأأمن).
+- **CASCADE** — احذف أو عدّل الأطفال تلقائيًا.
+- **SET NULL** — خلي FK الطفل null (العمود لازم يسمح بـ null).
+- **SET DEFAULT** — خلي FK الطفل قيمته الافتراضية.
+
+الـ CASCADE مريح لكنه خطر: حذف قسم واحد ممكن يمسح كل الموظفين اللي فيه من غير ما تحس.
+
+## 11. أخطاء التحويل الشائعة
+
+| الغلطة | ليه غلط | التصحيح |
+|---|---|---|
+| تحط الـ PKs الاتنين لعلاقة M:N في جدول entity واحد | العمود مش بيشيل list | اعمل الـ junction table |
+| تنسى \`UNIQUE\` على FK في 1:1 | العلاقة تتحول 1:M | ضيف \`UNIQUE\` |
+| تستخدم الـ partial key بس لـ weak entity | \`Name\` مش فريد عبر الـ owners | composite PK مع owner PK |
+| تحوّل derived attribute | بيكرر البيانات وممكن يقدم (stale) | احسبه |
+| تنسى الـ FK على جانب الـ many | العلاقة بتضيع | ضيف FK + constraint |
+| تخلي كل FK \`NOT NULL\` | العلاقات الاختيارية هترفض صفوف صحيحة | \`NOT NULL\` للـ total participation بس |
+
+## 12. فخاخ الامتحان
+
+- عدد الجداول بعد التحويل **مش** عدد الـ entities: كل M:N وmultivalued attribute وweak entity ممكن يضيفوا جدول.
+- **1:1** **مش** معناها "جدول واحد"؛ معناها صف واحد على كل جانب، وبتتفرض بـ \`UNIQUE\`.
+- الـ **composite primary key** مش زي الـ **composite attribute**. الأول مفتاح من كذا عمود؛ والتاني attribute من كذا جزء.
+- الـ **associative entity** اللي لها identifier خاص ممكن تستخدمه كـ PK، لكن الـ FKs الاتنين لازم يفضلوا موجودين وعادةً \`UNIQUE\` مع بعض.
+- الـ **recursive M:N** محتاج associative table فيها FKين الاتنين بيشاوروا على نفس الجدول.
 
 ## Exam focus
 
@@ -558,6 +770,116 @@ DROP DATABASE myDB;
 - \`COUNT(*)\` بترجع عدد الصفوف.
 - **IN** بتقارن قيمة بقائمة قيم محددة.
 - **BETWEEN** بتفحص نطاق.
+
+## 8. أنواع البيانات ومقايضاتها
+
+| عائلة النوع | بتخزن | الاستخدام | خد بالك |
+|---|---|---|---|
+| \`INT\`, \`SMALLINT\`, \`BIGINT\` | أعداد صحيحة | IDs وcounts وquantities | المدى بيختلف بالحجم؛ والـ overflow خطأ |
+| \`DECIMAL(p, s)\` / \`NUMERIC\` | fixed-point دقيق | الفلوس والدرجات والقياسات | أبطأ من binary floats لكنه دقيق |
+| \`FLOAT\` / \`REAL\` / \`DOUBLE\` | floating point تقريبي | القيم العلمية | \`0.1 + 0.2\` مش بالظبط \`0.3\` |
+| \`CHAR(n)\` | نص ثابت الطول مع padding بمسافات | أكواد ثابتة الطول (\`'M'\`, \`'EG'\`) | بيهدر مساحة لما القيمة أقصر |
+| \`VARCHAR(n)\` | نص متغير الطول | الأسماء والعناوين والإيميلات | بيخزن المستخدم بس + الطول |
+| \`DATE\`, \`TIME\`, \`TIMESTAMP\` | تواريخ وأوقات | تواريخ الميلاد وأوقات الأوردر | الصيغ بتختلف بين الأنظمة |
+| \`BOOLEAN\` | TRUE / FALSE / NULL | Flags | بعض الأنظمة بتستخدم \`CHAR(1)\` |
+| \`BLOB\` / \`CLOB\` | Binary / character large objects | صور ومستندات | بطيء في المسح؛ وعادةً بيتخزن بره الصف |
+
+**قاعدة الفلوس:** ماتخزنش العملة في \`FLOAT\`. الـ binary floating point مش بيمثل معظم الكسور العشرية بدقة، فالمجاميع بتنحرف بالسنتات. استخدم \`DECIMAL(10,2)\`.
+
+**قاعدة الحجم:** اختار أصغر نوع يشيل الـ domain بأمان، وبعدين افرض المدى بـ \`CHECK\`. \`SMALLINT\` للراتب ممكن يعمل overflow؛ و\`VARCHAR(4000)\` للإيميل بيهدر ميموري في بعض المحركات.
+
+## 9. القيود بتفصيل
+
+القيد ممكن يتكتب **inline** (بعد العمود) أو كـ **table constraint** (في الآخر وباسم):
+
+~~~sql
+CREATE TABLE Orders (
+  OrderId   INT PRIMARY KEY,
+  CustId    INT NOT NULL,
+  OrderDate DATE DEFAULT CURRENT_DATE,
+  Total     DECIMAL(10,2) CHECK (Total >= 0),
+  CONSTRAINT fk_orders_customer FOREIGN KEY (CustId)
+    REFERENCES Customer(CustId) ON DELETE RESTRICT
+);
+~~~
+
+| القيد | حقائق مهمة |
+|---|---|
+| **PRIMARY KEY** | واحد لكل جدول؛ بيعني \`UNIQUE\` **و** \`NOT NULL\`؛ وبينشئ index |
+| **UNIQUE** | كذا واحد لكل جدول؛ بيسمح بـ nulls (العدد بيعتمد على النظام) |
+| **FOREIGN KEY** | الأعمدة لازم تطابق المفتاح المرجعي في النوع والـ domain؛ وممكن يشير لنفس الجدول |
+| **CHECK** | بيتقيّم لكل صف؛ ومش بيقدر يبص على صفوف تانية أو يشغّل subquery في SQL القياسية |
+| **NOT NULL** | column-level بس؛ مينفعش يتكتب كـ table constraint |
+| **DEFAULT** | بيتطبق بس لما العمود **يتنسى**، مش لما تكتب \`NULL\` صريحة |
+
+**تسمية القيود مهمة.** \`CONSTRAINT fk_orders_customer\` بتخليك تحذف القيد أو تعطله بعدين بالاسم. من غير اسم، الـ DBMS بيخترع اسم بيختلف بين الأنظمة.
+
+**القيود المؤجلة.** بعض الأنظمة بتسمح بتأجيل فحص القيد لآخر الـ transaction (\`DEFERRABLE INITIALLY DEFERRED\`) بدل ما تفحصه بعد كل statement. ده بيساعد لما الـ transaction لازم تكسر قاعدة مؤقتًا، مثلاً وإنت بتعيد ترقيم المفاتيح.
+
+## 10. سكربت DDL محلول
+
+اعمل الجدول الأب الأول، وبعده الابن، لأن الـ foreign key محتاج هدفه موجود:
+
+~~~sql
+CREATE DATABASE Shop;
+USE Shop;
+
+CREATE TABLE Customer (
+  CustId   INT PRIMARY KEY,
+  Name     VARCHAR(60) NOT NULL,
+  Email    VARCHAR(120) UNIQUE,
+  City     VARCHAR(40) DEFAULT 'Cairo'
+);
+
+CREATE TABLE Orders (
+  OrderId   INT PRIMARY KEY,
+  CustId    INT NOT NULL,
+  OrderDate DATE NOT NULL,
+  Total     DECIMAL(10,2) CHECK (Total >= 0),
+  CONSTRAINT fk_orders_customer
+    FOREIGN KEY (CustId) REFERENCES Customer(CustId)
+);
+~~~
+
+دلوقتي ضيف عمود، وبعده constraint، وبعده اشيلهم:
+
+~~~sql
+ALTER TABLE Customer ADD Phone VARCHAR(20);
+ALTER TABLE Customer ADD CONSTRAINT uq_customer_phone UNIQUE (Phone);
+ALTER TABLE Customer DROP CONSTRAINT uq_customer_phone;
+ALTER TABLE Customer DROP COLUMN Phone;
+~~~
+
+الحذف لازم يمشي في **ترتيب الاعتماد المعاكس**: احذف \`Orders\` قبل \`Customer\`، وإلا الـ foreign key هيمنع الحذف.
+
+~~~sql
+DROP TABLE Orders;
+DROP TABLE Customer;
+DROP DATABASE Shop;
+~~~
+
+\`ALTER TABLE\` بتغيّر الـ schema **في مكانها** وبتحتفظ بالصفوف الموجودة (الأعمدة الجديدة null أو بتاخد الـ default). والـ \`DROP\` بيشيل الكائن؛ والـ \`TRUNCATE\` بيشيل كل الصفوف لكن بيسيب الكائن.
+
+## 11. DELETE مقابل TRUNCATE مقابل DROP
+
+| الأمر | بيشيل إيه | بيسيب هيكل الجدول؟ | ممكن WHERE؟ | Rollback؟ | السرعة |
+|---|---|---|---|---|---|
+| \`DELETE FROM t\` | بعض أو كل الصفوف | أيوه | **أيوه** | عادةً أيوه (logged) | بطيء في الجداول الكبيرة |
+| \`TRUNCATE TABLE t\` | **كل** الصفوف | أيوه | لأ | بيختلف؛ غالبًا minimal logging | سريع |
+| \`DROP TABLE t\` | الصفوف **والهيكل** | **لأ** | لأ | بيختلف | سريع |
+
+الـ \`DELETE\` بيفعّل row triggers وبيفحص كل صف؛ والـ \`TRUNCATE\` بيفك صفحات (deallocates pages) وبيصفّر identity counters في أنظمة كتير. والـ \`DROP\` كمان بيشيل الـ indexes والقيود والصلاحيات المرتبطة بالجدول.
+
+## 12. فخاخ الامتحان
+
+- **DDL مش DML.** \`CREATE\` و\`ALTER\` و\`DROP\` و\`TRUNCATE\` هي DDL؛ و\`SELECT\` و\`INSERT\` و\`UPDATE\` و\`DELETE\` هي DML.
+- **PRIMARY KEY = UNIQUE + NOT NULL**، لكن \`UNIQUE\` لوحده بيسمح بـ nulls.
+- الجدول ممكن يكون له **primary key واحد بس**، لكن كذا \`UNIQUE\` constraint.
+- **\`DELETE\` ممكن يكون معاها \`WHERE\`؛ \`TRUNCATE\` لأ.**
+- **الجدول الأب لازم يكون موجود قبل** إنشاء foreign key للابن.
+- **\`DROP\` بيشيل الهيكل؛ \`DELETE\` لأ.**
+- الـ \`CHECK\` constraint مش بيقدر يفرض قاعدة محتاجة صف تاني (استخدم trigger أو foreign key).
+- الـ \`DEFAULT\` مش بيستبدل \`NULL\` صريحة.
 
 ## Exam focus
 

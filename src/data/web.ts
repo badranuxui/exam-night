@@ -147,6 +147,130 @@ Some elements are **empty** (void) and have no closing tag: br, hr, img, input, 
     <link rel="stylesheet" type="text/css" href="css/style.css">
 
 The **link** element (in the head) creates a relationship between the current document and an external resource — most commonly a stylesheet.
+
+## 9. The HTTP request/response cycle
+
+HTTP is a **request/response** protocol and it is **stateless**: each request is independent, and the server does not remember the previous one by default.
+
+**A request** contains:
+
+- a **method** (verb),
+- a **path** and query string,
+- **headers** (metadata such as \`Host\`, \`User-Agent\`, \`Accept\`),
+- an optional **body** (used by POST/PUT).
+
+**A response** contains:
+
+- a **status code**,
+- **headers** (content type, length, caching),
+- a **body** (the HTML, CSS, JSON, image…).
+
+Common methods:
+
+| Method | Purpose | Safe? | Idempotent? |
+|---|---|---|---|
+| **GET** | Retrieve a resource | yes | yes |
+| **HEAD** | Same as GET but headers only | yes | yes |
+| **POST** | Submit data, create a resource | no | **no** |
+| **PUT** | Replace a resource entirely | no | yes |
+| **PATCH** | Partially update a resource | no | no (not guaranteed) |
+| **DELETE** | Remove a resource | no | yes |
+
+**Safe** means "does not change server state". **Idempotent** means "sending it twice has the same effect as once". Repeating a GET or DELETE is harmless, but repeating a POST can create two orders — which is why browsers warn before resubmitting a form.
+
+Status code families:
+
+| Range | Meaning | Examples |
+|---|---|---|
+| **1xx** | Informational | 100 Continue |
+| **2xx** | Success | **200 OK**, 201 Created, 204 No Content |
+| **3xx** | Redirection | 301 Moved Permanently, 302 Found, 304 Not Modified |
+| **4xx** | Client error | **404 Not Found**, 400 Bad Request, 401 Unauthorized, 403 Forbidden |
+| **5xx** | Server error | **500 Internal Server Error**, 503 Service Unavailable |
+
+The distinction that matters: **4xx means the request is wrong; 5xx means the server failed**. \`401\` is "not authenticated" (who are you?), \`403\` is "authenticated but not allowed" (I know you, you still can't).
+
+Because HTTP is stateless, logins are kept with **cookies** (small key-value tokens the server sets and the browser sends back), **sessions** on the server, or **tokens** such as JWT.
+
+## 10. DNS resolution, step by step
+
+Typing \`www.example.com\` triggers a lookup that usually takes milliseconds because of caching:
+
+1. **Browser cache** — has this domain been resolved recently?
+2. **OS cache / hosts file** — the operating system checks its own cache (and \`hosts\` can override DNS entirely).
+3. **Recursive resolver** (often the ISP's) — if it does not know, it does the legwork.
+4. **Root server** — replies "ask the \`.com\` TLD server".
+5. **TLD server** — replies "ask example.com's **authoritative** name server".
+6. **Authoritative server** — returns the actual **A record** (IPv4) or **AAAA record** (IPv6).
+7. The resolver **caches** the answer for its **TTL** and returns the IP to the browser.
+
+The browser then opens a **TCP connection** to that IP (port 80 or 443), performs the **TLS handshake** for HTTPS, sends the HTTP request, and receives the response.
+
+Record types worth knowing:
+
+| Record | Meaning |
+|---|---|
+| **A** | domain → IPv4 address |
+| **AAAA** | domain → IPv6 address |
+| **CNAME** | alias to another domain name |
+| **MX** | mail server for the domain |
+| **NS** | authoritative name server |
+| **TXT** | arbitrary text (verification, SPF) |
+
+A **TTL** (time to live) controls how long a cached record stays valid. A short TTL lets you change servers quickly; a long TTL reduces lookup traffic but slows propagation.
+
+## 11. URLs, worked
+
+Dissect \`https://store.example.co.uk:8443/items/list.html?cat=books&page=2#reviews\`:
+
+| Part | Value |
+|---|---|
+| Scheme | \`https\` |
+| Host | \`store.example.co.uk\` |
+| Port | \`8443\` (default 443 omitted normally) |
+| Path | \`/items/list.html\` |
+| Query string | \`cat=books&page=2\` |
+| Fragment | \`#reviews\` |
+
+Points that exams test:
+
+- The **fragment** (\`#reviews\`) is handled by the **browser**; it is **never sent to the server**.
+- The **query string** starts with \`?\`; multiple parameters are separated by \`&\`.
+- **\`co.uk\`** is a two-part public suffix; \`example\` is the registered domain and \`store\` is the subdomain.
+- A **relative** URL \`../img/logo.png\` is resolved against the current document's location; an **absolute** URL contains the scheme and host.
+- Special characters in a query must be **percent-encoded**: a space becomes \`%20\`, \`&\` inside a value becomes \`%26\`.
+
+## 12. From HTML text to a rendered page
+
+The browser does not "run" HTML; it **parses** it into a tree.
+
+1. **Parse** the markup into the **DOM** (Document Object Model) — a tree of element nodes.
+2. **Fetch** external resources: CSS blocks rendering, scripts may block parsing.
+3. **Build the CSSOM** from the stylesheets.
+4. **Combine DOM + CSSOM** into a **render tree** (only visible elements).
+5. **Layout (reflow)** — compute the position and size of each box.
+6. **Paint** — fill pixels.
+7. **Composite** — combine layers on the GPU.
+
+A \`<script>\` without \`defer\` or \`async\` **blocks parsing** while it downloads and executes, because the script might call \`document.write\`. \`defer\` runs scripts in order **after** parsing; \`async\` runs them as soon as they arrive, **out of order**. This is why performance advice says "put scripts at the end of the body or use \`defer\`".
+
+**Semantic HTML** (\`header\`, \`nav\`, \`main\`, \`article\`, \`section\`, \`footer\`) does not change the visual result by itself, but it gives the page **meaning** for screen readers and search engines. A page built from twenty \`<div>\`s can look identical and be far worse for accessibility and SEO.
+
+\`alt\` text is **required for accessibility**: a screen reader reads it, and it displays when the image fails. Purely decorative images should use \`alt=""\` so they are skipped.
+
+## 13. Exam traps
+
+- HTML is a **markup** language, not a programming language — it has no variables, loops or logic.
+- **HTTPS = HTTP + TLS**, port **443**; plain HTTP uses **80**. HTTPS is not a different application-layer protocol in the sense of FTP.
+- DNS maps **names to IP addresses**, not the reverse only; a reverse lookup needs a PTR record.
+- The **fragment** is not sent to the server; the **query string** is.
+- **4xx = client error, 5xx = server error**; \`401 ≠ 403\`.
+- **POST is not idempotent**, so refreshing can duplicate a purchase. GET should never change state.
+- \`<br>\` is a **line break**, not a paragraph; \`<hr>\` is a thematic break, not a decorative line you should use for spacing.
+- \`strong\`/\`em\` are **semantic**; \`b\`/\`i\` are presentational. Prefer the semantic ones.
+- **\`img\` needs \`alt\`**; it is a void element with no closing tag.
+- \`link\` goes in the **head**; \`a\` goes in the **body**. They are different elements.
+- Block elements start on a **new line**; inline elements flow in text.
 `,
       keyTerms: [
         { term: 'Application layer', definition: 'The network layer closest to the user, providing protocols that applications use to exchange data.' },
@@ -523,6 +647,137 @@ Benefits: better **accessibility**, better **SEO**, and clearer code.
 - **dl / dt / dd** — description list, term and definition.
 
 All list items use **li** (except description lists, which use dt and dd).
+
+## 8. Table layout, worked
+
+A table is a grid; \`colspan\` and \`rowspan\` make a cell occupy more than one grid slot. The skill is counting so that **every row has the same number of columns**.
+
+    <table border="1">
+      <caption>Course schedule</caption>
+      <tr>
+        <th rowspan="2">Day</th>
+        <th colspan="3">Morning</th>
+      </tr>
+      <tr>
+        <th>8–10</th><th>10–12</th><th>12–2</th>
+      </tr>
+      <tr>
+        <td>Sat</td><td>Math</td><td>Web</td><td>—</td>
+      </tr>
+      <tr>
+        <td>Sun</td><td>QA</td><td colspan="2">Lab</td>
+      </tr>
+    </table>
+
+Grid check:
+
+| Row | Cells | Slots used |
+|---|---|---|
+| 1 | \`Day\` (rowspan=2) + \`Morning\` (colspan=3) | 1 + 3 = **4** |
+| 2 | three \`th\` | **3** (the Day cell continues from row 1) |
+| 3 | four \`td\` | **4** |
+| 4 | \`Sun\`, \`QA\`, \`Lab\` (colspan=2) | 1 + 1 + 2 = **4** |
+
+So the table has **4 columns**, with row 1's \`Morning\` spanning columns 2–4 and row 2 leaving column 1 occupied by the rowspan.
+
+Why tables are the wrong tool for layout: a table is **semantic tabular data**. Using nested tables to position a page breaks screen-reader navigation, makes responsive design painful, and was replaced by CSS layout. Use tables for data, CSS for layout.
+
+## 9. How a form is submitted, worked
+
+Given:
+
+    <form action="/register" method="post">
+      <input name="user" value="ali">
+      <input type="password" name="pass" value="1234">
+      <input type="checkbox" name="lang" value="en" checked>
+      <input type="checkbox" name="lang" value="ar">
+    </form>
+
+Pressing submit sends a request to \`/register\` with these **name=value** pairs:
+
+    user=ali&pass=1234&lang=en
+
+Two details decide many marks:
+
+- Only controls **with a \`name\`** are submitted. A missing \`name\` means the value is lost.
+- Only **checked** checkboxes/radios are submitted; unchecked ones send nothing at all.
+- For \`<select multiple>\`, several values share the same name.
+- A **submit button**'s value is sent only if that button was used; \`reset\` sends nothing and submits nothing.
+
+The encoding differs by form type:
+
+| Enctype | Use |
+|---|---|
+| \`application/x-www-form-urlencoded\` (default) | text data, spaces become \`+\` or \`%20\` |
+| \`multipart/form-data\` | **required** for file uploads |
+| \`text/plain\` | debugging only, not for real use |
+
+With **GET**, the same pairs go into the URL: \`/register?user=ali&pass=1234&lang=en\`. The password is now visible in history and logs — which is exactly why GET is wrong for credentials.
+
+## 10. Constraint validation, worked
+
+HTML5 can validate before the request leaves the browser:
+
+    <input type="email" name="mail" required>
+    <input type="number" name="age" min="18" max="60" step="1">
+    <input type="text" name="user" minlength="3" maxlength="12" pattern="[A-Za-z]+">
+    <input type="url" name="site">
+    <input type="date" name="dob" min="2000-01-01">
+
+- \`required\` blocks an empty field.
+- \`type="email"\` rejects a malformed address; \`type="url"\` rejects a non-URL.
+- \`min\`/\`max\`/\`step\` restrict numeric and date values.
+- \`pattern\` applies a **regular expression** to the whole value.
+- \`maxlength\` prevents typing beyond the limit; \`minlength\` blocks too-short values on submit.
+
+**Client-side validation is a convenience, never a security control.** Anyone can remove the attributes with developer tools or send a request with \`curl\`. The server must validate everything again — the browser check only improves the user experience.
+
+\`novalidate\` on the form disables this built-in validation; \`formnovalidate\` does it for one submit button.
+
+## 11. Accessible forms
+
+A form that cannot be operated by keyboard or screen reader is broken, not just inconvenient.
+
+- \`<label for="email">Email</label><input id="email">\` — the \`for\` matches the input's \`id\`, so clicking the label focuses the field and the screen reader announces the name.
+- Wrapping the input inside the label also works and needs no \`for\`/\`id\` pair.
+- \`<fieldset>\` + \`<legend>\` group related controls (for example a set of radio buttons) and give the group a name.
+- **Placeholder is not a label**: it disappears when typing and is not reliably announced.
+- Keep a logical **tab order**; do not use \`tabindex\` values greater than 0.
+- Errors should be described in **text**, not by colour alone.
+
+## 12. Media, iframe and canvas
+
+**audio / video** accept multiple \`<source>\` children so the browser can pick a format it supports:
+
+    <video controls width="480" poster="cover.jpg">
+      <source src="clip.mp4" type="video/mp4">
+      <source src="clip.webm" type="video/webm">
+      Your browser does not support video.
+    </video>
+
+- \`controls\` shows the play/pause UI; without it the user sees nothing to click.
+- \`poster\` is the still image shown before playback.
+- Fallback text between the tags appears only if the element is unsupported.
+- \`autoplay\` is often **blocked** by browsers unless the video is muted.
+
+**iframe** embeds another HTML document in a rectangular region. It is used for maps, payment widgets and video embeds. Risks: the embedded page can be slow or malicious, so use \`sandbox\` and \`allow\` to restrict it, and be aware that cross-origin pages cannot be scripted by the parent (same-origin policy).
+
+**canvas** is a **bitmap** drawing surface with no DOM inside it: JavaScript draws pixels, and the result is not accessible or selectable text. **SVG**, by contrast, is vector-based and its shapes are real DOM elements that can be styled and read.
+
+## 13. Exam traps
+
+- **\`colspan\` merges columns (horizontal); \`rowspan\` merges rows (vertical).** Do not swap them.
+- \`cellpadding\` is **inside** the cell; \`cellspacing\` is **between** cells.
+- \`th\` is bold and centred **by default**, but it is not just styling — it marks a **header** for accessibility.
+- Only controls with a **\`name\`** are submitted; unchecked boxes send nothing.
+- **File uploads require \`method="post"\` and \`enctype="multipart/form-data"\`.**
+- **GET puts data in the URL**; POST puts it in the body. GET must not be used for passwords.
+- **\`readonly\` is submitted; \`disabled\` is not.**
+- Radio buttons need the **same \`name\`** to form one group; different names create independent groups.
+- **Client-side validation is not security**; always validate on the server.
+- \`placeholder\` is a hint, **not** a replacement for \`<label>\`.
+- \`<iframe>\` embeds a whole document; \`<canvas>\` is a JS-drawn bitmap with no accessible text.
+- Tables are for **data**, not page layout.
 `,
       keyTerms: [
         { term: 'tr', definition: 'Table row element.' },
@@ -899,6 +1154,126 @@ Total width with content-box:
 
 - Colour formats: named, **hex** (#ff0000), **rgb()**, **rgba()**, **hsl()**.
 - Units: **px** (absolute), **%**, **em** (relative to parent font), **rem** (relative to root font), **vw/vh** (viewport).
+
+## 11. Specificity, worked
+
+Compute the winner for an element \`<p id="intro" class="lead">\`:
+
+| Rule | Specificity | Score |
+|---|---|---|
+| \`p { color: black }\` | (0,0,1) | 1 |
+| \`.lead { color: blue }\` | (0,1,0) | 10 |
+| \`#intro { color: green }\` | (1,0,0) | 100 |
+| \`p.lead { color: red }\` | (0,1,1) | 11 |
+| \`body p.lead { color: orange }\` | (0,1,2) | 12 |
+
+The **id rule wins** → green. Adding more element selectors (\`body p.lead\`) never beats an id, because specificity is compared **column by column**, not as a sum: 100 > 12 even though the losing rule has more parts.
+
+Inline styles beat every selector (\`1,0,0,0\`). A single \`!important\` beats all normal declarations, and \`!important\` declarations are then compared among themselves by specificity.
+
+**Practical advice:** keep specificity low. Style with classes, avoid ids for styling, and avoid \`!important\` — it forces the next developer to escalate with another \`!important\`.
+
+**Inheritance vs specificity.** Text properties such as \`color\`, \`font-family\` and \`line-height\` **inherit**; box properties such as \`margin\`, \`padding\` and \`border\` do **not**. An inherited value loses to any rule that directly targets the element, even a low-specificity one.
+
+## 12. The box model, worked
+
+Given:
+
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid black;
+      margin: 10px;
+      box-sizing: content-box;
+    }
+
+With the default \`content-box\`:
+
+    rendered width  = 300 + 20 + 20 + 5 + 5 = 350px
+    rendered height = height + same padding and border
+    space on page   = 350 + 10 + 10 = 370px
+
+With \`box-sizing: border-box\`:
+
+    rendered width = 300px  (padding and border included)
+    content width  = 300 − 40 − 10 = 250px
+
+This is why the universal reset is popular:
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+It makes \`width: 100%\` actually mean 100%, instead of 100% plus padding plus border, which overflows the parent.
+
+**Vertical margin collapse** is a related trap: adjacent vertical margins do not add, they **collapse** to the larger one. A \`margin-bottom: 20px\` paragraph followed by a \`margin-top: 30px\` paragraph has a 30px gap, not 50px.
+
+## 13. Flexbox and Grid, worked
+
+**Flexbox** distributes items along one axis:
+
+    .nav {
+      display: flex;
+      justify-content: space-between;  /* main axis */
+      align-items: center;             /* cross axis */
+      gap: 16px;
+    }
+
+- \`justify-content\` works on the **main axis**; \`align-items\` on the **cross axis**.
+- \`flex-direction: row\` (default) makes the main axis horizontal; \`column\` makes it vertical, and then the two properties swap roles.
+- \`flex: 1\` makes items grow to fill the free space equally.
+- \`gap\` replaces margin hacks between items.
+
+**Grid** controls rows and columns at the same time:
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+\`repeat(3, 1fr)\` creates three equal columns; \`1fr\` is one fraction of the free space. A responsive gallery often needs no media query:
+
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+Each column is at least 200px and shares the remaining space; the browser fits as many as possible per row.
+
+Rule of thumb: **one dimension → Flexbox; two dimensions → Grid.** Using Grid for a simple row of buttons is fine but heavier than needed; using Flexbox for a full page layout with aligned rows and columns is painful.
+
+## 14. Responsive design, worked
+
+A mobile-first stylesheet starts with the small layout and enhances upward:
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    @media (min-width: 600px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1000px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+    }
+
+- **Mobile-first** uses \`min-width\` queries; desktop-first uses \`max-width\`. Mixing the two produces gaps and surprises.
+- The \`<meta name="viewport" content="width=device-width, initial-scale=1">\` tag is **required**; without it phones pretend to be 980px wide and everything shrinks.
+- \`rem\` is relative to the **root** font size, so it respects the user's browser setting. \`em\` is relative to the **parent**, so it **compounds**: nested \`1.2em\` can snowball. Prefer \`rem\` for typography.
+- \`max-width: 100%\` on images prevents overflow; \`height: auto\` keeps the aspect ratio.
+- Use **relative units** (\`%\`, \`rem\`, \`vw\`) for widths and spacing so layouts adapt.
+
+**Which breakpoint?** Choose where the *content* breaks, not where a particular phone sits. Device-specific breakpoints age badly.
+
+## 15. Exam traps
+
+- **Inline CSS beats internal and external** (without \`!important\`); external is still the best practice for maintenance.
+- **Class is reusable; id must be unique** on the page.
+- Specificity is compared **column by column**, not by adding the numbers up.
+- **Inherited properties lose to any direct rule.** \`color\` inherits; \`margin\` does not.
+- With \`content-box\`, \`width\` **excludes** padding and border; with \`border-box\` it **includes** them.
+- \`display: none\` removes the element from layout; \`visibility: hidden\` keeps its space.
+- \`position: absolute\` is relative to the nearest **positioned** ancestor, not necessarily the parent.
+- \`position: fixed\` is relative to the **viewport**, so it stays put on scroll.
+- \`justify-content\` = **main** axis; \`align-items\` = **cross** axis. In \`column\` direction they swap.
+- Flexbox is **1D**; Grid is **2D**.
+- \`em\` compounds through nesting; \`rem\` is always relative to the root.
+- Vertical margins **collapse**; they do not add.
 `,
       keyTerms: [
         { term: 'CSS', definition: 'Cascading Style Sheets — controls the presentation and layout of HTML.' },
@@ -1293,6 +1668,146 @@ JavaScript can validate input **before** it is sent to the server, giving instan
 - **parseInt()**, **parseFloat()**, **Number()** — convert strings to numbers.
 - **setTimeout()**, **setInterval()** — delayed and repeated execution.
 - **JSON.parse()**, **JSON.stringify()** — convert between JSON text and objects.
+
+## 11. How JavaScript runs
+
+JavaScript is **single-threaded** in the browser: one **call stack** executes one thing at a time. Asynchrony comes from the environment, not from parallel threads.
+
+- The **call stack** holds the functions currently executing.
+- **Web APIs** (timers, network requests, DOM events) run outside the stack.
+- When an async operation finishes, its callback goes into the **task queue** (or the microtask queue for promises).
+- The **event loop** moves a queued callback onto the stack **only when the stack is empty**.
+
+This produces a classic exam result:
+
+    console.log("A");
+    setTimeout(() => console.log("B"), 0);
+    console.log("C");
+
+Output: **A, C, B** — even with a delay of \`0\`, the timer callback waits for the current stack to clear.
+
+A long-running synchronous loop **blocks** the page: clicks, rendering and timers all wait. Async code does not make the CPU faster; it just avoids blocking while waiting for I/O.
+
+## 12. Scope, hoisting and closures
+
+- \`var\` is **function-scoped** and **hoisted** (declared at the top, initialised \`undefined\`).
+- \`let\` and \`const\` are **block-scoped** and hoisted but in a **temporal dead zone** — using them before the declaration throws a \`ReferenceError\`.
+- \`const\` prevents **reassignment** of the binding, not mutation of the object: \`const arr = []; arr.push(1)\` is legal.
+
+A **closure** is a function that remembers variables from the scope where it was created, even after that scope has returned:
+
+    function counter() {
+      let count = 0;
+      return function () {
+        count += 1;
+        return count;
+      };
+    }
+
+    const next = counter();
+    next(); // 1
+    next(); // 2
+
+Each call to \`counter()\` creates an independent \`count\`. This is how private state and module patterns work. Closures also explain the classic loop bug with \`var\`:
+
+    for (var i = 0; i < 3; i++) {
+      setTimeout(() => console.log(i), 0);
+    }
+
+This prints **3, 3, 3**, because all three callbacks share the same function-scoped \`i\`, which has reached 3. Using \`let\` creates a new binding per iteration and prints **0, 1, 2**.
+
+## 13. DOM manipulation, worked
+
+Given:
+
+    <ul id="list">
+      <li class="item">HTML</li>
+      <li class="item">CSS</li>
+    </ul>
+
+Add a third item and highlight the first:
+
+    const list = document.querySelector("#list");
+
+    const li = document.createElement("li");   // create
+    li.className = "item";                     // set class
+    li.textContent = "JavaScript";             // set text
+    list.appendChild(li);                      // insert
+
+    const first = document.querySelector(".item");
+    first.classList.add("active");             // add a class
+    first.style.color = "crimson";             // inline style
+
+Selection rules worth memorising:
+
+- \`getElementById\` returns **one** element; \`getElementsByClassName\` and \`getElementsByTagName\` return **live HTMLCollections**.
+- \`querySelector\` returns the **first** match; \`querySelectorAll\` returns a **static NodeList**.
+- A NodeList from \`querySelectorAll\` supports \`forEach\` but is **not** an array; convert with \`Array.from(...)\` if you need \`map\`/\`filter\`.
+
+\`innerHTML\` parses HTML and can be a **security risk** (XSS) if the string contains user input. \`textContent\` inserts plain text safely. Prefer \`textContent\` unless you deliberately need markup.
+
+## 14. Events, bubbling and delegation
+
+Events propagate in three phases: **capture** (down from the root), **target**, then **bubble** (up to the root). By default, handlers run in the **bubbling** phase.
+
+    document.querySelector("#list").addEventListener("click", (e) => {
+      if (e.target.matches("li")) {
+        console.log("clicked", e.target.textContent);
+      }
+    });
+
+This is **event delegation**: one listener on the parent handles clicks on any current or future child. It is more efficient than attaching a listener to every item, and it keeps working for elements added later.
+
+- \`e.target\` — the element that triggered the event.
+- \`e.currentTarget\` — the element whose listener is running (the parent here).
+- \`e.preventDefault()\` — stops the default action (following a link, submitting a form).
+- \`e.stopPropagation()\` — stops the event from bubbling further.
+- \`addEventListener\` allows **multiple** handlers; an \`onclick\` attribute allows only **one**.
+
+Submit example:
+
+    form.addEventListener("submit", (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        showErrors();
+      }
+    });
+
+## 15. JSON and fetch
+
+APIs exchange **JSON** text. \`JSON.stringify\` turns an object into text; \`JSON.parse\` turns text back into an object. JSON keys must be **double-quoted**, and functions/\`undefined\` are dropped.
+
+    async function loadUser(id) {
+      try {
+        const res = await fetch(\`/api/users/\${id}\`);
+        if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+        const data = await res.json();
+        return data;
+      } catch (err) {
+        console.error("Failed:", err.message);
+        return null;
+      }
+    }
+
+- \`fetch\` returns a **promise**; \`await\` pauses the function, not the whole page.
+- **\`fetch\` does not reject on 404 or 500** — it only rejects on network failure. You must check \`res.ok\` yourself. This is a favourite exam trap.
+- \`res.json()\` is also asynchronous and returns a promise.
+- \`async\` functions always return a promise; errors become rejected promises unless caught.
+
+## 16. Exam traps
+
+- **\`==\` coerces types; \`===\` compares value and type.** \`"5" == 5\` is true; \`"5" === 5\` is false.
+- \`typeof null\` is \`"object"\` — a historical bug, not a real object.
+- **\`setTimeout(fn, 0)\` does not run immediately**; it runs after the current stack empties.
+- \`var\` is function-scoped and hoisted; \`let\`/\`const\` are block-scoped with a temporal dead zone.
+- **\`const\` does not make objects immutable**, only the binding.
+- Closures capture **variables**, not values; the \`var\` loop prints the final value.
+- \`querySelectorAll\` returns a **static** NodeList; \`getElementsByClassName\` returns a **live** collection.
+- **\`innerHTML\` can cause XSS**; \`textContent\` is safe for untrusted text.
+- \`e.target\` is the clicked element; \`e.currentTarget\` is the element with the listener.
+- **\`fetch\` resolves even on 404/500**; check \`res.ok\`.
+- **Client-side validation is not security**; the server must validate again.
+- JavaScript in the browser is **single-threaded**; async does not mean parallel.
 `,
       keyTerms: [
         { term: 'JavaScript', definition: 'A programming language that adds interactivity and dynamic behaviour to web pages.' },

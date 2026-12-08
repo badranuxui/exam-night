@@ -117,6 +117,103 @@ Ideally both agree. In practice, **clause order** and **goal order** affect whet
 - **Arity** — the number of arguments of a predicate.
 - **Goal** — a predicate call that Prolog tries to satisfy.
 - **Knowledge base** — the collection of facts and rules.
+
+## 8. Prolog terms and syntax rules
+
+Everything in Prolog is a **term**. There are four kinds:
+
+| Term | Examples | Rule |
+|---|---|---|
+| **Atom** | \`sarah\`, \`emma\`, \`likes\` | Starts with a **lowercase** letter, or is quoted: \`'New York'\` |
+| **Variable** | \`X\`, \`Who\`, \`_Temp\` | Starts with an **uppercase** letter or \`_\` |
+| **Number** | \`42\`, \`3.14\` | Integer or float |
+| **Compound term** | \`parent(sarah, emma)\`, \`f(X, g(Y))\` | Functor plus arguments |
+
+A predicate is identified by its **name and arity**, written \`parent/2\`. \`parent/2\` and \`parent/3\` are different predicates.
+
+Syntax facts that exam questions exploit:
+
+- Every clause ends with a **period** \`.\` — forgetting it is a syntax error.
+- \`,\` inside a body means **AND**; \`;\` means **OR**; \`->\` is an if-then.
+- \`_\` is the **anonymous variable**: each \`_\` is a different variable and is never bound for later use.
+- \`%\` starts a line comment; \`/* … */\` is a block comment.
+- Atoms with spaces or uppercase letters must be quoted: \`'John'\` is an atom, \`John\` is a variable.
+
+## 9. Unification and a traced query
+
+**Unification** makes two terms identical by finding a **substitution** for their variables. It is the core operation behind every Prolog step.
+
+Program:
+
+    parent(sarah, emma).
+    parent(emma, john).
+    grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+Query:
+
+    ?- grandparent(sarah, Who).
+
+Trace:
+
+1. Unify the query with the rule head \`grandparent(X, Z)\`: \`X = sarah\`, \`Z = Who\`.
+2. The body becomes the new goals: \`parent(sarah, Y)\`, \`parent(Y, Who)\`.
+3. \`parent(sarah, Y)\` unifies with the first fact: \`Y = emma\`.
+4. \`parent(emma, Who)\` unifies with the second fact: \`Who = john\`.
+5. No goals remain, so the query succeeds with **\`Who = john\`**.
+
+If the user types \`;\`, Prolog **backtracks** to the most recent choice point and looks for another solution. If none exists, it prints \`false\` (or \`no\`).
+
+**Unification vs comparison.** \`X = Y\` tries to unify; \`X == Y\` tests identity without binding; \`X \= Y\` succeeds when they cannot unify. \`2 = 1 + 1\` fails because \`1 + 1\` is not evaluated by \`=/2\`; \`2 =:= 1 + 1\` succeeds because \`=:=\` evaluates arithmetic.
+
+## 10. Search order and backtracking
+
+Prolog searches **top to bottom** through clauses and **left to right** through goals. Every clause that could match creates a **choice point**.
+
+Given:
+
+    likes(mary, wine).
+    likes(john, wine).
+    likes(john, beer).
+
+the query \`?- likes(john, X).\` binds \`X = wine\` first. On backtracking it finds \`X = beer\`. The order of answers follows the order of facts in the file — this is the **procedural** side of Prolog.
+
+Two consequences:
+
+- **Clause order changes answers and termination.** A recursive rule placed before its base case can loop forever.
+- **A failing goal triggers backtracking** to the previous choice point, undoing the bindings made after it.
+
+A classic infinite loop:
+
+    loop :- loop.
+
+\`?- loop.\` never terminates because each attempt immediately creates the same goal again. Logically the clause is harmless; procedurally it is fatal.
+
+## 11. Recursion with a base case
+
+The ancestor relation is the standard recursive example:
+
+    ancestor(X, Y) :- parent(X, Y).                 % base case
+    ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y). % recursive case
+
+Trace \`?- ancestor(sarah, Who).\` with the parent facts above:
+
+1. Try the base case: \`parent(sarah, Who)\` gives \`Who = emma\`.
+2. On backtracking, try the recursive case: \`parent(sarah, Z)\` gives \`Z = emma\`, then \`ancestor(emma, Who)\`.
+3. Recursing, \`parent(emma, Who)\` gives \`Who = john\`.
+4. Backtracking again may find more descendants.
+
+The **base case must come first** in this formulation. If the recursive clause were first, Prolog would keep recursing before ever trying the direct parent fact, and the query could loop.
+
+## 12. Exam traps
+
+- A **fact** is unconditional; a **rule** has a body. \`parent(sarah, emma).\` is a fact, not a rule.
+- \`:-\` means **if**, and the head is the **conclusion**, not the condition.
+- \`,\` is **AND**, \`;\` is **OR**, and \`.\` ends a clause.
+- **Atoms start lowercase; variables start uppercase.** \`john\` is an atom; \`John\` is a variable.
+- \`_\` is anonymous and each occurrence is independent; \`_X\` is a named variable (only a warning if unused).
+- Prolog is **declarative in meaning but procedural in execution**; clause and goal order matter.
+- Unification **binds** variables; it is not the same as arithmetic equality.
+- SLD resolution works on **Horn clauses**; general first-order resolution is more powerful than what Prolog implements.
 `,
       keyTerms: [
         { term: 'Paradigm', definition: 'A style or approach to programming, such as imperative, functional, object-oriented or declarative.' },
@@ -474,6 +571,98 @@ Prolog has no loops; repetition is expressed by **recursion**:
     count([_|T], N) :- count(T, N1), N is N1 + 1.
 
 Every recursive predicate needs a **base case** and a **recursive case**, and the recursive call must move toward the base case.
+
+## 10. List processing, traced
+
+Lists are processed by matching \`[]\` and \`[H|T]\`.
+
+**\`member/2\`:**
+
+    member(X, [X|_]).
+    member(X, [_|T]) :- member(X, T).
+
+Trace \`?- member(b, [a, b, c]).\`
+
+1. Clause 1: \`X = b\`, head \`[b|_]\` vs \`[a,b,c]\` → \`b\` ≠ \`a\`, fail.
+2. Clause 2: skip \`a\`, recurse on \`[b, c]\`.
+3. Clause 1 with \`[b, c]\`: \`X = b\`, head matches → **true**.
+
+**\`append/3\`:**
+
+    append([], L, L).
+    append([H|T], L, [H|R]) :- append(T, L, R).
+
+Trace \`?- append([a, b], [c, d], R).\`
+
+1. Recursive clause: \`H = a\`, need \`append([b], [c,d], R1)\`.
+2. Recursive clause: \`H = b\`, need \`append([], [c,d], R2)\`.
+3. Base case: \`R2 = [c, d]\`.
+4. Unwinding gives \`R1 = [b, c, d]\` and \`R = [a, b, c, d]\`.
+
+**\`length/2\`:**
+
+    len([], 0).
+    len([_|T], N) :- len(T, N1), N is N1 + 1.
+
+Trace \`?- len([a, b], N).\`
+
+1. \`len([b], N1)\` → \`len([], N2)\` → \`N2 = 0\`.
+2. \`N1 is 0 + 1\` → \`N1 = 1\`.
+3. \`N is 1 + 1\` → **\`N = 2\`**.
+
+Notice that \`is\` is required for the arithmetic. Writing \`N = N1 + 1\` would bind \`N\` to the **term** \`N1 + 1\`, not to a number.
+
+## 11. Arithmetic recursion: factorial and gcd
+
+**Factorial:**
+
+    fact(0, 1).
+    fact(N, F) :- N > 0, N1 is N - 1, fact(N1, F1), F is N * F1.
+
+Trace \`?- fact(3, F).\`
+
+1. \`3 > 0\`, \`N1 = 2\`, recurse \`fact(2, F1)\`.
+2. \`2 > 0\`, \`N1 = 1\`, recurse \`fact(1, F2)\`.
+3. \`1 > 0\`, \`N1 = 0\`, recurse \`fact(0, F3)\` → base case \`F3 = 1\`.
+4. Unwind: \`F2 = 1 × 1 = 1\`, \`F1 = 2 × 1 = 2\`, \`F = 3 × 2 = 6\`.
+
+**Greatest common divisor (Euclid):**
+
+    gcd(X, 0, X).
+    gcd(X, Y, G) :- Y > 0, R is X mod Y, gcd(Y, R, G).
+
+Trace \`?- gcd(48, 18, G).\`
+
+1. \`48 mod 18 = 12\` → \`gcd(18, 12, G)\`.
+2. \`18 mod 12 = 6\` → \`gcd(12, 6, G)\`.
+3. \`12 mod 6 = 0\` → \`gcd(6, 0, G)\`.
+4. Base case → **\`G = 6\`**.
+
+The guard \`Y > 0\` prevents the second clause from looping when \`Y\` reaches 0; the base case then handles it. This is the Prolog equivalent of a loop condition plus a termination case.
+
+## 12. Unification in detail
+
+| Goal | Result | Why |
+|---|---|---|
+| \`f(X, b) = f(a, Y)\` | \`X = a, Y = b\` | Same functor/arity, arguments unify |
+| \`f(X, X) = f(a, b)\` | **fails** | \`X\` would have to be both \`a\` and \`b\` |
+| \`f(X) = g(X)\` | **fails** | Functors differ |
+| \`f(X) = f(a, b)\` | **fails** | Arities differ (1 vs 2) |
+| \`X = f(X)\` | succeeds by default | No occurs check → cyclic term |
+| \`X = 3, X = 4\` | **fails** | \`X\` cannot be both |
+
+The **occurs check** is the test that a variable does not occur inside the term it is being unified with. Standard Prolog omits it for speed, so \`X = f(X)\` creates an infinite term. \`unify_with_occurs_check(X, f(X))\` fails instead. In theory the occurs check is required for soundness; in practice Prolog trades it for speed.
+
+## 13. Exam traps
+
+- \`X = 2 + 3\` gives the **term** \`2 + 3\`; \`X is 2 + 3\` gives **5**.
+- \`=:=\` compares numbers after evaluation; \`==\` compares terms without evaluation.
+- \`=<\` is "less than or equal" in Prolog — **not** \`<=\`.
+- \`[_|T]\` ignores the head; \`[H|T]\` binds it.
+- \`append([], L, L)\` is the base case; without it the recursion never terminates.
+- A variable is **local to its clause**; the same name in two clauses is unrelated.
+- Unification failure triggers **backtracking**, not an exception.
+- A cyclic term from \`X = f(X)\` is legal by default but breaks many predicates that traverse it.
 `,
       keyTerms: [
         { term: 'Term', definition: 'Any Prolog data object: atom, number, variable or compound term.' },
@@ -871,6 +1060,88 @@ The first clause prints one answer and then fails, forcing backtracking; the sec
 - Left-recursive rules can loop forever; rewrite them to consume input first.
 - The order of facts affects which solution is found first, but not the set of solutions (if search terminates).
 - Cut changes the **procedural** meaning and can destroy the **declarative** reading if used carelessly.
+
+## 13. The cut, traced
+
+The cut \`!\` always succeeds, but as a **side effect** it throws away the choice points created since the current predicate was entered. After a cut, Prolog cannot backtrack into earlier clauses of that predicate.
+
+**Deterministic maximum:**
+
+    max(X, Y, X) :- X >= Y, !.
+    max(_, Y, Y).
+
+- \`?- max(3, 5, M).\` → \`3 >= 5\` fails **before** the cut, so the first clause fails normally and the second gives \`M = 5\`.
+- \`?- max(7, 5, M).\` → \`7 >= 5\` succeeds, the cut commits to this clause, and \`M = 7\`. Asking for more solutions returns \`false\`, because the cut removed the alternative clause.
+
+**Dangerous use — "first" child:**
+
+    parent(mary, john).
+    parent(mary, anne).
+
+    first_child(P, C) :- parent(P, C), !.
+
+\`?- first_child(mary, C).\` gives \`C = john\`; pressing \`;\` gives \`false\`. The cut discarded the second parent fact, so the predicate can no longer enumerate all children. The cut makes the predicate faster but **less general**.
+
+**If-then-else:**
+
+    classify(N, positive) :- N > 0, !.
+    classify(N, zero)     :- N =:= 0, !.
+    classify(_, negative).
+
+The cuts make the clauses mutually exclusive. The same logic can be written with the \`-> ;\` construct:
+
+    classify(N, C) :- ( N > 0 -> C = positive ; C = non_positive ).
+
+## 14. findall vs bagof vs setof
+
+Given:
+
+    age(mary, 25).
+    age(john, 25).
+    age(anne, 30).
+
+| Goal | Result | Notes |
+|---|---|---|
+| \`findall(X, age(X, _), L)\` | \`L = [mary, john, anne]\` | Never fails; \`[]\` when there are no solutions |
+| \`setof(X, age(X, _), L)\` | \`L = [anne, john, mary]\` | Sorts and removes duplicates |
+| \`bagof(X, age(X, A), L)\` | \`A = 25, L = [mary, john]\` then \`A = 30, L = [anne]\` | Groups by the free variable \`A\`; **fails** if there are none |
+
+The key difference is the **free variable**. In \`bagof\`, \`A\` is not bound by the template \`X\`, so \`bagof\` produces one solution per value of \`A\`. In \`findall\`, free variables are existentially quantified and all solutions land in one list.
+
+This is why \`bagof\` can fail: with no solutions there is no group to return, whereas \`findall\` happily returns the empty list.
+
+## 15. Reading a trace
+
+Turn the debugger on with \`trace.\` and off with \`notrace.\`. Prolog prints four **ports**:
+
+| Port | Meaning |
+|---|---|
+| **Call** | The goal is about to be attempted |
+| **Exit** | The goal succeeded |
+| **Redo** | Backtracking re-enters the goal for another solution |
+| **Fail** | The goal failed |
+
+For \`?- max(7, 5, M).\` the simplified trace is:
+
+    Call:  max(7, 5, _)
+    Call:  7 >= 5
+    Exit:  7 >= 5
+    Exit:  max(7, 5, 7)
+
+For a goal with alternatives, an \`Exit\` is followed by \`Redo\` when you ask for more answers, then either another \`Exit\` or a \`Fail\`. Reading the indentation shows the **depth** of the proof tree, which is exactly the depth-first stack.
+
+Trace output is the fastest way to diagnose an unexpected \`false\`: you can see which sub-goal failed and which clause was chosen.
+
+## 16. Exam traps
+
+- The cut **does not undo bindings**; it only removes choice points. Bindings made before the cut stay.
+- \`\+ Goal\` is **negation as failure**, not classical negation. \`\+ X = 1\` with \`X\` unbound **fails**, because \`X = 1\` succeeds and binds \`X\`.
+- \`findall\` never fails; \`bagof\` fails when there are no solutions; \`setof\` sorts and removes duplicates.
+- Prolog searches **depth-first**, not breadth-first, so it is **incomplete** on infinite branches.
+- Clause order changes **which** solution appears first, but not the **set** of solutions when the search terminates.
+- A **left-recursive** rule such as \`p(X) :- p(X).\` loops before reaching any base case.
+- A cut inside a predicate prunes alternatives **of that predicate**, not arbitrary choices in the caller.
+- \`fail\` is a built-in that always fails; it is used deliberately to force exhaustive backtracking.
 `,
       keyTerms: [
         { term: 'Consult', definition: 'Loading a Prolog file so its facts and rules enter the internal database.' },

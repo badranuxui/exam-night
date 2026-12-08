@@ -114,6 +114,87 @@ In agile, QA is **not a separate phase at the end**. The QA engineer:
 - works continuously inside the sprint rather than in a final testing stage.
 
 A vague requirement such as "the product must be fast" becomes testable only when it is made measurable: "search results must appear in **less than 1 second**".
+
+## 9. Designing test cases, worked
+
+A test case needs an **input**, an **expected output**, and a **precondition**. To choose inputs, two black-box techniques do most of the work.
+
+**Equivalence partitioning** divides the input domain into classes that should behave the same way; one representative per class is enough.
+
+For an age field that accepts **18 to 60**:
+
+| Partition | Example | Expected |
+|---|---|---|
+| below range | 10 | reject |
+| inside range | 30 | accept |
+| above range | 70 | reject |
+| non-numeric | \`"abc"\` | reject |
+| empty | \`""\` | reject |
+
+**Boundary value analysis** adds the values *at* and *just outside* the edges, because off-by-one bugs live there: **17, 18, 19, 59, 60, 61**.
+
+Combining both gives a small but powerful suite: \`17\` (just below), \`18\` (lower bound), \`19\` (just inside), \`59\` (just inside upper), \`60\` (upper bound), \`61\` (just above), plus invalid and empty values.
+
+**Why boundaries?** A developer who writes \`if (age > 18)\` instead of \`>= 18\` produces identical behaviour for every value except 18. Only a boundary test exposes the bug. Testing 25 and 40 tells you nothing about that mistake.
+
+## 10. The defect life cycle
+
+A defect is not "fixed" when the developer changes the code; it moves through states:
+
+    New → Assigned → Open (fixing) → Fixed → Retest → Verified → Closed
+                                        ↓
+                                    Reopened
+
+- **New** — a tester logs it with steps to reproduce, expected vs actual, environment and severity.
+- **Assigned** — a developer owns it.
+- **Fixed** — code changed, waiting for verification.
+- **Retest** — the tester re-runs the exact reproduction steps.
+- **Reopened** — the fix did not work or broke something else.
+- **Closed** — verified fixed.
+
+Two fields are often confused: **severity** is the *impact* on the system (set by the tester/QA), while **priority** is the *urgency of fixing* (set by the project manager or business). A crash in a rarely used report is **high severity, low priority**; a typo in the company name on the home page is **low severity, high priority**. The pair is independent, and exams ask exactly that.
+
+## 11. Coverage, worked
+
+Consider:
+
+    if (x > 0) {
+        a();
+    }
+    b();
+
+- **Statement coverage** requires every line to run. One test with \`x = 1\` executes \`a()\` and \`b()\` — **100% statement coverage**.
+- **Branch coverage** requires every decision outcome. \`x = 1\` and \`x = -1\` are needed to take both the true and false branches.
+- **Path coverage** requires every path through the control flow. With one \`if\` there are 2 paths; with \`n\` independent \`if\`s there can be up to \`2ⁿ\`.
+
+The hierarchy is: **path ⊇ branch ⊇ statement**. 100% statement coverage does **not** imply 100% branch coverage, but 100% branch coverage does imply 100% statement coverage (for structured code). This is a favourite exam trick.
+
+Coverage is a **white-box** measure of how much code the tests touched. It says nothing about whether the *requirements* are covered — a suite can hit 100% of the code and still miss an entire feature that was never written.
+
+## 12. QA, QC and testing compared
+
+| Question | QA | QC | Testing |
+|---|---|---|---|
+| Focus | **process** | **product** | **execution** |
+| Goal | prevent defects | detect defects | find failures |
+| When | throughout | after output exists | when a build exists |
+| Example | code review, process audit, training | inspection, static analysis | running test cases |
+| Nature | proactive | reactive | reactive |
+
+Testing is one **activity inside QC**. QC is one **part of QA** in the broad sense of a quality system. So the nesting is **QA ⊃ QC ⊃ testing** — a question that appears constantly.
+
+## 13. Exam traps
+
+- **QA prevents, QC detects.** Do not say QA "tests the product"; testing belongs to QC.
+- **Verification = build it right (spec); validation = build the right thing (user need).**
+- Reviews and inspections are **static** and belong to **verification**; running the software is **dynamic**.
+- **Regression testing** is not "testing again for fun" — it confirms a change broke nothing.
+- **Acceptance testing** is done by/with the **customer**, and it is validation, not verification.
+- Equivalence partitioning tests **one value per class**; boundary analysis tests the **edges**.
+- **Severity ≠ priority.** Severity is impact; priority is urgency.
+- **100% statement coverage does not guarantee 100% branch coverage.**
+- **Shift-left** means earlier testing, not fewer tests.
+- A defect found in **production** costs far more than the same defect found in **requirements**.
 `,
       keyTerms: [
         { term: 'Quality', definition: 'Meeting or exceeding customer expectations and conforming to requirements.' },
@@ -493,6 +574,100 @@ Sampling always carries risk; the plan balances the cost of inspection against t
 | Are two variables related? | Scatter diagram |
 | How does the process flow? | Flow chart |
 | How do I collect consistent data? | Check sheet |
+
+## 7. Cp and Cpk, worked
+
+Let a filling machine have specifications **LSL = 495 ml, USL = 505 ml**, with process mean **μ = 502 ml** and standard deviation **σ = 1 ml**.
+
+**Cp** measures only the spread:
+
+    Cp = (505 − 495) / (6 × 1) = 10 / 6 = 1.67
+
+That looks excellent, but the process is **not centred**: 502 is 2 ml above the target of 500.
+
+**Cpk** measures the worse side:
+
+    upper side = (505 − 502) / (3 × 1) = 1.00
+    lower side = (502 − 495) / (3 × 1) = 2.33
+    Cpk = min(1.00, 2.33) = 1.00
+
+So \`Cp = 1.67\` but \`Cpk = 1.00\`. The process is capable in principle but badly centred, so the upper specification is at risk. The fix is **centring**, not reducing variation.
+
+The relationship is always \`Cpk ≤ Cp\`. They are equal only when the process is **exactly centred** (\`μ\` midway between the limits). A large gap between them is a centring problem; a small \`Cp\` is a spread problem.
+
+Interpretation rules of thumb:
+
+| Cpk | Meaning |
+|---|---|
+| < 1.00 | not capable; defects are being produced |
+| 1.00 – 1.33 | marginal |
+| ≥ 1.33 | capable (common minimum requirement) |
+| ≥ 1.67 | good |
+| ≥ 2.00 | world class (Six Sigma short-term) |
+
+## 8. Control chart signals
+
+A single point outside the limits is the obvious signal, but the classic rules also flag **patterns** inside the limits:
+
+1. One point beyond UCL or LCL.
+2. **Seven points in a row** on the same side of the centre line — a sustained shift.
+3. **Six points in a row** steadily increasing or decreasing — a trend.
+4. Two of three consecutive points near a limit (beyond 2σ).
+5. A repeating cycle.
+
+Every one of these indicates **special-cause variation**: the process is no longer predictable and the cause must be found.
+
+A common mistake is to treat every point inside the limits as "good". A process can be inside the limits and still be drifting toward failure; that is precisely what run rules detect.
+
+**Common cause vs special cause and the response:**
+
+| Variation | Cause | Correct response |
+|---|---|---|
+| Common | built into the process | change the **process** (design, training, equipment) |
+| Special | a specific event | find and remove **that cause** |
+
+**Tampering** — adjusting a stable process in response to common-cause noise — increases variation instead of reducing it. This is the message of Deming's funnel experiment and a favourite conceptual question.
+
+## 9. Acceptance sampling, worked
+
+A lot of 1,000 items is inspected with a plan that samples \`n = 50\` and accepts the lot when **≤ 2 defectives** are found.
+
+- If the true defect rate is 1% (10 defectives in the lot), the expected number in the sample is 0.5, so rejection is unlikely.
+- If the true defect rate is 10% (100 defectives), the expected sample count is 5, so rejection is very likely.
+
+No plan is perfect, hence the two risks:
+
+- **Producer's risk (α)** — rejecting a **good** lot (the producer loses).
+- **Consumer's risk (β)** — accepting a **bad** lot (the consumer loses).
+
+**AQL** is the quality level the producer is expected to supply and that the plan should accept most of the time. **LTPD** is the bad level the plan should reject most of the time. Raising the sample size \`n\` reduces **both** risks but increases inspection cost; tightening the acceptance number \`c\` reduces consumer risk but raises producer risk.
+
+## 10. Pareto, worked
+
+Suppose a defect log gives:
+
+| Defect | Count | Cumulative % |
+|---|---|---|
+| Wrong price | 60 | 60% |
+| Missing image | 20 | 80% |
+| Slow page | 10 | 90% |
+| Typo | 6 | 96% |
+| Other | 4 | 100% |
+
+The first two causes account for **80% of all defects** — the 80/20 rule in action. Fixing "wrong price" and "missing image" removes four-fifths of the problem for a fraction of the effort. This is exactly why Pareto is a **prioritisation** tool, and why it is *not* a root-cause tool: it tells you *what* to attack, not *why* it happens. Use the fishbone diagram for the *why*.
+
+## 11. Exam traps
+
+- **Pareto prioritises; Ishikawa finds the root cause.** Swapping them is the most common tool question error.
+- A Pareto chart is **sorted largest to smallest**; an unsorted bar chart is not a Pareto chart.
+- **Control limits are not specification limits.** Control limits come from the process data (±3σ); spec limits come from the customer. A process can be in control and still produce out-of-spec parts.
+- **Common cause → change the process; special cause → remove the specific event.**
+- **Cp ignores centring; Cpk includes it.** \`Cpk ≤ Cp\` always.
+- A high \`Cp\` does **not** mean the process is good if it is off-centre.
+- **Producer's risk = rejecting a good lot; consumer's risk = accepting a bad lot.**
+- **External failure** is the most expensive cost category.
+- **100% inspection** is not automatically better — it is costly, slow and still imperfect.
+- Six Sigma's long-term figure is **3.4 DPMO**, not 3.4%.
 `,
       keyTerms: [
         { term: 'Pareto chart', definition: 'A bar chart sorted by frequency with a cumulative line, based on the 80/20 rule.' },
@@ -844,7 +1019,89 @@ The **PDCA** cycle (Deming cycle) is the engine of continuous improvement:
 
 Types: internal, competitive, functional and generic.
 
-## 6. Common exam traps
+## 6. Value-added vs non-value-added, worked
+
+In a value stream map every step is one of three things:
+
+- **Value-added (VA)** — the customer would pay for it, it is done right the first time, and it changes the product.
+- **Non-value-added (NVA)** — pure waste; the customer would never pay for it.
+- **Necessary NVA** — waste that current technology or regulation forces (inspection, compliance checks).
+
+A support-ticket process:
+
+| Step | Time | Type |
+|---|---|---|
+| Customer writes the ticket | 5 min | VA |
+| Queue waiting for an agent | 240 min | NVA (waiting) |
+| Agent investigates | 20 min | VA |
+| Ticket reassigned twice | 60 min | NVA (motion/handoff) |
+| Agent replies | 10 min | VA |
+
+**Lead time** = 5 + 240 + 20 + 60 + 10 = **335 min**.  
+**Value-added time** = 5 + 20 + 10 = **35 min**.
+
+    Process cycle efficiency = VA time / lead time = 35 / 335 ≈ 10.4%
+
+So almost **90% of the elapsed time is waste**, mostly waiting. Lean would attack the queue (pull system, WIP limits) and the handoffs before asking anyone to work faster. That is the central Lean insight: **removing waste beats speeding up work**.
+
+## 7. Takt time and Little's Law, worked
+
+**Takt time** is the pace the process must sustain to meet demand:
+
+    takt time = available production time / customer demand
+
+A support team is staffed **8 hours = 480 minutes** per day and receives **120 tickets** per day:
+
+    takt time = 480 / 120 = 4 minutes per ticket
+
+The team must complete one ticket every 4 minutes on average. If the actual pace is one every 6 minutes, the backlog grows by 40 tickets a day, no matter how hard individuals work.
+
+**Little's Law** links work in progress, throughput and lead time:
+
+    WIP = throughput × lead time
+
+If 60 tickets are open (WIP) and the team finishes 30 per day (throughput), the average lead time is \`60 / 30 = 2 days\`. To halve the lead time you can either double throughput or **halve WIP**. Kanban does the second, which is usually cheaper.
+
+## 8. The eight wastes in practice
+
+| Waste | Software / office example |
+|---|---|
+| **Defects** | Bugs, rework, wrong invoices |
+| **Overproduction** | Building features nobody asked for |
+| **Waiting** | Approvals, queues, blocked builds |
+| **Non-utilised talent** | Ignoring tester/developer ideas |
+| **Transportation** | Handoffs between departments |
+| **Inventory** | Huge backlogs, unfinished work |
+| **Motion** | Switching tools, searching for files |
+| **Extra processing** | Reports nobody reads, redundant approvals |
+
+The memory aid is **DOWNTIME**. Note that in services the biggest waste is usually **waiting**, and in manufacturing it is often **inventory** — both are forms of queued work.
+
+## 9. DMAIC, worked on a small case
+
+A team is told "online orders take too long to confirm".
+
+- **Define** — the goal is to cut confirmation time from 30 min to under 5 min for 95% of orders; the customer requirement is a fast confirmation e-mail. The project charter states scope, team and deadline.
+- **Measure** — collect timestamps for 500 orders: median 28 min, and 60% of the delay sits between payment approval and the warehouse queue. Baseline \`Cpk\` is computed against the 5-minute target.
+- **Analyse** — a fishbone and a Pareto show the top cause is a **manual stock check** performed by one person in batch every 20 minutes.
+- **Improve** — automate the stock check and trigger it per order; pilot on one product category.
+- **Control** — add a control chart of confirmation time, document the new procedure, and set an alert when the median exceeds 6 min.
+
+Two features make this Six Sigma rather than plain improvement: it is **data-driven at every phase**, and the **Control** phase prevents the gain from decaying. Skipping Control is the most common reason improvements disappear.
+
+## 10. Choosing the method
+
+| Situation | Method |
+|---|---|
+| Process exists, has variation/defects | **DMAIC** |
+| Process does not exist yet, or a redesign is needed | **DMADV (DFSS)** |
+| Long lead times, queues, too much WIP, little obvious defect data | **Lean** (VSM, Kanban) |
+| Both waste and variation are serious | **Lean Six Sigma** |
+| Cultural, everybody-involved improvement | **TQM / Kaizen** |
+
+A useful test question is *"does the process exist?"*. If yes, improve it with DMAIC; if no, design it with DMADV. And if the data is mostly about **time** rather than defects, Lean tools usually come first.
+
+## 11. Exam traps
 
 - Kaizen is **continuous, small, incremental** — not a one-time big change.
 - Benchmarking compares with **the best**, not with your own past.
@@ -1206,7 +1463,112 @@ TQM succeeds only when the culture supports it:
 | Short-term output focus | Long-term customer focus |
 | Blame individuals | Improve the process |
 
-## 8. Common exam traps
+## 8. Deming in more depth
+
+Deming's message is that **most quality problems are in the system, not in the worker**. His 14 points include:
+
+- Create **constancy of purpose** for improvement.
+- **Cease dependence on inspection** — build quality into the product.
+- **Improve constantly** the system of production and service.
+- **Institute training** and **leadership**.
+- **Drive out fear**, so people report problems.
+- **Break down barriers between departments**.
+- **Remove slogans and targets** that blame workers for system faults.
+
+His **"deadly diseases"** include management by numbers alone, emphasis on short-term profit, and job-hopping of managers.
+
+Deming also argued that **~85–94% of problems are systemic**, leaving only a small percentage attributable to individual workers. This is why blaming people is both unfair and ineffective.
+
+His **System of Profound Knowledge** has four parts: appreciation of a system, knowledge of variation, theory of knowledge, and psychology. It explains why **tampering** with a stable process makes things worse — the same idea as the funnel experiment.
+
+Deming used **PDSA** (Plan-Do-Study-Act); "Study" is preferred over "Check" because the point is learning, not just inspection. PDCA and PDSA are the same cycle with a different emphasis.
+
+## 9. Juran's trilogy, worked
+
+Juran frames quality management as three interlocking processes:
+
+| Process | Question | Activity |
+|---|---|---|
+| **Quality planning** | What are the customer needs and the targets? | Define specifications, design the process |
+| **Quality control** | Are we meeting the targets right now? | Measure, compare with standard, act on the gap |
+| **Quality improvement** | How do we raise the standard? | Find projects, diagnose causes, implement remedies |
+
+Applied to a call centre whose target is "80% of calls answered within 20 seconds":
+
+1. **Planning** — survey customers, set the 20-second target, design staffing and routing.
+2. **Control** — monitor the daily answer rate; when it drops below 80%, investigate that day.
+3. **Improvement** — a project finds that the IVR menu causes 30% of abandonments; simplify it and raise the standard to 90%.
+
+Note the subtle point: **control keeps you at the current standard; improvement raises it**. A team that only controls will never improve, and a team that only improves without control will slide back.
+
+Juran also popularised the **Pareto principle** ("the vital few and the trivial many"), which is why Pareto charts are associated with his name even though the economist Pareto originated the observation.
+
+## 10. Crosby and the cost of quality, worked
+
+Crosby's slogan **"quality is free"** does not mean quality costs nothing. It means the **cost of prevention is less than the cost of non-conformance**, so quality pays for itself.
+
+Consider a factory:
+
+| Item | Annual cost |
+|---|---|
+| Rework and scrap (internal failure) | 400,000 |
+| Warranty claims and returns (external failure) | 350,000 |
+| Inspection and testing (appraisal) | 150,000 |
+| Training and prevention | 50,000 |
+| **Total cost of quality** | **950,000** |
+
+Failure costs are **750,000 of 950,000 (79%)**. Spending an extra **200,000** on prevention that halves failure costs saves **375,000** — a net gain of **175,000**. That is the arithmetic behind "quality is free": the saving exceeds the spend.
+
+Crosby's **zero defects** is a *standard*, not a prediction. It means "the only acceptable target is doing it right the first time", replacing "acceptable quality levels" that quietly budget for mistakes. Exams often ask whether zero defects means defects are literally impossible — they are not; it is a **goal and a mindset**.
+
+## 11. The gurus at a glance
+
+| Guru | Signature idea | Typical exam clue |
+|---|---|---|
+| **Deming** | PDCA/PDSA, 14 points, statistical control | "drive out fear", "constancy of purpose" |
+| **Juran** | Quality trilogy, Pareto | "planning, control, improvement" |
+| **Crosby** | Quality is free, zero defects | "cost of non-conformance" |
+| **Ishikawa** | Fishbone, quality circles | "cause-and-effect diagram" |
+| **Taguchi** | Quality loss function, robust design | "loss to society" |
+| **Feigenbaum** | Total quality control | "quality is everyone's job" |
+| **Shewhart** | Control chart, PDCA origin | "statistical process control" |
+
+Taguchi's **quality loss function** is worth a line: any deviation from the target causes loss, even inside the specification limits. A part at the edge of tolerance is not "as good as" one at the target — the loss grows quadratically with the deviation. This contradicts the traditional "inside the limits = perfect" view.
+
+## 12. ISO 9001 and certification
+
+The **ISO 9000 family** is a set of international standards on quality management:
+
+- **ISO 9000** — fundamentals and vocabulary (concepts, not requirements).
+- **ISO 9001** — the **requirements** a QMS must meet; this is the one organisations are **certified** against.
+- **ISO 9004** — guidance for sustained success (broader than certification).
+
+ISO 9001 is built on seven principles close to TQM: customer focus, leadership, engagement of people, process approach, improvement, evidence-based decision making, and relationship management.
+
+The certification cycle:
+
+1. **Gap analysis** and documentation of processes.
+2. **Internal audit** against the standard.
+3. **Management review** of the QMS.
+4. **Stage 1 audit** (documentation readiness) by an external body.
+5. **Stage 2 audit** (implementation evidence) — certification if passed.
+6. **Surveillance audits** every year and **recertification** every three years.
+
+Two exam points: certification is **not a guarantee of product quality** — it certifies that the *management system* conforms; and ISO 9000 is **not** the same as ISO 9001 (one is vocabulary, the other requirements).
+
+## 13. Quality at the source
+
+**Quality at the source** means the person doing the work checks it **immediately**, at the point where the defect could be created, instead of relying on a final inspection.
+
+- A developer runs tests before committing, not only at release.
+- An operator checks the first piece and stops the line on a defect (**jidoka**).
+- A call agent confirms the customer's details during the call, not in a later audit.
+
+Why it works: the **cost of a defect grows** with the distance from its origin. A requirement error caught in review costs minutes; the same error caught in production costs days and reputation. Inspection at the end is the most expensive possible detection point and lets defects be **built on top of** earlier defects.
+
+This is also the link between TQM and the cost-of-quality categories: moving effort **left**, into prevention, reduces both internal and external failure.
+
+## 14. Common exam traps
 
 - "Quality is the responsibility of the QC department" is **false** under TQM.
 - TQM's primary focus is **continuous improvement in all aspects of the organisation**.

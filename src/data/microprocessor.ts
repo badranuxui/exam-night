@@ -101,6 +101,112 @@ BCD addition must correct each nibble that exceeds 9 by adding 6 (the DAA instru
 - Binary → hex: group bits in fours from the **right**.
 - Decimal → hex: divide repeatedly by 16 and read remainders upward.
 - Two’s complement negation: invert all bits and add 1.
+
+## 7. Binary arithmetic, step by step
+
+**Addition rules:** \`0+0=0\`, \`1+0=1\`, \`0+1=1\`, \`1+1=10\` (write 0, carry 1), \`1+1+1=11\` (write 1, carry 1).
+
+Add \`1011\` and \`0110\` (11 + 6):
+
+      1 0 1 1
+    + 0 1 1 0
+    ---------
+      1 0 0 0 1
+
+The 4-bit result is \`0001\` with a **carry out** of 1. Read as unsigned 4-bit, the stored value is 1; read with the carry, the answer is 17.
+
+**Subtraction by adding the two’s complement:** compute \`A − B\` as \`A + (two’s complement of B)\` and **discard the final carry out**.
+
+\`7 − 3\` in 4 bits:
+
+    0111
+  + 1101   (two's complement of 0011)
+  ------
+  1 0100   → discard carry → 0100 = 4
+
+\`3 − 7\` in 4 bits:
+
+    0011
+  + 1001   (two's complement of 0111)
+  ------
+    1100   → −4
+
+The same hardware adder performs both addition and subtraction; subtraction only needs to invert B and set the carry-in to 1.
+
+## 8. Sign extension vs zero extension
+
+When a value moves to a wider register, you must preserve its meaning.
+
+- **Zero extension** (unsigned): fill the new high bits with 0.
+- **Sign extension** (signed): copy the **sign bit** into every new high bit.
+
+\`−52\` in 8 bits is \`1100 1100\` (CCh).
+
+| Target | Extension | Result |
+|---|---|---|
+| 16-bit signed | sign-extend | \`1111 1111 1100 1100\` = FF CCh |
+| 16-bit unsigned | zero-extend | \`0000 0000 1100 1100\` = 00 CCh |
+
+The signed value must become FFCC; writing 00CC would turn −52 into +204. The 8086 instructions \`CBW\` (byte→word) and \`CWD\` (word→doubleword) perform sign extension automatically.
+
+**Truncation** is the reverse and is dangerous: dropping high bits changes the value unless the number fits.
+
+## 9. Bitwise operations and masks
+
+| Operation | Effect | Typical use |
+|---|---|---|
+| **AND** | Keeps bits where the mask has 1, clears where 0 | Extract a field, test a bit |
+| **OR** | Sets bits where the mask has 1 | Turn flags on |
+| **XOR** | Inverts bits where the mask has 1 | Toggle bits |
+| **NOT** | Inverts every bit | One’s complement |
+| **SHL / SAL** | Shift left, fill with 0 | Multiply by 2ⁿ |
+| **SHR** | Shift right, fill with 0 | Divide **unsigned** by 2ⁿ |
+| **SAR** | Shift right, copy the sign bit | Divide **signed** by 2ⁿ |
+
+Examples with \`AL = 1011 0110\`:
+
+- \`AND AL, 0Fh\` → \`0000 0110\`: keeps the low nibble.
+- \`OR AL, 80h\` → \`1011 0110\` (already set) or sets the high bit.
+- \`XOR AL, 0FFh\` → \`0100 1001\`: one’s complement.
+- \`XOR AX, AX\` → 0: the fastest way to clear a register.
+- \`SHL AL, 1\` → \`0110 1100\` with carry out 1.
+
+**ASCII and BCD.** The character \`'0'\` is \`30h\`, \`'9'\` is \`39h\`, so the numeric digit equals the ASCII code minus \`30h\`. \`'A'\` is \`41h\`. In **packed BCD**, one byte holds two decimal digits, so \`95\` is \`1001 0101\`. Packed BCD is not the same as binary: \`95h\` in BCD means ninety-five, but \`95h\` as binary is 149.
+
+## 10. Worked conversions and overflow checks
+
+**Decimal −100 to 8-bit two’s complement:**
+
+1. \`100 = 0110 0100\`
+2. invert → \`1001 1011\`
+3. add 1 → \`1001 1100\` = 9Ch
+
+**Back from 9Ch:** sign bit is 1, so invert and add 1: \`0110 0011 + 1 = 0110 0100 = 100\`; the value is −100.
+
+**Overflow decision table for signed addition:**
+
+| Sign of A | Sign of B | Sign of result | Overflow? |
+|---|---|---|---|
+| + | + | + | No |
+| + | + | − | **Yes** |
+| − | − | − | No |
+| − | − | + | **Yes** |
+| mixed | mixed | either | No |
+
+**Carry vs overflow.** Carry out is about **unsigned** range; overflow flag is about **signed** range. \`200 + 100\` in 8 bits sets carry and stores 44, but it is not a signed overflow if you interpret the operands as signed. \`100 + 50\` sets overflow (150 > 127) and may or may not set carry. The two flags answer different questions.
+
+**A special case:** negating −128 in 8 bits gives −128 again, because +128 is not representable. The operation overflows even though it looks harmless.
+
+## 11. Exam traps
+
+- One hex digit is **exactly 4 bits**; group from the **right** when converting binary to hex.
+- The signed range is **asymmetric**: −128 … 127, not −127 … 127.
+- There is **one zero** in two’s complement, but two zeros in sign–magnitude and one’s complement.
+- **Carry ≠ overflow.** Carry is unsigned; overflow is signed.
+- **Sign extension ≠ zero extension**; use sign extension for signed values.
+- \`SHR\` is a logical shift (fills 0); \`SAR\` is arithmetic (copies the sign).
+- **BCD ≠ binary.** \`25h\` in BCD is twenty-five; as binary it is 37.
+- Negating the most negative value (−128, −32768) overflows.
 `,
       keyTerms: [
         { term: 'Bit', definition: 'A single binary digit, 0 or 1.' },
@@ -406,6 +512,106 @@ This overlap is a simple form of **pipelining**, which improves throughput.
 - **PUSH** decrements SP by 2 and stores a word.
 - **POP** loads a word and increments SP by 2.
 - The stack is used for **procedure calls**, **interrupts** and temporary storage.
+
+## 8. Physical address, traced
+
+The formula \`physical = segment × 10H + offset\` is really "shift left four bits, then add". Work it in hex, never in decimal:
+
+| Segment | Offset | Segment × 10H | Physical |
+|---|---|---|---|
+| \`1234H\` | \`0010H\` | \`12340H\` | \`12350H\` |
+| \`2000H\` | \`0100H\` | \`20000H\` | \`20100H\` |
+| \`0000H\` | \`FFFFH\` | \`00000H\` | \`0FFFFH\` |
+| \`FFFFH\` | \`FFFFH\` | \`FFFF0H\` | \`10FFEFH\` |
+
+The last row is the key surprise: \`FFFF:FFFF\` needs **21 bits** to express, but the 8086 address bus has only 20, so it **wraps around** to \`0FFEFH\` on the chip. This is the famous **A20 line** quirk.
+
+**Many pairs name the same byte.** \`1000:0010\`, \`1001:0000\` and \`0FFF:0020\` all give \`10010H\`. Segments **overlap**: segment 2 starts only 16 bytes after segment 1, not after 64 KB. So "the segment" does not own a fixed 64 KB region — it is just a base, and the offset is added to it.
+
+Two consequences for exams:
+
+- The same physical address has **multiple segment:offset representations**; the question "is this address unique?" is answered *no*.
+- \`segment:offset\` notation is written with a colon, and the physical address is always **20 bits** (five hex digits).
+
+**Reverse problem — find the offset:** given \`DS = 3A00H\` and physical \`3A123H\`, the offset is \`3A123H − 3A000H = 0123H\`.
+
+## 9. Flags, traced
+
+Flags are individual bits in the 16-bit FLAGS register, and each instruction updates only some of them. Trace \`ADD AL, BL\` with \`AL = 0F0H\` and \`BL = 20H\`:
+
+    AL = 1111 0000
+    BL = 0010 0000
+    ----------------
+         1 0001 0000   → AL = 10H, carry out = 1
+
+Result = \`10H\` = 16.
+
+| Flag | Value | Why |
+|---|---|---|
+| **CF** | 1 | A carry left bit 7 |
+| **ZF** | 0 | Result is not zero |
+| **SF** | 0 | Bit 7 of the 8-bit result is 0 |
+| **PF** | 0 | \`0001 0000\` has one 1-bit → odd parity |
+| **AF** | 0 | No carry from bit 3 to bit 4 |
+| **OF** | 0 | Both operands "positive" as signed, result positive |
+
+Now \`ADD AL, BL\` with \`AL = 7FH\` and \`BL = 01H\`:
+
+    0111 1111 + 0000 0001 = 1000 0000 = 80H
+
+Interpreted as signed, \`+127 + 1 = −128\`: two positives produced a negative, so **OF = 1**. But **CF = 0**, because no carry left the byte. This is the cleanest illustration that **CF and OF are independent**.
+
+\`SUB\` sets CF as a **borrow**: \`05H − 07H\` gives \`FEH\` with \`CF = 1\` and \`SF = 1\`.
+
+\`CMP\` is a subtraction that only updates flags. \`CMP AL, 5\` followed by \`JE\` jumps when \`AL = 5\`, because \`ZF = 1\`.
+
+**PF is about the low byte only**, and it is set for an **even** number of 1-bits — an easy trap since it is called the *parity* flag but is set on *even* parity.
+
+## 10. The stack, traced
+
+The stack is a **LIFO** region in SS. SP always points at the last word pushed.
+
+Start: \`SS = 1000H\`, \`SP = 0100H\`, so the top of stack is physical \`10100H\`.
+
+**\`PUSH AX\` with \`AX = 1234H\`:**
+
+1. \`SP = 0100H − 2 = 00FEH\`
+2. Store \`1234H\` at \`SS:00FEH\` (low byte \`34H\` at \`10 0FEH\`, high byte \`12H\` at \`100FFH\`).
+
+**Second \`PUSH BX\` with \`BX = 5678H\`:** \`SP = 00FCH\`, memory at \`100FCH\` holds \`5678H\`.
+
+**\`POP CX\`:** read the word at \`SS:SP\` (\`5678H\`), then \`SP = 00FEH\`. **\`POP DX\`:** read \`1234H\`, \`SP = 0100H\`.
+
+Pushing and popping the same number of words restores SP exactly — this is why procedures can be balanced.
+
+Three stack facts that questions target:
+
+- PUSH/POP move by **2**, because the 8086 stack is **word-oriented**.
+- PUSH stores the **high byte at the higher address** (little-endian word order).
+- \`PUSH\` of an immediate and \`PUSH\` of a segment register are legal; \`POP CS\` is **not**.
+- \`CALL\` pushes the **return address** (IP, and CS for far calls); \`RET\` pops it. \`INT\` pushes **FLAGS, CS, IP** in that order, which is why \`IRET\` restores all three.
+
+## 11. BIU, EU and the instruction queue
+
+The 8086 has two independent units, so it can **fetch the next instruction while executing the current one**.
+
+- The **BIU** fills a **6-byte** queue. On the 8086 the queue is 6 bytes; the 8088, with its 8-bit external bus, uses 4 bytes.
+- The **EU** reads instructions from the queue, decodes and executes them.
+- If the EU executes a jump or call, the queue holds stale bytes and is **flushed** — the prefetch advantage disappears. This is why tight loops with few jumps run faster.
+
+This is not full pipelining (there is no overlap of *execution* stages), but it is the first step toward it. The bus is shared, so when the EU needs memory the BIU pauses fetching; this is called a **wait state** situation at the bus level when memory is slow.
+
+## 12. Exam traps
+
+- Physical address = \`segment × 10H + offset\`; a segment can start at **any** paragraph boundary (multiple of 16), so segments **overlap**.
+- Registers are 16-bit but the address bus is 20-bit — **the registers alone cannot hold a physical address**.
+- \`SP\` is an **offset within SS**, not a physical address.
+- \`PUSH\` **decrements** SP first; \`POP\` **reads then increments**. Getting the order backwards breaks every trace question.
+- \`CS\` cannot be loaded with \`MOV\` or \`POP\`; it changes through \`JMP\`, \`CALL\`, \`RET\` and interrupts.
+- \`IP\` cannot be read or written directly by \`MOV\` either — it changes through control-flow instructions.
+- **CF = unsigned carry/borrow; OF = signed overflow.** \`7FH + 1\` sets OF but not CF.
+- **PF = 1 for an even number of 1-bits** in the low byte.
+- The stack grows **downward**, toward lower addresses.
 `,
       keyTerms: [
         { term: '8086', definition: 'A 16-bit Intel microprocessor with 16-bit registers and a 20-bit address bus.' },
@@ -737,6 +943,108 @@ A minimal 8086 program:
     END START
 
 The segment registers cannot be loaded with an immediate value directly; load a general register first, then move it into DS.
+
+## 8. Effective address, worked
+
+The **effective address (EA)** is the offset computed inside the brackets: base + index + displacement. The **segment** is chosen separately.
+
+Given \`BX = 1000H\`, \`BP = 2000H\`, \`SI = 0200H\`, \`DI = 0300H\`, \`DS = 2000H\`, \`SS = 3000H\`:
+
+| Instruction | EA | Segment | Physical |
+|---|---|---|---|
+| \`MOV AX, [BX+4]\` | \`1004H\` | DS | \`20000H + 1004H = 21004H\` |
+| \`MOV AX, [BP+4]\` | \`2004H\` | **SS** | \`30000H + 2004H = 32004H\` |
+| \`MOV AX, [BX+SI]\` | \`1200H\` | DS | \`21200H\` |
+| \`MOV AX, [BP+DI+8]\` | \`2308H\` | **SS** | \`32308H\` |
+| \`MOV AX, [SI]\` | \`0200H\` | DS | \`20200H\` |
+
+The rule to memorise: **BP (and anything combined with BP) defaults to SS; everything else defaults to DS.** An override prefix such as \`MOV AX, SS:[BX]\` or \`MOV AX, DS:[BP]\` changes it for that one instruction.
+
+Legal combinations are limited. You may add **one base** (BX or BP) and **one index** (SI or DI), plus a displacement. \`[BX+BP]\` and \`[SI+DI]\` are **illegal** — two bases or two indexes cannot be combined.
+
+## 9. LEA vs MOV
+
+\`LEA\` (Load Effective Address) computes the **offset** and stores it, without touching memory:
+
+    LEA SI, [BX+4]      ; SI = BX + 4 (an address)
+    MOV SI, [BX+4]      ; SI = the contents of memory at BX+4
+
+Those two lines differ by the brackets. \`LEA\` is the only way to compute an address arithmetically without reading memory, and it is faster than \`MOV SI, BX\` + \`ADD SI, 4\` because it does the addition as part of the instruction.
+
+\`OFFSET\` is an **assembler-time** operator: \`MOV SI, OFFSET msg\` stores the address of the label directly in the instruction. \`LEA SI, msg\` computes the same address at run time. Use \`OFFSET\` for simple labels in the same segment; use \`LEA\` when the address must be calculated.
+
+## 10. Data directives and memory layout
+
+Directives reserve and initialise memory. They do not generate CPU instructions.
+
+    num   DB 10              ; 1 byte  = 0AH
+    val   DW 1234H           ; 2 bytes = 34H then 12H
+    arr   DW 100, 200, 300   ; 6 bytes
+    buf   DB 5 DUP(0)        ; 5 zero bytes
+    name  DB 'AB'            ; 41H, 42H
+    const EQU 64             ; no memory at all
+
+The 8086 is **little-endian**: the low byte of a word sits at the lower address. So \`DW 1234H\` stores \`34H\` first, \`12H\` second.
+
+\`DUP\` repeats a value: \`DB 10 DUP(?)\` reserves ten uninitialised bytes (\`?\` means "no initial value"). This is how arrays and buffers are declared.
+
+Sizes matter: \`DW 100\` stores \`64H\` as two bytes \`64H 00H\`, not as the ASCII characters \`'1' '0' '0'\`. Storing text requires \`DB '100'\` (\`31H 30H 30H\`). Mixing the two is a common source of garbage on screen.
+
+## 11. A procedure call, traced
+
+    CALL SUBR        ; near call
+    ...
+    SUBR PROC
+        PUSH AX
+        MOV AX, 0
+        POP AX
+        RET
+    SUBR ENDP
+
+At \`CALL SUBR\`, with \`CS = 1000H\` and \`IP = 0200H\`:
+
+1. The CPU has already advanced IP past the \`CALL\`, say \`IP = 0203H\`.
+2. **Push IP** (\`0203H\`) — for a **near** call only IP is pushed; SP = SP − 2.
+3. Load \`IP = SUBR\`'s offset (in the same segment).
+4. \`RET\` pops \`0203H\` back into IP, so execution continues after the call.
+
+A **far** call pushes **CS then IP** (SP = SP − 4) and also loads a new CS. \`RETF\` pops both.
+
+Inside \`SUBR\`, \`PUSH AX … POP AX\` preserves AX across the procedure. This save-and-restore pattern is why SP must be balanced: if a procedure pushes twice and pops once, every later \`RET\` returns to the wrong address and the program crashes.
+
+## 12. Interrupts, traced
+
+An interrupt is a hardware or software **forced call** to a fixed handler.
+
+- \`INT n\` pushes **FLAGS**, then **CS**, then **IP** (6 bytes total), clears **IF** and **TF**, and jumps to the handler.
+- The handler address is read from the **interrupt vector table** at the bottom of memory: the vector for \`INT n\` is at \`0000:(n × 4)\`. It holds 4 bytes — IP first, then CS.
+- \`IRET\` pops IP, CS and FLAGS, restoring the interrupted program exactly.
+
+Example: \`INT 21H\` uses vector \`21H × 4 = 84H\`, so its IP is at \`0000:0084H\` and its CS at \`0000:0086H\`.
+
+Differences from \`CALL\`:
+
+| | \`CALL\` | \`INT n\` |
+|---|---|---|
+| What is pushed | return address | FLAGS + return address |
+| Destination | an address in the program | a vector from the table |
+| Return instruction | \`RET\` / \`RETF\` | \`IRET\` |
+| IF flag | unchanged | **cleared** (interrupts disabled) |
+
+The 8086 also has **hardware** interrupts (NMI on pin 6, INTR through the 8259) and **exceptions** such as divide-by-zero (\`INT 0\`). All of them end with \`IRET\`.
+
+## 13. Exam traps
+
+- **Memory-to-memory is never allowed**; use a register in between.
+- Operands must be the **same size**. \`MOV AL, BX\` is invalid; use \`MOV AX, BX\` or \`MOV AL, BL\`.
+- \`MOV CS, …\` and \`MOV …, IP\` are illegal; \`CS\`/\`IP\` change only through control-flow instructions.
+- **Segment registers cannot take an immediate**: \`MOV DS, 1000H\` is invalid. Use \`MOV AX, 1000H\` then \`MOV DS, AX\`.
+- In \`[BP+…]\` the default segment is **SS**, not DS.
+- \`[BX+BP]\` and \`[SI+DI]\` are **illegal** combinations.
+- \`LEA\` loads the **address**; \`MOV\` with brackets loads the **contents**.
+- \`DW\` stores a **binary word** (little-endian); \`DB '12'\` stores **ASCII characters**. They are not interchangeable.
+- \`PUSH\` of a **byte** is not available on the 8086; only words.
+- \`INT n\` pushes **three** registers and is undone by \`IRET\`, not \`RET\`.
 `,
       keyTerms: [
         { term: 'Mnemonic', definition: 'The symbolic name of an instruction, such as MOV, ADD or JMP.' },
@@ -1077,6 +1385,96 @@ It is equivalent to DEC CX followed by JNZ. If CX starts at 0, LOOP wraps around
 **DIV BL** with AX = 0095H, BL = 15H:
 
     95H ÷ 15H = 7 remainder 2 → AL = 07H, AH = 02H
+
+## 10. Which flags does each instruction change?
+
+Not every instruction updates every flag, and exam questions love the exceptions.
+
+| Instruction | CF | OF | ZF/SF/PF |
+|---|---|---|---|
+| \`ADD\`, \`SUB\`, \`CMP\` | ✓ | ✓ | ✓ |
+| \`ADC\`, \`SBB\` | ✓ | ✓ | ✓ |
+| \`INC\`, \`DEC\` | **unchanged** | ✓ | ✓ |
+| \`NEG\` | ✓ (0 unless operand 0) | ✓ | ✓ |
+| \`MUL\`, \`IMUL\` | ✓ (high half ≠ 0) | ✓ | undefined |
+| \`DIV\`, \`IDIV\` | undefined | undefined | undefined |
+| \`AND\`, \`OR\`, \`XOR\`, \`TEST\` | **CF = 0, OF = 0** | 0 | ✓ |
+| \`NOT\` | **no flags affected** | — | — |
+| \`SHL\`, \`SHR\`, \`SAR\` | ✓ | ✓ | ✓ |
+| \`ROL\`, \`ROR\` | ✓ | ✓ | unaffected |
+
+\`INC\`/\`DEC\` leave CF alone so they can be used inside multi-word loops without destroying a carry. \`XOR AX, AX\` clears all three of CF, OF and the result flags — that is why it is the idiomatic way to zero a register.
+
+## 11. Multi-word arithmetic, traced
+
+To add two 32-bit numbers held as high:low pairs, chain \`ADD\` with \`ADC\`:
+
+    ; (DX:AX) = 1234:5678H, (CX:BX) = 0000:9ABCH
+    ADD AX, BX      ; low words: 5678H + 9ABCH = F134H, CF = 1
+    ADC DX, CX      ; high words: 1234H + 0000H + 1 = 1235H
+
+Result \`DX:AX = 1235:F134H\`, which is \`12345678H + 9ABCH\`.
+
+Subtraction uses \`SUB\` then \`SBB\`:
+
+    SUB AX, BX      ; borrow propagates into CF
+    SBB DX, CX      ; includes that borrow
+
+This works because **CF is the only bridge between the words**. Forgetting the \`ADC\`/\`SBB\` and using \`ADD\`/\`SUB\` on both halves gives an answer that is wrong by one whenever the low word carries.
+
+## 12. Signed vs unsigned jumps
+
+The same comparison needs **different jumps** depending on interpretation.
+
+With \`AL = 0FFH\` and \`BL = 01H\`, execute \`CMP AL, BL\`:
+
+- **Unsigned**: \`255 > 1\`, so \`JA\` jumps and \`JB\` does not.
+- **Signed**: \`−1 < 1\`, so \`JL\` jumps and \`JG\` does not.
+
+So after \`CMP\`:
+
+| Question | Unsigned | Signed |
+|---|---|---|
+| Greater? | \`JA\` (CF=0 and ZF=0) | \`JG\` (ZF=0 and SF=OF) |
+| Greater or equal? | \`JAE\` (CF=0) | \`JGE\` (SF=OF) |
+| Less? | \`JB\` (CF=1) | \`JL\` (SF≠OF) |
+| Less or equal? | \`JBE\` (CF=1 or ZF=1) | \`JLE\` (ZF=1 or SF≠OF) |
+| Equal? | \`JE\` | \`JE\` |
+
+**Equality jumps are shared**; only the ordering jumps differ. Choosing \`JA\` for signed data is one of the most common exam mistakes, because the flags look plausible but mean a different comparison.
+
+## 13. Loop patterns
+
+\`LOOP\` is exactly \`DEC CX\` + \`JNZ\`:
+
+    MOV CX, 5
+again:
+    ...
+    LOOP again        ; CX = 4,3,2,1,0 → 5 iterations
+
+A count of 0 is dangerous: \`LOOP\` decrements first, so CX = 0 becomes FFFFH and the loop runs **65,536** times.
+
+Other loop forms:
+
+- **\`LOOPE\` / \`LOOPZ\`** — continue while \`CX ≠ 0\` **and** \`ZF = 1\`.
+- **\`LOOPNE\` / \`LOOPNZ\`** — continue while \`CX ≠ 0\` **and** \`ZF = 0\`.
+- \`JCXZ label\` — jump if CX is already zero; used to guard a loop before entering it.
+
+A pre-tested loop avoids the zero problem with \`JCXZ\`; a post-tested loop (the pattern above) always executes at least once.
+
+## 14. Exam traps
+
+- **\`INC\`/\`DEC\` do not touch CF**, but they do set ZF, SF and OF.
+- \`CMP\` and \`TEST\` change **flags only** — the operands are untouched.
+- 8-bit \`MUL\` writes **AX**, overwriting AH; 16-bit \`MUL\` writes **DX:AX**.
+- 8-bit \`DIV\` divides **AX** (not AL) and leaves the remainder in **AH**.
+- \`DIV\` by zero, or a quotient too big for AL/AX, raises a **divide error** interrupt — it does not set a flag.
+- \`SHL\` multiplies by 2 per shift but shifts **CF** out one bit at a time.
+- \`SHR\` fills with 0 and is for **unsigned** division; \`SAR\` copies the sign and is for **signed**.
+- \`ROR\`/\`ROL\` do not change SF, ZF or PF.
+- **\`JA\`/\`JB\` are unsigned; \`JG\`/\`JL\` are signed.** Equality jumps are the same for both.
+- \`LOOP\` with \`CX = 0\` runs 65,536 times, not zero.
+- \`ADC\`/\`SBB\` are *not* optional in multi-word arithmetic — CF is the carry between halves.
 `,
       keyTerms: [
         { term: 'ADC', definition: 'Add with carry: destination = destination + source + CF.' },

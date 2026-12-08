@@ -78,8 +78,149 @@ export const microprocessorExtras: Record<string, ChapterExtra> = {
 - Hex → binary: فك كل hex digit إلى 4 bits.
 - Binary → hex: جمّع الـ bits رباعيات من **اليمين**.
 - Decimal → hex: اقسم متكرر على 16 واقرأ البواقي من تحت لفوق.
-- Two’s complement negation: اعكس كل الـ bits وضيف 1.`,
+- Two’s complement negation: اعكس كل الـ bits وضيف 1.
+
+## 7. الحساب الثنائي خطوة بخطوة
+
+**قواعد الجمع:** \`0+0=0\`، \`1+0=1\`، \`0+1=1\`، \`1+1=10\` (اكتب 0 وcarry 1)، \`1+1+1=11\` (اكتب 1 وcarry 1).
+
+اجمع \`1011\` و\`0110\` (11 + 6):
+
+      1 0 1 1
+    + 0 1 1 0
+    ---------
+      1 0 0 0 1
+
+الناتج في 4 bits هو \`0001\` مع **carry out** قيمته 1. لو قرأته unsigned 4-bit القيمة المخزنة 1؛ ولو حسبت الـ carry الإجابة 17.
+
+**الطرح بجمع الـ two’s complement:** احسب \`A − B\` كـ \`A + (two’s complement of B)\` و**ارمي الـ carry out الأخير**.
+
+\`7 − 3\` في 4 bits:
+
+    0111
+  + 1101   (two's complement of 0011)
+  ------
+  1 0100   → discard carry → 0100 = 4
+
+\`3 − 7\` في 4 bits:
+
+    0011
+  + 1001   (two's complement of 0111)
+  ------
+    1100   → −4
+
+نفس الـ adder بيجمع ويطرح؛ الطرح بس محتاج يعكس B ويخلي carry-in = 1.
+
+## 8. Sign extension مقابل Zero extension
+
+لما قيمة تتنقل لـ register أوسع، لازم تحافظ على معناها.
+
+- **Zero extension** (unsigned): املأ البتات العليا الجديدة بأصفار.
+- **Sign extension** (signed): انسخ **بت الإشارة** في كل بتة عليا جديدة.
+
+\`−52\` في 8 bits هو \`1100 1100\` (CCh).
+
+| الهدف | الامتداد | الناتج |
+|---|---|---|
+| 16-bit signed | sign-extend | \`1111 1111 1100 1100\` = FF CCh |
+| 16-bit unsigned | zero-extend | \`0000 0000 1100 1100\` = 00 CCh |
+
+القيمة الموقعة لازم تبقى FFCC؛ وكتابة 00CC هتحوّل −52 إلى +204. تعليمات 8086 زي \`CBW\` (byte→word) و\`CWD\` (word→doubleword) بتعمل sign extension تلقائيًا.
+
+**Truncation** العكس وخطر: إسقاط البتات العليا بيغيّر القيمة إلا لو الرقم داخل في المدى.
+
+## 9. العمليات البتية والـ Masks
+
+| العملية | التأثير | الاستخدام |
+|---|---|---|
+| **AND** | بيسيب البتات اللي الماسك فيها 1، وبيصفّر اللي فيه 0 | استخراج field أو اختبار بتة |
+| **OR** | بيشغّل البتات اللي الماسك فيها 1 | تشغيل flags |
+| **XOR** | بيعكس البتات اللي الماسك فيها 1 | Toggle للبتات |
+| **NOT** | بيعكس كل بتة | One’s complement |
+| **SHL / SAL** | إزاحة شمال مع تعبئة 0 | الضرب في 2ⁿ |
+| **SHR** | إزاحة يمين مع تعبئة 0 | قسمة **unsigned** على 2ⁿ |
+| **SAR** | إزاحة يمين مع نسخ بت الإشارة | قسمة **signed** على 2ⁿ |
+
+أمثلة بـ \`AL = 1011 0110\`:
+
+- \`AND AL, 0Fh\` → \`0000 0110\`: بيسيب الـ nibble السفلي.
+- \`OR AL, 80h\` → بيشغّل البتة العليا.
+- \`XOR AL, 0FFh\` → \`0100 1001\`: one’s complement.
+- \`XOR AX, AX\` → 0: أسرع طريقة لتصفير register.
+- \`SHL AL, 1\` → \`0110 1100\` مع carry out = 1.
+
+**ASCII وBCD.** الحرف \`'0'\` هو \`30h\`، و\`'9'\` هو \`39h\`، فالرقم يساوي كود ASCII ناقص \`30h\`. و\`'A'\` هو \`41h\`. في **packed BCD**، البايت الواحد بيشيل رقمين عشريين، فـ \`95\` هو \`1001 0101\`. والـ packed BCD مش نفس الـ binary: \`95h\` في BCD معناها خمسة وتسعون، لكن \`95h\` كـ binary = 149.
+
+## 10. تحويلات محلولة وفحص الـ Overflow
+
+**من −100 إلى 8-bit two’s complement:**
+
+1. \`100 = 0110 0100\`
+2. اقلب → \`1001 1011\`
+3. ضيف 1 → \`1001 1100\` = 9Ch
+
+**الرجوع من 9Ch:** بت الإشارة 1، فاقلب وضيف 1: \`0110 0011 + 1 = 0110 0100 = 100\`؛ والقيمة −100.
+
+**جدول قرار الـ Overflow في الجمع الموقّع:**
+
+| إشارة A | إشارة B | إشارة الناتج | Overflow؟ |
+|---|---|---|---|
+| + | + | + | لأ |
+| + | + | − | **أيوه** |
+| − | − | − | لأ |
+| − | − | + | **أيوه** |
+| mixed | mixed | أي حاجة | لأ |
+
+**Carry مقابل Overflow.** الـ carry out بخصوص المدى **unsigned**؛ والـ overflow flag بخصوص المدى **signed**. \`200 + 100\` في 8 bits بيشغّل carry ويخزن 44، لكنه مش signed overflow لو فسرت المعاملات كـ signed. و\`100 + 50\` بيشغّل overflow (150 > 127) وممكن يشغّل carry أو لأ. الـ flagين بيجاوبوا على سؤالين مختلفين.
+
+**حالة خاصة:** عكس −128 في 8 bits بيرجع −128 تاني، لأن +128 مش ممثل. العملية بتعمل overflow رغم إنها شكلها بسيطة.
+
+## 11. فخاخ الامتحان
+
+- رقم hex واحد = **4 bits بالظبط**؛ وجمّع من **اليمين** لما تحول من binary لـ hex.
+- المدى الموقّع **غير متماثل**: −128 … 127، مش −127 … 127.
+- فيه **صفر واحد** في two’s complement، لكن صفرين في sign–magnitude وone’s complement.
+- **Carry ≠ overflow.** الـ carry unsigned؛ والـ overflow signed.
+- **Sign extension ≠ zero extension**؛ استخدم sign extension للقيم الموقعة.
+- \`SHR\` إزاحة منطقية (تعبئة 0)؛ و\`SAR\` حسابية (تنسخ الإشارة).
+- **BCD ≠ binary.** \`25h\` في BCD خمسة وعشرين؛ وكـ binary 37.
+- عكس أصغر قيمة سالبة (−128، −32768) بيعمل overflow.
+`,
     examples: [
+      {
+        title: 'Bit masks and packed BCD',
+        kind: 'problem',
+        caption: 'Apply logical masks, then decode a BCD byte.',
+        captionAr: 'طبّق الأقنعة المنطقية، وبعدين فك بايت BCD.',
+        solution: `Start with \`AL = 1011 0110\`.
+
+1. \`AND AL, 0Fh\` → \`0000 0110\` = 06H. AND keeps only the bits where the mask has 1, so the low nibble survives and the high nibble is cleared.
+2. \`OR AL, 80h\` → sets bit 7, giving \`1011 0110\` (it was already 1, so no visible change).
+3. \`XOR AL, 0FFh\` → \`0100 1001\` = 49H. XOR with all ones is a one's complement.
+4. \`TEST AL, 01h\` checks bit 0 without changing AL: ZF = 1 when the bit is 0.
+
+Now decode the packed BCD byte \`95H = 1001 0101\`:
+
+- high nibble \`1001\` = 9
+- low nibble \`0101\` = 5
+- so the byte means **ninety-five**.
+
+But the same bit pattern read as binary is \`128 + 16 + 4 + 1 = 149\`. **BCD is a decimal encoding, not a number base** — this is the trap. To add BCD correctly you add as binary and then run \`DAA\` (decimal adjust after addition) to fix nibbles that exceeded 9.`,
+        solutionAr: `ابدأ بـ \`AL = 1011 0110\`.
+
+1. \`AND AL, 0Fh\` → \`0000 0110\` = 06H. الـ AND بيسيب البتات اللي الماسك فيها 1، فالـ nibble السفلي بيفضل والعلوي بيتصفّر.
+2. \`OR AL, 80h\` → بيشغّل البتة 7، فتدّي \`1011 0110\` (كانت 1 أصلًا، فمفيش تغيير ظاهر).
+3. \`XOR AL, 0FFh\` → \`0100 1001\` = 49H. الـ XOR مع كل الآحاد = one's complement.
+4. \`TEST AL, 01h\` بتفحص البتة 0 من غير ما تغيّر AL: ZF = 1 لما البتة تبقى 0.
+
+دلوقتي فك بايت الـ packed BCD \`95H = 1001 0101\`:
+
+- الـ nibble العلوي \`1001\` = 9
+- الـ nibble السفلي \`0101\` = 5
+- فالبايت معناه **خمسة وتسعين**.
+
+لكن نفس نمط البتات لو قريته binary = \`128 + 16 + 4 + 1 = 149\`. **BCD ترميز عشري، مش نظام عدّ** — وده الفخ. عشان تجمع BCD صح، بتجمع binary وبعدين تشغّل \`DAA\` (decimal adjust after addition) عشان تصلّح الـ nibbles اللي عدّت 9.`,
+      },
       {
         title: "Two's complement of 8-bit numbers",
         kind: 'problem',
@@ -256,8 +397,143 @@ Result: \`0011 1111 1000\`.
 - **SP** بيشير لقمة الـ stack.
 - **PUSH** بتنقص SP بمقدار 2 وتخزن word.
 - **POP** بتحمّل word وتزيد SP بمقدار 2.
-- الـ stack بيستخدم في **procedure calls** و**interrupts** والتخزين المؤقت.`,
+- الـ stack بيستخدم في **procedure calls** و**interrupts** والتخزين المؤقت.
+
+## 8. العنوان الفيزيائي خطوة بخطوة
+
+القانون \`physical = segment × 10H + offset\` معناه عمليًا "زحزح 4 bits شمال، وبعدين اجمع". اشتغل بالـ hex، مش بالعشري:
+
+| Segment | Offset | Segment × 10H | Physical |
+|---|---|---|---|
+| \`1234H\` | \`0010H\` | \`12340H\` | \`12350H\` |
+| \`2000H\` | \`0100H\` | \`20000H\` | \`20100H\` |
+| \`0000H\` | \`FFFFH\` | \`00000H\` | \`0FFFFH\` |
+| \`FFFFH\` | \`FFFFH\` | \`FFFF0H\` | \`10FFEFH\` |
+
+الصف الأخير هو المفاجأة المهمة: \`FFFF:FFFF\` محتاج **21 bit**، لكن ناقل عنوان الـ 8086 فيه 20 bit بس، فالعنوان بيلف (**wraps around**) على الشريحة لـ \`0FFEFH\`. دي مشكلة خط **A20** الشهيرة.
+
+**أزواج كتير بتشير لنفس البايت.** \`1000:0010\` و\`1001:0000\` و\`0FFF:0020\` كلهم بيدّوا \`10010H\`. الـ segments **بتتراكب**: الـ segment التاني بيبدأ بعد 16 بايت بس من الأول، مش بعد 64 KB. يعني "الـ segment" مش بيملك منطقة ثابتة 64 KB — هو مجرد base، والـ offset بيتجمع عليه.
+
+نتيجتين للامتحان:
+
+- نفس العنوان الفيزيائي له **أكتر من تمثيل segment:offset**؛ فسؤال "هل العنوان ده فريد؟" إجابته *لأ*.
+- تمثيل \`segment:offset\` بيتكتب بنقطتين، والعنوان الفيزيائي دايمًا **20 bit** (خمس خانات hex).
+
+**المسألة العكسية — هات الـ offset:** لو \`DS = 3A00H\` والعنوان الفيزيائي \`3A123H\`، يبقى الـ offset = \`3A123H − 3A000H = 0123H\`.
+
+## 9. الـ Flags خطوة بخطوة
+
+الـ flags بتات فردية في register الـ FLAGS (16-bit)، وكل تعليمة بتحدّث بعضها بس. تتبع \`ADD AL, BL\` مع \`AL = 0F0H\` و\`BL = 20H\`:
+
+    AL = 1111 0000
+    BL = 0010 0000
+    ----------------
+         1 0001 0000   → AL = 10H, carry out = 1
+
+الناتج \`10H\` = 16.
+
+| Flag | القيمة | ليه |
+|---|---|---|
+| **CF** | 1 | فيه carry طلع من البتة 7 |
+| **ZF** | 0 | الناتج مش صفر |
+| **SF** | 0 | البتة 7 في الناتج 8-bit هي 0 |
+| **PF** | 0 | \`0001 0000\` فيها 1 واحد → parity فردي |
+| **AF** | 0 | مفيش carry من البتة 3 للبتة 4 |
+| **OF** | 0 | المعاملان "موجبان" كـ signed، والناتج موجب |
+
+دلوقتي \`ADD AL, BL\` مع \`AL = 7FH\` و\`BL = 01H\`:
+
+    0111 1111 + 0000 0001 = 1000 0000 = 80H
+
+لو فسرتها signed: \`+127 + 1 = −128\`؛ موجب + موجب = سالب، يبقى **OF = 1**. لكن **CF = 0**، لأن مفيش carry طلع من البايت. ده أوضح مثال إن **CF وOF مستقلين**.
+
+الـ \`SUB\` بيشغّل CF كـ **borrow**: \`05H − 07H\` بيدّي \`FEH\` مع \`CF = 1\` و\`SF = 1\`.
+
+الـ \`CMP\` هو طرح بيحدّث الـ flags بس. \`CMP AL, 5\` بعديه \`JE\` بيقفز لما \`AL = 5\`، لأن \`ZF = 1\`.
+
+**PF بخصوص البايت السفلي بس**، وبيتشغّل لما عدد البتات 1 يكون **زوجي** — فخ سهل لأن اسمها *parity* لكنها بتتشغّل على parity **زوجي**.
+
+## 10. الـ Stack خطوة بخطوة
+
+الـ stack منطقة **LIFO** في SS. وSP بيشير دايمًا لآخر word اتحطت.
+
+البداية: \`SS = 1000H\`، \`SP = 0100H\`، فقمة الـ stack عند \`10100H\`.
+
+**\`PUSH AX\` و\`AX = 1234H\`:**
+
+1. \`SP = 0100H − 2 = 00FEH\`
+2. خزّن \`1234H\` عند \`SS:00FEH\` (البايت السفلي \`34H\` عند \`100FEH\`، والعالي \`12H\` عند \`100FFH\`).
+
+**\`PUSH BX\` تاني و\`BX = 5678H\`:** \`SP = 00FCH\`، والذاكرة عند \`100FCH\` فيها \`5678H\`.
+
+**\`POP CX\`:** اقرأ الـ word عند \`SS:SP\` (\`5678H\`)، وبعدين \`SP = 00FEH\`. و**\`POP DX\`:** اقرأ \`1234H\`، و\`SP = 0100H\`.
+
+لو دفعت وسحبت نفس عدد الـ words، SP بترجع بالظبط — وعشان كده الإجراءات بتتوازن.
+
+تلات حقائق عن الـ stack بتيجي في الأسئلة:
+
+- PUSH/POP بيتحركوا بمقدار **2**، لأن stack الـ 8086 **word-oriented**.
+- PUSH بيخزن **البايت العالي عند العنوان الأعلى** (little-endian word order).
+- \`PUSH\` لـ immediate و\`PUSH\` لـ segment register قانونيين؛ لكن \`POP CS\` **مش** قانوني.
+- \`CALL\` بيدفع **return address** (IP، وCS في الـ far calls)؛ و\`RET\` بيسحبها. و\`INT\` بيدفع **FLAGS ثم CS ثم IP** بالترتيب ده، وعشان كده \`IRET\` بيرجّع التلاتة.
+
+## 11. BIU وEU والـ Instruction Queue
+
+الـ 8086 فيه وحدتين مستقلتين، فبيـ**fetch التعليمة الجاية وهو بينفّذ الحالية**.
+
+- الـ **BIU** بيملأ **queue** بحجم **6 bytes**. في 8086 الـ queue 6 bytes؛ وفي 8088، بناقل خارجي 8-bit، بيكون 4 bytes.
+- الـ **EU** بيقرأ التعليمات من الـ queue، ويفكها وينفذها.
+- لو الـ EU نفّذ jump أو call، الـ queue بيبقى فيه بايتات قديمة وبيتم **flush** — فميزة الـ prefetch بتختفي. عشان كده الـ loops الضيقة اللي فيها jumps قليلة بتشتغل أسرع.
+
+دي مش pipelining كامل (مفيش تداخل بين مراحل *التنفيذ*)، لكنها أول خطوة ناحيته. الـ bus مشترك، فلما الـ EU يحتاج الذاكرة الـ BIU بيوقف الـ fetching؛ وده بيتسبب في **wait states** لو الذاكرة بطيئة.
+
+## 12. فخاخ الامتحان
+
+- العنوان الفيزيائي = \`segment × 10H + offset\`؛ والـ segment ممكن يبدأ عند **أي** paragraph boundary (مضاعف 16)، فالـ segments **بتتراكب**.
+- الـ registers 16-bit لكن ناقل العنوان 20-bit — يعني **الـ registers لوحدها مش قادرة تشيل عنوان فيزيائي**.
+- \`SP\` هو **offset داخل SS**، مش عنوان فيزيائي.
+- \`PUSH\` **بتنقص** SP الأول؛ و\`POP\` **بتقرأ وبعدين تزيد**. عكس الترتيب بيكسر أي سؤال تتبع.
+- \`CS\` مينفعش تتحمل بـ \`MOV\` أو \`POP\`؛ بتتغير عن طريق \`JMP\` و\`CALL\` و\`RET\` والـ interrupts.
+- \`IP\` كمان مينفعش تتقرأ أو تتكتب مباشرة بـ \`MOV\` — بتتغير بتعليمات الـ control flow.
+- **CF = carry/borrow غير موقّع؛ OF = signed overflow.** \`7FH + 1\` بيشغّل OF مش CF.
+- **PF = 1 لما عدد البتات 1 يكون زوجي** في البايت السفلي.
+- الـ stack بينمو **لتحت**، ناحية العناوين الأقل.
+`,
     examples: [
+      {
+        title: 'Physical address and a stack trace',
+        kind: 'problem',
+        caption: 'Convert segment:offset and follow PUSH/POP.',
+        captionAr: 'حوّل segment:offset وتابع PUSH/POP.',
+        solution: `**Part 1 — physical address.** Given \`DS = 2A00H\` and \`SI = 0134H\`:
+
+\`2A00H × 10H = 2A000H\`, then \`2A000H + 0134H = 2A134H\`.
+
+The address has five hex digits, confirming it is a 20-bit value. Note that \`2A00:0134\` and \`2A10:0024\` name the **same byte**, because segments overlap every 16 bytes.
+
+**Part 2 — stack.** Start with \`SS = 3000H\`, \`SP = 0100H\`; the top of stack is \`30100H\`.
+
+1. \`PUSH AX\` with \`AX = 1111H\`: \`SP = 00FEH\`, \`1111H\` stored at \`3000:00FE\`.
+2. \`PUSH BX\` with \`BX = 2222H\`: \`SP = 00FCH\`, \`2222H\` stored at \`3000:00FC\`.
+3. \`POP CX\`: \`CX = 2222H\`, then \`SP = 00FEH\`.
+4. \`POP DX\`: \`DX = 1111H\`, then \`SP = 0100H\`.
+
+The order proves **LIFO**: the last value pushed (BX) is the first popped. SP returns to 0100H because two pushes were matched by two pops.`,
+        solutionAr: `**الجزء الأول — العنوان الفيزيائي.** لو \`DS = 2A00H\` و\`SI = 0134H\`:
+
+\`2A00H × 10H = 2A000H\`، وبعدين \`2A000H + 0134H = 2A134H\`.
+
+العنوان خمس خانات hex، وده بيأكد إنه قيمة 20-bit. لاحظ إن \`2A00:0134\` و\`2A10:0024\` بيشيروا **لنفس البايت**، لأن الـ segments بتتراكب كل 16 بايت.
+
+**الجزء التاني — الـ stack.** ابدأ بـ \`SS = 3000H\` و\`SP = 0100H\`؛ فقمة الـ stack عند \`30100H\`.
+
+1. \`PUSH AX\` و\`AX = 1111H\`: \`SP = 00FEH\`، و\`1111H\` اتخزن عند \`3000:00FE\`.
+2. \`PUSH BX\` و\`BX = 2222H\`: \`SP = 00FCH\`، و\`2222H\` اتخزن عند \`3000:00FC\`.
+3. \`POP CX\`: \`CX = 2222H\`، وبعدين \`SP = 00FEH\`.
+4. \`POP DX\`: \`DX = 1111H\`، وبعدين \`SP = 0100H\`.
+
+الترتيب بيثبت **LIFO**: آخر قيمة اتدفعت (BX) هي أول واحدة اتسحبت. وSP رجعت 0100H لأن دفعتين اتقابلوا بسحبتين.`,
+      },
       {
         title: 'Physical address calculation',
         kind: 'problem',
@@ -442,8 +718,147 @@ The stack grows **downward**; little-endian stores the low byte first.`,
     CODE ENDS
     END START
 
-الـ segment registers مينفعش تتحمل بقيمة immediate مباشرة؛ حمّل general register الأول، وبعدين انقلها إلى DS.`,
+الـ segment registers مينفعش تتحمل بقيمة immediate مباشرة؛ حمّل general register الأول، وبعدين انقلها إلى DS.
+
+## 8. الـ Effective Address خطوة بخطوة
+
+الـ **effective address (EA)** هو الـ offset اللي بيتحسب جوه الأقواس: base + index + displacement. أما الـ **segment** فبيتحدد لوحده.
+
+لو \`BX = 1000H\`، \`BP = 2000H\`، \`SI = 0200H\`، \`DI = 0300H\`، \`DS = 2000H\`، \`SS = 3000H\`:
+
+| التعليمة | EA | Segment | Physical |
+|---|---|---|---|
+| \`MOV AX, [BX+4]\` | \`1004H\` | DS | \`20000H + 1004H = 21004H\` |
+| \`MOV AX, [BP+4]\` | \`2004H\` | **SS** | \`30000H + 2004H = 32004H\` |
+| \`MOV AX, [BX+SI]\` | \`1200H\` | DS | \`21200H\` |
+| \`MOV AX, [BP+DI+8]\` | \`2308H\` | **SS** | \`32308H\` |
+| \`MOV AX, [SI]\` | \`0200H\` | DS | \`20200H\` |
+
+القاعدة اللي تتخزن: **BP (وأي حاجة متجمعة مع BP) افتراضيًا SS؛ وأي حاجة تانية افتراضيًا DS.** والـ override prefix زي \`MOV AX, SS:[BX]\` أو \`MOV AX, DS:[BP]\` بيغيّرها للتعليمة دي بس.
+
+التوليفات القانونية محدودة. تقدر تجمع **base واحد** (BX أو BP) و**index واحد** (SI أو DI) زائد displacement. أما \`[BX+BP]\` و\`[SI+DI]\` فـ**غير قانونيين** — مينفعش تجمع baseين أو indexين.
+
+## 9. LEA مقابل MOV
+
+الـ \`LEA\` (Load Effective Address) بيحسب الـ **offset** ويخزنه، من غير ما يلمس الذاكرة:
+
+    LEA SI, [BX+4]      ; SI = BX + 4 (عنوان)
+    MOV SI, [BX+4]      ; SI = محتوى الذاكرة عند BX+4
+
+الفرق بين السطرين هو الأقواس. الـ \`LEA\` هو الطريقة الوحيدة لحساب عنوان حسابيًا من غير قراءة ذاكرة، وهو أسرع من \`MOV SI, BX\` + \`ADD SI, 4\` لأن الجمع جزء من التعليمة.
+
+الـ \`OFFSET\` عامل **وقت التجميع (assembler-time)**: \`MOV SI, OFFSET msg\` بيحط عنوان الـ label مباشرة في التعليمة. و\`LEA SI, msg\` بيحسب نفس العنوان وقت التشغيل. استخدم \`OFFSET\` للـ labels البسيطة في نفس الـ segment، و\`LEA\` لما العنوان لازم يتحسب.
+
+## 10. الـ Directives وتخطيط الذاكرة
+
+الـ Directives بتحجز ذاكرة وتهيّئها، ومش بتولّد تعليمات CPU.
+
+    num   DB 10              ; 1 byte  = 0AH
+    val   DW 1234H           ; 2 bytes = 34H ثم 12H
+    arr   DW 100, 200, 300   ; 6 bytes
+    buf   DB 5 DUP(0)        ; 5 بايتات أصفار
+    name  DB 'AB'            ; 41H, 42H
+    const EQU 64             ; مفيش ذاكرة خالص
+
+الـ 8086 **little-endian**: البايت السفلي للـ word بيقعد عند العنوان الأقل. فـ \`DW 1234H\` بيخزن \`34H\` الأول وبعده \`12H\`.
+
+الـ \`DUP\` بيكرر قيمة: \`DB 10 DUP(?)\` بيحجز عشرة بايتات من غير تهيئة (\`?\` معناها "مفيش قيمة ابتدائية"). ودي طريقة تعريف الـ arrays والـ buffers.
+
+الأحجام مهمة: \`DW 100\` بيخزن \`64H\` كبايتين \`64H 00H\`، مش كحروف ASCII \`'1' '0' '0'\`. أما تخزين نص فيحتاج \`DB '100'\` (\`31H 30H 30H\`). خلط الاتنين أشهر سبب لكلام غريب على الشاشة.
+
+## 11. استدعاء Procedure خطوة بخطوة
+
+    CALL SUBR        ; near call
+    ...
+    SUBR PROC
+        PUSH AX
+        MOV AX, 0
+        POP AX
+        RET
+    SUBR ENDP
+
+عند \`CALL SUBR\`، و\`CS = 1000H\` و\`IP = 0200H\`:
+
+1. الـ CPU يكون قدقدّم IP بعد الـ \`CALL\`، خلينا نقول \`IP = 0203H\`.
+2. **يدفع IP** (\`0203H\`) — في الـ **near** call بيتدفع IP بس؛ \`SP = SP − 2\`.
+3. يحمّل \`IP\` بـ offset الـ \`SUBR\` (في نفس الـ segment).
+4. الـ \`RET\` بيسحب \`0203H\` ويرجّعها لـ IP، فالتنفيذ يكمل بعد الـ call.
+
+الـ **far** call بيدفع **CS ثم IP** (\`SP = SP − 4\`) وبعدين يحمّل CS جديدة. و\`RETF\` بيسحب الاتنين.
+
+جوه \`SUBR\`، \`PUSH AX … POP AX\` بيحافظ على AX خلال الإجراء. نمط الحفظ والاسترجاع ده هو سبب ضرورة توازن SP: لو procedure دفعت مرتين وسحبت مرة، كل \`RET\` بعدها هيرجع لعنوان غلط والبرنامج هيكراش.
+
+## 12. الـ Interrupts خطوة بخطوة
+
+الـ interrupt هو **call إجباري** (من hardware أو software) لـ handler ثابت.
+
+- \`INT n\` بيدفع **FLAGS** ثم **CS** ثم **IP** (6 بايتات)، وبيصفّر **IF** و**TF**، ويقفز للـ handler.
+- عنوان الـ handler بيتقرأ من **interrupt vector table** في أول الذاكرة: الـ vector بتاع \`INT n\` عند \`0000:(n × 4)\`. وبيشيل 4 بايتات — IP الأول ثم CS.
+- الـ \`IRET\` بيسحب IP وCS وFLAGS، وبيرجّع البرنامج المتقطع بالظبط.
+
+مثال: \`INT 21H\` بيستخدم vector \`21H × 4 = 84H\`، فـ IP بتاعه عند \`0000:0084H\` وCS عند \`0000:0086H\`.
+
+الفروق عن \`CALL\`:
+
+| | \`CALL\` | \`INT n\` |
+|---|---|---|
+| اللي بيتدفع | return address | FLAGS + return address |
+| الوجهة | عنوان في البرنامج | vector من الجدول |
+| تعليمة الرجوع | \`RET\` / \`RETF\` | \`IRET\` |
+| علم IF | ما بيتغيرش | **بيتصفّر** (الـ interrupts بتتعطل) |
+
+الـ 8086 كمان عنده **hardware interrupts** (NMI على الطرف 6، وINTR عن طريق 8259) و**exceptions** زي القسمة على صفر (\`INT 0\`). وكلهم بينتهوا بـ \`IRET\`.
+
+## 13. فخاخ الامتحان
+
+- **memory-to-memory ممنوع دايمًا**؛ لازم register في النص.
+- الـ operands لازم يكونوا **نفس الحجم**. \`MOV AL, BX\` غلط؛ استخدم \`MOV AX, BX\` أو \`MOV AL, BL\`.
+- \`MOV CS, …\` و\`MOV …, IP\` غير قانونيين؛ \`CS\`/\`IP\` بيتغيروا بتعليمات الـ control flow بس.
+- **الـ segment registers مينفعش تاخد immediate**: \`MOV DS, 1000H\` غلط. استخدم \`MOV AX, 1000H\` بعدين \`MOV DS, AX\`.
+- في \`[BP+…]\` الـ segment الافتراضي **SS**، مش DS.
+- \`[BX+BP]\` و\`[SI+DI]\` توليفات **غير قانونية**.
+- \`LEA\` بيحمّل الـ **عنوان**؛ و\`MOV\` مع الأقواس بيحمّل **المحتوى**.
+- \`DW\` بيخزن **word ثنائي** (little-endian)؛ و\`DB '12'\` بيخزن **حروف ASCII**. مش بدائل لبعض.
+- \`PUSH\` لـ **byte** مش موجود في 8086؛ words بس.
+- \`INT n\` بيدفع **تلات** registers وبيترجع بـ \`IRET\`، مش \`RET\`.
+`,
     examples: [
+      {
+        title: 'Memory layout and LEA',
+        kind: 'problem',
+        caption: 'Read little-endian bytes and distinguish address from content.',
+        captionAr: 'اقرأ بايتات little-endian وفرّق بين العنوان والمحتوى.',
+        solution: `Assume the data segment starts at offset 0000H:
+
+    val  DW 1234H       ; 0000: 34 12
+    arr  DW 100, 200    ; 0002: 64 00 C8 00
+    name DB 'AB'        ; 0006: 41 42
+
+Because the 8086 is **little-endian**, \`DW 1234H\` stores \`34H\` at the lower address and \`12H\` at the next one.
+
+- \`MOV AX, val\` loads the **contents**: \`AX = 1234H\`.
+- \`MOV AX, [val]\` is the same access written explicitly.
+- \`LEA SI, val\` loads the **offset**: \`SI = 0000H\`.
+- \`LEA DI, [SI+2]\` gives \`DI = 0002H\`, the address of \`arr\`.
+- \`MOV AX, [DI]\` loads \`AX = 0064H\` = 100, the first element of \`arr\`.
+
+The size of each element matters: \`arr\` is an array of **words**, so the second element is at \`arr + 2\`, not \`arr + 1\`. In a byte array you would add 1 per element.`,
+        solutionAr: `بفرض إن الـ data segment بيبدأ عند offset 0000H:
+
+    val  DW 1234H       ; 0000: 34 12
+    arr  DW 100, 200    ; 0002: 64 00 C8 00
+    name DB 'AB'        ; 0006: 41 42
+
+بما إن الـ 8086 **little-endian**، فـ \`DW 1234H\` بيخزن \`34H\` عند العنوان الأقل و\`12H\` اللي بعده.
+
+- \`MOV AX, val\` بيحمّل **المحتوى**: \`AX = 1234H\`.
+- \`MOV AX, [val]\` نفس الوصول لكن مكتوب صريح.
+- \`LEA SI, val\` بيحمّل **الـ offset**: \`SI = 0000H\`.
+- \`LEA DI, [SI+2]\` بيدّي \`DI = 0002H\`، عنوان \`arr\`.
+- \`MOV AX, [DI]\` بيحمّل \`AX = 0064H\` = 100، أول عنصر في \`arr\`.
+
+حجم كل عنصر مهم: \`arr\` مصفوفة **words**، فالعنصر التاني عند \`arr + 2\`، مش \`arr + 1\`. وفي مصفوفة بايتات كنت هتزيد 1 لكل عنصر.`,
+      },
       {
         title: 'Valid and invalid MOV instructions',
         kind: 'problem',
@@ -648,8 +1063,143 @@ The **effective address** is the offset inside the brackets; the segment comes f
 
 **DIV BL** مع AX = 0095H وBL = 15H:
 
-    95H ÷ 15H = 7 والباقي 2 → AL = 07H, AH = 02H`,
+    95H ÷ 15H = 7 والباقي 2 → AL = 07H, AH = 02H
+
+## 10. أنهي flags بتغيّرها كل تعليمة؟
+
+مش كل تعليمة بتحدّث كل الـ flags، وأسئلة الامتحان بتحب الاستثناءات.
+
+| التعليمة | CF | OF | ZF/SF/PF |
+|---|---|---|---|
+| \`ADD\`, \`SUB\`, \`CMP\` | ✓ | ✓ | ✓ |
+| \`ADC\`, \`SBB\` | ✓ | ✓ | ✓ |
+| \`INC\`, \`DEC\` | **بدون تغيير** | ✓ | ✓ |
+| \`NEG\` | ✓ (صفر إلا لو المعامل 0) | ✓ | ✓ |
+| \`MUL\`, \`IMUL\` | ✓ (لو النصف الأعلى ≠ 0) | ✓ | غير معرّفة |
+| \`DIV\`, \`IDIV\` | غير معرّفة | غير معرّفة | غير معرّفة |
+| \`AND\`, \`OR\`, \`XOR\`, \`TEST\` | **CF = 0 و OF = 0** | 0 | ✓ |
+| \`NOT\` | **ما بتأثرش على أي flag** | — | — |
+| \`SHL\`, \`SHR\`, \`SAR\` | ✓ | ✓ | ✓ |
+| \`ROL\`, \`ROR\` | ✓ | ✓ | ما بتتأثرش |
+
+الـ \`INC\`/\`DEC\` بيسيبوا CF زي ما هو عشان يستخدموا جوه loops متعددة الكلمات من غير ما يدمروا carry. و\`XOR AX, AX\` بيصفّر CF وOF وflags الناتج كلهم — وعشان كده هو الطريقة المعتادة لتصفير register.
+
+## 11. الحساب متعدد الكلمات خطوة بخطوة
+
+عشان تجمع رقمين 32-bit متخزنين كأزواج high:low، اربط \`ADD\` بـ \`ADC\`:
+
+    ; (DX:AX) = 1234:5678H، و(CX:BX) = 0000:9ABCH
+    ADD AX, BX      ; الكلمات السفلية: 5678H + 9ABCH = F134H، CF = 1
+    ADC DX, CX      ; الكلمات العليا: 1234H + 0000H + 1 = 1235H
+
+الناتج \`DX:AX = 1235:F134H\`، وهو \`12345678H + 9ABCH\`.
+
+والطرح بيستخدم \`SUB\` بعدين \`SBB\`:
+
+    SUB AX, BX      ; الـ borrow بينتقل لـ CF
+    SBB DX, CX      ; بيضم الـ borrow ده
+
+ده بيشتغل لأن **CF هو الجسر الوحيد بين الكلمتين**. لو نسيت الـ \`ADC\`/\`SBB\` واستخدمت \`ADD\`/\`SUB\` على النصين، الناتج هيبقى غلط بواحد كل مرة الكلمة السفلية تعمل carry.
+
+## 12. الـ Jumps الموقّعة مقابل غير الموقّعة
+
+نفس المقارنة محتاجة **jumps مختلفة** حسب التفسير.
+
+لو \`AL = 0FFH\` و\`BL = 01H\`، ونفّذت \`CMP AL, BL\`:
+
+- **Unsigned**: \`255 > 1\`، فـ \`JA\` بيقفز و\`JB\` لأ.
+- **Signed**: \`−1 < 1\`، فـ \`JL\` بيقفز و\`JG\` لأ.
+
+يعني بعد \`CMP\`:
+
+| السؤال | Unsigned | Signed |
+|---|---|---|
+| أكبر؟ | \`JA\` (CF=0 وZF=0) | \`JG\` (ZF=0 وSF=OF) |
+| أكبر أو يساوي؟ | \`JAE\` (CF=0) | \`JGE\` (SF=OF) |
+| أصغر؟ | \`JB\` (CF=1) | \`JL\` (SF≠OF) |
+| أصغر أو يساوي؟ | \`JBE\` (CF=1 أو ZF=1) | \`JLE\` (ZF=1 أو SF≠OF) |
+| يساوي؟ | \`JE\` | \`JE\` |
+
+**jumps المساواة مشتركة**؛ اللي بيختلف هي jumps الترتيب بس. اختيار \`JA\` لبيانات موقّعة من أشهر أخطاء الامتحان، لأن الـ flags شكلها معقول لكن معناها مقارنة تانية.
+
+## 13. أنماط الـ Loops
+
+الـ \`LOOP\` هو بالظبط \`DEC CX\` + \`JNZ\`:
+
+    MOV CX, 5
+again:
+    ...
+    LOOP again        ; CX = 4,3,2,1,0 → 5 تكرارات
+
+العدّاد صفر خطر: الـ \`LOOP\` بينقص الأول، فـ CX = 0 بيبقى FFFFH والـ loop بيشتغل **65,536** مرة.
+
+أشكال تانية:
+
+- **\`LOOPE\` / \`LOOPZ\`** — يفضل شغال طول ما \`CX ≠ 0\` **و** \`ZF = 1\`.
+- **\`LOOPNE\` / \`LOOPNZ\`** — يفضل شغال طول ما \`CX ≠ 0\` **و** \`ZF = 0\`.
+- \`JCXZ label\` — يقفز لو CX صفر أصلًا؛ بيتستخدم كحماية قبل الدخول في loop.
+
+الـ pre-tested loop بيتجنب مشكلة الصفر بـ \`JCXZ\`؛ والـ post-tested loop (النمط اللي فوق) بينفّذ مرة واحدة على الأقل.
+
+## 14. فخاخ الامتحان
+
+- **\`INC\`/\`DEC\` مش بيلمسوا CF**، لكن بيضبطوا ZF وSF وOF.
+- \`CMP\` و\`TEST\` بيغيّروا **flags بس** — الـ operands زي ما هم.
+- الـ \`MUL\` 8-bit بيكتب في **AX**، فبيمسح AH؛ والـ 16-bit بيكتب **DX:AX**.
+- الـ \`DIV\` 8-bit بيقسم **AX** (مش AL) ويسيب الباقي في **AH**.
+- \`DIV\` على صفر، أو خارج قسمة أكبر من AL/AX، بيرفع **divide error** interrupt — مش بيضبط flag.
+- \`SHL\` بتضرب في 2 لكل إزاحة لكن بتزحّز **CF** بتة بتة.
+- \`SHR\` بتعبّي بأصفار وهي للقسمة **unsigned**؛ و\`SAR\` بتنسخ الإشارة وهي للـ **signed**.
+- \`ROR\`/\`ROL\` مش بيغيّروا SF ولا ZF ولا PF.
+- **\`JA\`/\`JB\` للـ unsigned؛ و\`JG\`/\`JL\` للـ signed.** أما jumps المساواة فواحدة للاتنين.
+- \`LOOP\` مع \`CX = 0\` بيشتغل 65,536 مرة، مش صفر.
+- \`ADC\`/\`SBB\` مش اختياريين في الحساب متعدد الكلمات — CF هو الـ carry بين النصين.
+`,
     examples: [
+      {
+        title: 'Multi-word addition and signed jumps',
+        kind: 'problem',
+        caption: 'Chain ADD/ADC, then choose JA or JG correctly.',
+        captionAr: 'اربط ADD/ADC، وبعدين اختار JA أو JG صح.',
+        solution: `**Part 1 — 32-bit addition.** Add \`DX:AX = 0001:FFFFH\` and \`CX:BX = 0000:0001H\`:
+
+    ADD AX, BX      ; FFFFH + 0001H = 0000H, CF = 1
+    ADC DX, CX      ; 0001H + 0000H + 1 = 0002H
+
+Result: \`DX:AX = 0002:0000H\`, which equals 131072 in decimal. If you had used \`ADD DX, CX\` instead of \`ADC\`, the high word would stay 0001 and the result would be wrong by exactly the carry.
+
+**Part 2 — signed vs unsigned.** With \`AL = 0FFH\` and \`BL = 01H\`, execute \`CMP AL, BL\`. The subtraction \`FFH − 01H = FEH\` sets:
+
+- \`CF = 0\` (no borrow, because 255 > 1 unsigned)
+- \`SF = 1\` (bit 7 of FEH is 1)
+- \`OF = 0\` (no signed overflow)
+- \`ZF = 0\`
+
+Now:
+- \`JA\` (CF = 0 and ZF = 0) → **jumps**, reading the values as 255 > 1.
+- \`JG\` (ZF = 0 and SF = OF) → **does not jump**, because SF = 1 while OF = 0, meaning −1 is not greater than 1.
+
+Same flags, opposite answers — the interpretation, not the comparison, decides the jump.`,
+        solutionAr: `**الجزء الأول — جمع 32-bit.** اجمع \`DX:AX = 0001:FFFFH\` و\`CX:BX = 0000:0001H\`:
+
+    ADD AX, BX      ; FFFFH + 0001H = 0000H، CF = 1
+    ADC DX, CX      ; 0001H + 0000H + 1 = 0002H
+
+الناتج: \`DX:AX = 0002:0000H\`، وده يساوي 131072 بالعشري. لو استخدمت \`ADD DX, CX\` بدل \`ADC\`، الكلمة العليا هتفضل 0001 والناتج هيبقى غلط بمقدار الـ carry بالظبط.
+
+**الجزء التاني — signed مقابل unsigned.** لو \`AL = 0FFH\` و\`BL = 01H\`، نفّذ \`CMP AL, BL\`. الطرح \`FFH − 01H = FEH\` بيضبط:
+
+- \`CF = 0\` (مفيش borrow، لأن 255 > 1 unsigned)
+- \`SF = 1\` (البتة 7 في FEH = 1)
+- \`OF = 0\` (مفيش signed overflow)
+- \`ZF = 0\`
+
+دلوقتي:
+- \`JA\` (CF = 0 وZF = 0) → **بيقفز**، وبيقرأ القيم كـ 255 > 1.
+- \`JG\` (ZF = 0 وSF = OF) → **مش بيقفز**، لأن SF = 1 وOF = 0، يعني −1 مش أكبر من 1.
+
+نفس الـ flags وإجابات متعاكسة — التفسير، مش المقارنة، هو اللي بيحدد الـ jump.`,
+      },
       {
         title: 'ADD and the flags',
         kind: 'problem',

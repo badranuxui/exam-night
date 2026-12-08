@@ -95,7 +95,105 @@ export const logicalProgrammingExtras: Record<string, ChapterExtra> = {
 - **Predicate** — علاقة لها اسم، مثل parent/2 (الاسم + الـ arity).
 - **Arity** — عدد الـ arguments بتاع الـ predicate.
 - **Goal** — استدعاء predicate وProlog بتحاول تحققه.
-- **Knowledge base** — مجموعة الـ facts والـ rules.`,
+- **Knowledge base** — مجموعة الـ facts والـ rules.
+
+## 8. مصطلحات Prolog وقواعد الـ syntax
+
+كل حاجة في Prolog عبارة عن **term**. فيه أربع أنواع:
+
+| النوع | أمثلة | القاعدة |
+|---|---|---|
+| **Atom** | \`sarah\`, \`emma\`, \`likes\` | يبدأ بحرف **صغير**، أو يكون بين quotes: \`'New York'\` |
+| **Variable** | \`X\`, \`Who\`, \`_Temp\` | يبدأ بحرف **كبير** أو \`_\` |
+| **Number** | \`42\`, \`3.14\` | integer أو float |
+| **Compound term** | \`parent(sarah, emma)\`, \`f(X, g(Y))\` | functor + arguments |
+
+الـ predicate بتتعرف بـ **اسمها وarity**، وتتكتب \`parent/2\`. و\`parent/2\` و\`parent/3\` predicates مختلفين.
+
+حقائق syntax بيستغلها الامتحان:
+
+- كل clause بتنتهي بـ **نقطة** \`.\` — نسيانها syntax error.
+- \`,\` جوه الـ body معناها **AND**؛ و\`;\` معناها **OR**؛ و\`->\` معناها if-then.
+- \`_\` هو الـ **anonymous variable**: كل \`_\` متغير مختلف ومش بيتم ربطه للاستخدام بعدين.
+- \`%\` بيبدأ تعليق سطر؛ و\`/* … */\` تعليق بلوك.
+- الـ atoms اللي فيها مسافات أو حروف كبيرة لازم تتكتب بين quotes: \`'John'\` atom، بينما \`John\` variable.
+
+## 9. الـ Unification واستعلام متتبع
+
+**Unification** بيخلي termين متطابقين عن طريق إيجاد **substitution** لمتغيراتهم. ده العملية الأساسية ورا كل خطوة في Prolog.
+
+البرنامج:
+
+    parent(sarah, emma).
+    parent(emma, john).
+    grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+الاستعلام:
+
+    ?- grandparent(sarah, Who).
+
+التتبع:
+
+1. وحّد الاستعلام مع رأس الـ rule \`grandparent(X, Z)\`: \`X = sarah\`، \`Z = Who\`.
+2. الـ body بيبقى أهداف جديدة: \`parent(sarah, Y)\`، \`parent(Y, Who)\`.
+3. \`parent(sarah, Y)\` بتتوحد مع الـ fact الأول: \`Y = emma\`.
+4. \`parent(emma, Who)\` بتتوحد مع الـ fact التاني: \`Who = john\`.
+5. مفيش أهداف باقية، فالاستعلام بينجح بـ **\`Who = john\`**.
+
+لو المستخدم كتب \`;\`، Prolog بتعمل **backtrack** لآخر choice point وتدور على حل تاني. ولو مفيش، بتطبع \`false\` (أو \`no\`).
+
+**Unification مش comparison.** \`X = Y\` بتحاول التوحيد؛ \`X == Y\` بتختبر التطابق من غير ربط؛ \`X \= Y\` بتنجح لما مفيش توحيد. \`2 = 1 + 1\` بيفشل لأن \`1 + 1\` مش بيتقيّم بـ \`=/2\`؛ بينما \`2 =:= 1 + 1\` بينجح لأن \`=:=\` بتقيّم الحساب.
+
+## 10. ترتيب البحث والـ Backtracking
+
+Prolog بتدور **من فوق لتحت** في الـ clauses و**من الشمال لليمين** في الأهداف. كل clause ممكن تطابق بتعمل **choice point**.
+
+معطى:
+
+    likes(mary, wine).
+    likes(john, wine).
+    likes(john, beer).
+
+الاستعلام \`?- likes(john, X).\` بيربط \`X = wine\` الأول. وعند الـ backtracking بيلاقي \`X = beer\`. ترتيب الإجابات بيتبع ترتيب الـ facts في الملف — وده الجانب الـ **procedural** في Prolog.
+
+نتيجتين:
+
+- **ترتيب الـ clauses بيغيّر الإجابات والانتهاء.** rule متكررة قبل الـ base case ممكن تلف للأبد.
+- **الهدف اللي بيفشل بيطلق backtracking** لآخر choice point، وبيلغي الربط اللي حصل بعده.
+
+مثال infinite loop كلاسيكي:
+
+    loop :- loop.
+
+\`?- loop.\` عمره ما ينتهي لأن كل محاولة بتعمل نفس الهدف من جديد. منطقيًا الـ clause سليمة؛ عمليًا قاتلة.
+
+## 11. الـ Recursion مع Base Case
+
+علاقة الـ ancestor هي المثال المتكرر القياسي:
+
+    ancestor(X, Y) :- parent(X, Y).                 % base case
+    ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y). % recursive case
+
+تتبع \`?- ancestor(sarah, Who).\` مع الـ parent facts اللي فوق:
+
+1. جرّب الـ base case: \`parent(sarah, Who)\` بيدّي \`Who = emma\`.
+2. عند الـ backtracking، جرّب الـ recursive case: \`parent(sarah, Z)\` بيدّي \`Z = emma\`، وبعدين \`ancestor(emma, Who)\`.
+3. بالتكرار، \`parent(emma, Who)\` بيدّي \`Who = john\`.
+4. الـ backtracking تاني ممكن يلاقي أحفاد أكتر.
+
+الـ **base case لازم تيجي الأول** في الصيغة دي. لو الـ recursive clause كانت الأول، Prolog هيفضل يتكرر قبل ما يجرّب الـ parent fact المباشر، والاستعلام ممكن يلف.
+
+## 12. فخاخ الامتحان
+
+- الـ **fact** غير شرطية؛ والـ **rule** عندها body. \`parent(sarah, emma).\` fact مش rule.
+- \`:-\` معناها **if**، والـ head هو **النتيجة** مش الشرط.
+- \`,\` هي **AND**، و\`;\` هي **OR**، و\`.\` بتنتهي الـ clause.
+- **الـ atoms تبدأ صغيرة؛ والمتغيرات تبدأ كبيرة.** \`john\` atom؛ \`John\` variable.
+- \`_\` مجهول وكل ظهور مستقل؛ \`_X\` متغير مسمّى (تحذير بس لو مش مستخدم).
+- Prolog **declarative في المعنى لكن procedural في التنفيذ**؛ ترتيب الـ clauses والأهداف مهم.
+- الـ Unification **بتربط** المتغيرات؛ مش نفس المساواة الحسابية.
+- الـ SLD resolution بتشتغل على **Horn clauses**؛ والـ resolution العامة في first-order logic أقوى من اللي Prolog بتنفذه.
+`,
     examples: [
       {
         title: 'A family knowledge base',
@@ -278,7 +376,100 @@ Prolog ملهاش loops؛ التكرار بيتعبّر عنه بـ **recursion*
     count([], 0).
     count([_|T], N) :- count(T, N1), N is N1 + 1.
 
-أي recursive predicate محتاج **base case** و**recursive case**، والاستدعاء recursive لازم يتقدم ناحية الـ base case.`,
+أي recursive predicate محتاج **base case** و**recursive case**، والاستدعاء recursive لازم يتقدم ناحية الـ base case.
+
+## 10. معالجة القوائم خطوة بخطوة
+
+القوائم بتتعالج بمطابقة \`[]\` و\`[H|T]\`.
+
+**\`member/2\`:**
+
+    member(X, [X|_]).
+    member(X, [_|T]) :- member(X, T).
+
+تتبع \`?- member(b, [a, b, c]).\`
+
+1. الـ clause الأول: \`X = b\`، والـ head \`[b|_]\` مقابل \`[a,b,c]\` → \`b\` ≠ \`a\`، فشل.
+2. الـ clause التاني: تخطى \`a\`، وكرر على \`[b, c]\`.
+3. الـ clause الأول مع \`[b, c]\`: \`X = b\`، والـ head يطابق → **true**.
+
+**\`append/3\`:**
+
+    append([], L, L).
+    append([H|T], L, [H|R]) :- append(T, L, R).
+
+تتبع \`?- append([a, b], [c, d], R).\`
+
+1. الـ clause الـ recursive: \`H = a\`، ومحتاج \`append([b], [c,d], R1)\`.
+2. الـ clause الـ recursive: \`H = b\`، ومحتاج \`append([], [c,d], R2)\`.
+3. الـ base case: \`R2 = [c, d]\`.
+4. الرجوع بيدّي \`R1 = [b, c, d]\` و\`R = [a, b, c, d]\`.
+
+**\`length/2\`:**
+
+    len([], 0).
+    len([_|T], N) :- len(T, N1), N is N1 + 1.
+
+تتبع \`?- len([a, b], N).\`
+
+1. \`len([b], N1)\` → \`len([], N2)\` → \`N2 = 0\`.
+2. \`N1 is 0 + 1\` → \`N1 = 1\`.
+3. \`N is 1 + 1\` → **\`N = 2\`**.
+
+لاحظ إن \`is\` ضرورية للحساب. لو كتبت \`N = N1 + 1\` كان \`N\` هيتربط بالـ **term** \`N1 + 1\`، مش برقم.
+
+## 11. التكرار الحسابي: factorial وgcd
+
+**Factorial:**
+
+    fact(0, 1).
+    fact(N, F) :- N > 0, N1 is N - 1, fact(N1, F1), F is N * F1.
+
+تتبع \`?- fact(3, F).\`
+
+1. \`3 > 0\`، \`N1 = 2\`، كرر \`fact(2, F1)\`.
+2. \`2 > 0\`، \`N1 = 1\`، كرر \`fact(1, F2)\`.
+3. \`1 > 0\`، \`N1 = 0\`، كرر \`fact(0, F3)\` → base case \`F3 = 1\`.
+4. الرجوع: \`F2 = 1 × 1 = 1\`، \`F1 = 2 × 1 = 2\`، \`F = 3 × 2 = 6\`.
+
+**Greatest common divisor (Euclid):**
+
+    gcd(X, 0, X).
+    gcd(X, Y, G) :- Y > 0, R is X mod Y, gcd(Y, R, G).
+
+تتبع \`?- gcd(48, 18, G).\`
+
+1. \`48 mod 18 = 12\` → \`gcd(18, 12, G)\`.
+2. \`18 mod 12 = 6\` → \`gcd(12, 6, G)\`.
+3. \`12 mod 6 = 0\` → \`gcd(6, 0, G)\`.
+4. الـ base case → **\`G = 6\`**.
+
+الشرط \`Y > 0\` بيمنع الـ clause التاني من اللف لما \`Y\` توصل 0؛ وبعدها الـ base case بتعالجها. ده مكافئ Prolog لشرط loop + حالة توقف.
+
+## 12. الـ Unification بتفصيل
+
+| الهدف | النتيجة | ليه |
+|---|---|---|
+| \`f(X, b) = f(a, Y)\` | \`X = a, Y = b\` | نفس الـ functor/arity، والـ arguments بتتوحد |
+| \`f(X, X) = f(a, b)\` | **بيفشل** | \`X\` لازم تكون \`a\` و\`b\` مع بعض |
+| \`f(X) = g(X)\` | **بيفشل** | الـ functors مختلفة |
+| \`f(X) = f(a, b)\` | **بيفشل** | الـ arities مختلفة (1 مقابل 2) |
+| \`X = f(X)\` | بينجح افتراضيًا | مفيش occurs check → term دائري |
+| \`X = 3, X = 4\` | **بيفشل** | \`X\` مش ممكن تكون 3 و4 |
+
+الـ **occurs check** هو اختبار إن المتغير مش موجود جوه الـ term اللي بيتوحد معاه. Prolog القياسية بتسيبه لسرعة الأداء، فـ \`X = f(X)\` بيعمل term لا نهائي. و\`unify_with_occurs_check(X, f(X))\` بيفشل بدل كده. نظريًا الـ occurs check لازم لسلامة المنطق؛ عمليًا Prolog بيقايضه بالسرعة.
+
+## 13. فخاخ الامتحان
+
+- \`X = 2 + 3\` بيدّي الـ **term** \`2 + 3\`؛ و\`X is 2 + 3\` بيدّي **5**.
+- \`=:=\` بتقارن أرقام بعد التقييم؛ و\`==\` بتقارن terms بدون تقييم.
+- \`=<\` معناها "أصغر من أو يساوي" في Prolog — **مش** \`<=\`.
+- \`[_|T]\` بتتجاهل الـ head؛ و\`[H|T]\` بتربطه.
+- \`append([], L, L)\` هي الـ base case؛ من غيرها التكرار مش هينتهي.
+- المتغير **محلي في الـ clause**؛ نفس الاسم في clause تانية غير مرتبط.
+- فشل الـ unification بيطلق **backtracking**، مش exception.
+- الـ cyclic term من \`X = f(X)\` قانوني افتراضيًا لكن بيكسر predicates كتير بتمشي عليه.
+`,
     examples: [
       {
         title: 'member/2 and length/2',
@@ -473,7 +664,90 @@ Prolog ملهاش classical negation. بتستخدم **negation as failure**:
 - Depth-first search ممكن تستهلك stack كبير في الـ recursion العميق.
 - الـ left-recursive rules ممكن تلف للأبد؛ أعد كتابتها بحيث تستهلك الـ input الأول.
 - ترتيب الـ facts بيأثر على أنهي حل يظهر الأول، لكن مش على مجموعة الحلول (لو البحث بينتهي).
-- الـ Cut بتغيّر المعنى **procedural** وممكن تدمر القراءة **declarative** لو استخدمت بلا حذر.`,
+- الـ Cut بتغيّر المعنى **procedural** وممكن تدمر القراءة **declarative** لو استخدمت بلا حذر.
+
+## 13. الـ Cut خطوة بخطوة
+
+الـ cut \`!\` بينجح دايمًا، لكن كـ **side effect** بيرمي الـ choice points اللي اتعملت من وقت الدخول في الـ predicate الحالي. وبعد الـ cut، Prolog مش هيقدر يرجع للـ clauses الأسبق في نفس الـ predicate.
+
+**Deterministic maximum:**
+
+    max(X, Y, X) :- X >= Y, !.
+    max(_, Y, Y).
+
+- \`?- max(3, 5, M).\` → \`3 >= 5\` بتفشل **قبل** الـ cut، فالـ clause الأول بيفشل عادي والتاني بيدّي \`M = 5\`.
+- \`?- max(7, 5, M).\` → \`7 >= 5\` بتنجح، والـ cut بيثبت على الـ clause دي، و\`M = 7\`. ولو طلبت حلول أكتر بيرجع \`false\`، لأن الـ cut شال الـ clause البديلة.
+
+**استخدام خطر — "first" child:**
+
+    parent(mary, john).
+    parent(mary, anne).
+
+    first_child(P, C) :- parent(P, C), !.
+
+\`?- first_child(mary, C).\` بيدّي \`C = john\`؛ ولما تكتب \`;\` بيدّي \`false\`. الـ cut رمى الـ parent fact التانية، فالـ predicate مابقاش يقدر يعدّد كل الأطفال. الـ cut بيخلي الـ predicate أسرع لكن **أقل عمومية**.
+
+**If-then-else:**
+
+    classify(N, positive) :- N > 0, !.
+    classify(N, zero)     :- N =:= 0, !.
+    classify(_, negative).
+
+الـ cuts بتخلي الـ clauses متنافية. نفس المنطق ممكن يتكتب بـ \`-> ;\`:
+
+    classify(N, C) :- ( N > 0 -> C = positive ; C = non_positive ).
+
+## 14. findall مقابل bagof مقابل setof
+
+معطى:
+
+    age(mary, 25).
+    age(john, 25).
+    age(anne, 30).
+
+| الهدف | الناتج | ملاحظات |
+|---|---|---|
+| \`findall(X, age(X, _), L)\` | \`L = [mary, john, anne]\` | عمره ما بيفشل؛ و\`[]\` لما مفيش حلول |
+| \`setof(X, age(X, _), L)\` | \`L = [anne, john, mary]\` | بيرتب ويشيل التكرار |
+| \`bagof(X, age(X, A), L)\` | \`A = 25, L = [mary, john]\` بعدين \`A = 30, L = [anne]\` | بيجمّع حسب المتغير الحر \`A\`؛ و**بيفشل** لو مفيش حلول |
+
+الفرق الجوهري هو **المتغير الحر**. في \`bagof\`، المتغير \`A\` مش مربوط بالـ template \`X\`، فـ \`bagof\` بتطلع حل لكل قيمة لـ \`A\`. أما في \`findall\`، المتغيرات الحرة بتتعامل existentially وكل الحلول بتتجمع في list واحدة.
+
+عشان كده \`bagof\` ممكن تفشل: لو مفيش حلول يبقى مفيش group ترجعه، بينما \`findall\` بترجع الـ list الفاضية بسهولة.
+
+## 15. قراءة الـ Trace
+
+شغّل الـ debugger بـ \`trace.\` وقفله بـ \`notrace.\`. Prolog بتطبع أربع **ports**:
+
+| Port | المعنى |
+|---|---|
+| **Call** | الهدف على وشك المحاولة |
+| **Exit** | الهدف نجح |
+| **Redo** | الـ backtracking دخل الهدف تاني لحل تاني |
+| **Fail** | الهدف فشل |
+
+لـ \`?- max(7, 5, M).\` التتبع المبسط:
+
+    Call:  max(7, 5, _)
+    Call:  7 >= 5
+    Exit:  7 >= 5
+    Exit:  max(7, 5, 7)
+
+لأي هدف فيه بدائل، الـ \`Exit\` بيتلوه \`Redo\` لما تطلب إجابات أكتر، وبعدها إما \`Exit\` تاني أو \`Fail\`. والمسافات البادئة بتوضح **عمق** شجرة الإثبات، وده بالظبط depth-first stack.
+
+مخرجات الـ trace أسرع طريقة تشخّص بيها \`false\` غير متوقع: بتشوف أنهي sub-goal فشل وانهي clause اتختار.
+
+## 16. فخاخ الامتحان
+
+- الـ cut **مش بترجع** الـ bindings؛ هي بس بترمي الـ choice points. الربط اللي حصل قبل الـ cut بيفضل.
+- \`\+ Goal\` هي **negation as failure**، مش classical negation. \`\+ X = 1\` والمتغير \`X\` غير مربوط **بيفشل**، لأن \`X = 1\` بينجح ويربط \`X\`.
+- \`findall\` عمرها ما بتفشل؛ \`bagof\` بتفشل لما مفيش حلول؛ \`setof\` بترتب وتشيل التكرار.
+- Prolog بتدور **depth-first**، مش breadth-first، فهي **incomplete** على الفروع اللانهائية.
+- ترتيب الـ clauses بيغيّر **أنهي** حل يظهر الأول، لكن مش **مجموعة** الحلول لما البحث بينتهي.
+- الـ **left-recursive** rule زي \`p(X) :- p(X).\` بتلف قبل ما توصل لأي base case.
+- الـ cut جوه predicate بتقص بدائل **نفس الـ predicate**، مش أي اختيارات عشوائية في الـ caller.
+- \`fail\` built-in بيفشل دايمًا؛ وبيتستخدم عن قصد لإجبار backtracking شامل.
+`,
     examples: [
       {
         title: 'Backtracking with multiple solutions',

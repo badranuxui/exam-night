@@ -153,6 +153,89 @@ R2 → R2 − 3R1:
 Back-substitution: −2y = −4 → y = 2; then x + 4 = 5 → x = 1.
 
 **Solution: (1, 2).**
+
+## 10. Rank and the consistency theorem
+
+The **rank** of a matrix is the number of pivots in its echelon form, which equals the number of linearly independent rows (and columns).
+
+For a system of **m equations in n variables**, compare:
+
+- **rank(A)** — pivots in the coefficient part.
+- **rank([A | b])** — pivots in the whole augmented matrix.
+
+| Condition | Conclusion |
+|---|---|
+| rank(A) **<** rank([A \| b]) | **Inconsistent** — no solution |
+| rank(A) **=** rank([A \| b]) **= n** | **Unique** solution |
+| rank(A) **=** rank([A \| b]) **< n** | **Infinitely many** solutions, with **n − rank** free variables |
+
+A pivot appearing in the **constant column** is exactly the contradictory row \`[0 … 0 | c]\`, \`c ≠ 0\`. That is why rank([A | b]) jumps above rank(A) in the inconsistent case.
+
+**Consequences worth memorising:**
+
+- More variables than equations (\`n > m\`) means at most \`m\` pivots, so there are at least \`n − m\` free variables. A consistent system in that case therefore has **infinitely many** solutions — never exactly one.
+- A **square** system \`n × n\` has a unique solution **iff** rank(A) = n (the matrix is invertible, det A ≠ 0).
+- Every **homogeneous** system with more variables than equations has non-trivial solutions, because rank(A) ≤ m < n.
+
+## 11. Worked example: infinitely many solutions
+
+Solve:
+
+    x + 2y + z = 4
+    2x + 4y + 2z = 8
+
+The second equation is exactly twice the first, so it adds no information. In the augmented matrix, R2 → R2 − 2R1:
+
+    [ 1 2 1 | 4 ]
+    [ 0 0 0 | 0 ]
+
+There is **one pivot** and **three variables**, so there are \`3 − 1 = 2\` free variables. Let \`y = s\` and \`z = t\`. From the first row:
+
+    x = 4 − 2s − t
+
+The general solution is:
+
+    (x, y, z) = (4, 0, 0) + s(−2, 1, 0) + t(−1, 0, 1)
+
+The first vector is one **particular solution**; the other two span the solution set of the homogeneous system. The solution set is a **plane** in 3D, not a single point.
+
+## 12. Worked example: no solution and a geometric check
+
+Solve:
+
+    x + y = 2
+    x + y = 5
+
+The augmented matrix:
+
+    [ 1 1 | 2 ]
+    [ 1 1 | 5 ]
+
+R2 → R2 − R1 gives \`[0 0 | 3]\`, which says \`0 = 3\` — impossible. Here rank(A) = 1 but rank([A | b]) = 2, so the system is **inconsistent**. Geometrically the two equations describe **parallel lines** that never meet.
+
+In 3D, three planes can be inconsistent in two ways: two parallel planes, or three planes that pairwise intersect along three different parallel lines (a triangular "prism" with no common point). Row reduction distinguishes these without any drawing.
+
+## 13. Choosing a solving strategy
+
+| Situation | Fastest approach |
+|---|---|
+| 2 × 2 system | Substitution or Cramer's rule; check det A ≠ 0 |
+| 3 × 3 or larger, unique solution wanted | Gaussian elimination + back-substitution |
+| Need the full solution set or free variables | Gauss-Jordan to RREF |
+| Many right-hand sides with the same A | Compute A⁻¹ once, or factor A (LU) |
+| Theoretical question about number of solutions | Compare ranks; do not solve |
+
+Row reduction is **O(n³)** arithmetic operations for an n × n matrix, which is why large systems use specialised numerical methods rather than hand elimination.
+
+## 14. Exam traps
+
+- **REF is not RREF.** Back-substitution works on REF; the solution is read directly only from RREF.
+- Multiplying a row by **zero** is **not** an elementary row operation — it destroys information.
+- **rank(A) = rank([A | b])** is required for consistency; equality alone does not give uniqueness.
+- A **free variable** is one whose **column** has no pivot, not a variable that is allowed to be zero.
+- **Homogeneous systems are always consistent**, but that does not mean every non-homogeneous system is.
+- "n equations in n unknowns" does **not** guarantee a unique solution; the determinant or rank must be checked.
+- The number of solutions is **not** changed by elementary row operations, so you may stop as soon as the pattern is clear.
 `,
       keyTerms: [
         { term: 'Linear equation', definition: 'An equation in which every variable appears to the first power, with no products of variables.' },
@@ -522,6 +605,124 @@ The **dimension** is the number of vectors in any basis.
     rank(A) + nullity(A) = n   (number of columns)
 
 This is one of the most examinable facts in the course.
+
+## 9. Worked inverse: Gauss-Jordan on a 3 × 3 matrix
+
+Find the inverse of:
+
+    A = [ 1 2 0 ]
+        [ 0 1 3 ]
+        [ 2 1 1 ]
+
+Write [A | I] and eliminate:
+
+    [ 1 2 0 | 1 0 0 ]
+    [ 0 1 3 | 0 1 0 ]
+    [ 2 1 1 | 0 0 1 ]
+
+R3 → R3 − 2R1:
+
+    [ 1 2  0 |  1 0 0 ]
+    [ 0 1  3 |  0 1 0 ]
+    [ 0 −3 1 | −2 0 1 ]
+
+R3 → R3 + 3R2:
+
+    [ 1 2 0 |  1  0 0 ]
+    [ 0 1 3 |  0  1 0 ]
+    [ 0 0 10| −2  3 1 ]
+
+R3 → R3 / 10:
+
+    [ 1 2 0 |  1    0   0 ]
+    [ 0 1 3 |  0    1   0 ]
+    [ 0 0 1 | −0.2 0.3 0.1 ]
+
+R2 → R2 − 3R3, then R1 → R1 − 2R2:
+
+    [ 1 0 0 | −0.2 −0.2  0.6 ]
+    [ 0 1 0 |  0.6  0.1 −0.3 ]
+    [ 0 0 1 | −0.2  0.3  0.1 ]
+
+The right-hand block is A⁻¹. **Verify:** row 1 of A times column 1 of A⁻¹ is \`1(−0.2) + 2(0.6) + 0(−0.2) = 1\`, and the other entries give 0, so \`A A⁻¹ = I\`.
+
+The lesson is the **verification habit**: always multiply A by your candidate inverse and confirm the identity. A single wrong sign in elimination propagates everywhere.
+
+## 10. Determinants: what they encode
+
+For a **2 × 2** matrix, \`det [a b; c d] = ad − bc\`.
+
+For larger matrices use **cofactor expansion along any row or column**:
+
+    det(A) = Σ (−1)^(i+j) · a_ij · det(M_ij)
+
+where \`M_ij\` is the minor obtained by deleting row i and column j. Expanding along the row or column with the most zeros minimises work.
+
+Key properties:
+
+| Property | Consequence |
+|---|---|
+| \`det(I) = 1\` | Identity has volume 1 |
+| \`det(AB) = det(A)det(B)\` | Determinant is multiplicative |
+| \`det(Aᵀ) = det(A)\` | Row and column properties match |
+| Swapping two rows | Changes the sign |
+| Multiplying a row by k | Multiplies the determinant by k |
+| Adding a multiple of a row to another | **Does not change** the determinant |
+| A has a zero row or two equal rows | \`det(A) = 0\` |
+| \`det(A) ≠ 0\` | A is invertible |
+
+Geometrically, |det(A)| is the **area scale factor** in 2D or the **volume scale factor** in 3D. A zero determinant collapses space onto a lower dimension, which is exactly why the matrix cannot be inverted.
+
+## 11. Worked example: column space, null space, rank and nullity
+
+Let:
+
+    A = [ 1 2 3 ]
+        [ 2 4 6 ]
+
+Row-reduce:
+
+    [ 1 2 3 ]
+    [ 0 0 0 ]
+
+- **rank(A) = 1** (one pivot).
+- **n = 3** columns, so **nullity = 3 − 1 = 2** by rank–nullity.
+- A basis for **Col(A)** is the pivot column of the original matrix: \`{(1, 2)}\`. It spans a line in R².
+- Solve \`Ax = 0\`: \`x1 + 2x2 + 3x3 = 0\`, so \`x1 = −2x2 − 3x3\`. With \`x2 = s\`, \`x3 = t\`:
+
+    x = s(−2, 1, 0) + t(−3, 0, 1)
+
+A basis for **Nul(A)** is \`{(−2, 1, 0), (−3, 0, 1)}\`, which has dimension 2 — matching the nullity.
+
+Notice the bases live in **different spaces**: Col(A) ⊂ R² while Nul(A) ⊂ R³. An exam trap is to mix the two.
+
+## 12. The invertible-matrix theorem as one web of facts
+
+For an n × n matrix A, all of these are **equivalent** — proving one proves all:
+
+1. A is invertible.
+2. \`det(A) ≠ 0\`.
+3. rank(A) = n.
+4. The columns are linearly independent.
+5. The rows are linearly independent.
+6. \`Ax = 0\` has only \`x = 0\`.
+7. \`Ax = b\` has a unique solution for every b.
+8. Col(A) = Rⁿ.
+9. Nul(A) = {0}.
+10. The transpose Aᵀ is invertible.
+
+Exam questions often give one fact and ask which others follow. If the matrix is **not square**, the theorem does not apply: a 2 × 3 matrix can have independent columns but still no inverse.
+
+## 13. Exam traps
+
+- \`AB ≠ BA\` in general; never cancel matrices as if they were numbers.
+- \`(AB)ᵀ = BᵀAᵀ\` and \`(AB)⁻¹ = B⁻¹A⁻¹\` — the order **reverses** in both.
+- \`A² = 0\` does **not** imply \`A = 0\`; nilpotent matrices exist.
+- \`AB = AC\` does **not** imply \`B = C\` unless A is invertible.
+- **rank** counts pivots in the **coefficient** matrix; adding the constant column can raise the rank only when the system is inconsistent.
+- **nullity** is \`n − rank\`, where n is the number of **columns**, not rows.
+- Col(A) lives in Rᵐ and Nul(A) lives in Rⁿ for an m × n matrix.
+- A basis must be **both** independent and spanning; either property alone is not enough.
 `,
       keyTerms: [
         { term: 'Matrix multiplication', definition: 'Defined when columns of A equal rows of B; entry (i,j) is row i of A times column j of B.' },
@@ -873,6 +1074,99 @@ Expand along the first row (signs + − +):
 Since 6 ≠ 0, A is invertible.
 
 > **Shortcut check for 3 × 3:** Sarrus' rule (repeat the first two columns) is fine for checking, but cofactor expansion is the method expected in the course.
+
+## 9. Using row operations before expanding
+
+Expanding a determinant is expensive, so simplify first. The operation "add a multiple of one row to another" **does not change the determinant**, which makes it ideal for creating zeros.
+
+Start again with:
+
+    A = [ 1 0 2 ]
+        [ −1 3 1 ]
+        [ 0 2 4 ]
+
+Apply R2 → R2 + R1:
+
+    [ 1 0 2 ]
+    [ 0 3 3 ]
+    [ 0 2 4 ]
+
+Expand along the first **column** — two entries are zero:
+
+    det(A) = 1 · det[3 3; 2 4] = (3)(4) − (3)(2) = 12 − 6 = 6
+
+Same answer as before, with much less arithmetic. This is the strategy to use in the exam: **create zeros, then expand along the row or column with the most zeros.**
+
+Remember the effects of the other operations:
+
+- Swapping two rows **multiplies** the determinant by −1.
+- Multiplying a row by k **multiplies** the determinant by k.
+
+If you use either operation, adjust the result at the end. Adding a multiple of a row never needs adjustment.
+
+## 10. Cramer's rule
+
+For a square system \`Ax = b\` with \`det(A) ≠ 0\`, each variable is a ratio of determinants:
+
+    xi = det(Ai) / det(A)
+
+where \`Ai\` is A with column i replaced by b.
+
+Solve:
+
+    x + y + z = 6
+    2x − y + z = 3
+    x + 2y − z = 2
+
+Compute the coefficient determinant:
+
+    D = det [ 1  1  1 ]
+            [ 2 −1  1 ]
+            [ 1  2 −1 ]
+
+    D = 1(1 − 2) − 1(−2 − 1) + 1(4 + 1) = −1 + 3 + 5 = 7
+
+Replace column 1 by \`(6, 3, 2)\`:
+
+    Dx = det [ 6  1  1 ]
+             [ 3 −1  1 ]
+             [ 2  2 −1 ]
+       = 6(1 − 2) − 1(−3 − 2) + 1(6 + 2) = −6 + 5 + 8 = 7
+
+So \`x = 7/7 = 1\`. Replacing column 2 gives \`Dy = 14\`, so \`y = 2\`. Replacing column 3 gives \`Dz = 21\`, so \`z = 3\`.
+
+**Answer: (1, 2, 3).** Check in the second equation: \`2(1) − 2 + 3 = 3\`. ✓
+
+Cramer's rule is elegant for 2 × 2 and 3 × 3 but requires \`n + 1\` determinants, so it is far slower than elimination for large systems. It is mainly an exam tool and a theoretical formula.
+
+## 11. Geometric meaning: area, volume and orientation
+
+For two vectors \`u = (a, c)\` and \`v = (b, d)\` in the plane, the matrix \`[a b; c d]\` has:
+
+    |det| = |ad − bc| = area of the parallelogram spanned by u and v
+
+If the vectors are parallel, the parallelogram collapses to a segment and the area is 0 — which matches \`det = 0\` and linear dependence.
+
+In 3D, \`|det(A)|\` is the **volume** of the parallelepiped spanned by the three columns. In n dimensions it is the n-dimensional volume scale factor of the linear transformation.
+
+The **sign** encodes orientation:
+
+- positive → the transformation preserves orientation;
+- negative → it flips orientation (a reflection);
+- zero → it collapses the space into a lower dimension.
+
+This is why a matrix with dependent columns is singular: it squashes a whole direction onto nothing, and no inverse can recover the lost information.
+
+## 12. Exam traps
+
+- A determinant is defined **only for square matrices**; a 2 × 3 matrix has no determinant.
+- \`det(kA) = kⁿ det(A)\`, **not** \`k det(A)\` — every row is scaled.
+- \`det(A + B) ≠ det(A) + det(B)\` in general; the determinant is **not** additive.
+- \`det(AB) = det(A)det(B)\` but \`det(A + B)\` has no simple formula.
+- A row swap changes the **sign**; forgetting to restore it is the most common lost mark.
+- Adding a multiple of a row to another leaves the determinant **unchanged**.
+- \`det(A) = 0\` means **singular**, not "the determinant does not exist".
+- Cramer's rule needs \`det(A) ≠ 0\`; if it is zero, the rule cannot be applied.
 `,
       keyTerms: [
         { term: 'Determinant', definition: 'A scalar computed from a square matrix that indicates invertibility and scales volumes.' },
